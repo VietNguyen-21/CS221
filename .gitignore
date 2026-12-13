@@ -1,0 +1,24 @@
+# Dữ liệu và kết quả đầy đủ để cục bộ
+/data/raw/*
+/data/processed/*
+/outputs/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+!/outputs/.gitkeep
+
+# Checkpoint, log, cache
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.log
+/runs/
+/wandb/
+.cache/
+__pycache__/
+.ipynb_checkpoints/
+
+# Môi trường
+.venv/
+venv/
+.env
