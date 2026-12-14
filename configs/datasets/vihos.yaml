@@ -1,0 +1,43 @@
+dataset_name: vihos
+task_type: span_extraction
+schema_version: "1.0.0"
+seed: 42
+primary_metric: span_macro_f1
+metrics:
+  - accuracy
+  - weighted_f1
+  - macro_f1
+  - span_macro_f1
+num_labels: 3
+source:
+  name: phusroyal/ViHOS
+  url: https://huggingface.co/datasets/phusroyal/ViHOS
+  license: MIT
+  type: huggingface_csv
+  split_urls:
+    train: https://huggingface.co/datasets/phusroyal/ViHOS/resolve/main/train_span_extraction/train.csv
+    dev: https://huggingface.co/datasets/phusroyal/ViHOS/resolve/main/train_span_extraction/dev.csv
+    test: https://huggingface.co/datasets/phusroyal/ViHOS/resolve/main/test/test.csv
+raw_dir: data/raw/vihos
+processed_dir: data/processed/vihos
+manifest_path: data/manifests/vihos.json
+paper_counts:
+  train: 8844
+  dev: 1106
+  test: 1106
+raw_splits:
+  train: train.csv
+  dev: dev.csv
+  test: test.csv
+columns:
+  text: content
+  spans: index_spans
+preserve_raw_text_offsets: true
+bio_label2id:
+  O: 0
+  B-T: 1
+  I-T: 2
+bio_id2label:
+  0: O
+  1: B-T
+  2: I-T

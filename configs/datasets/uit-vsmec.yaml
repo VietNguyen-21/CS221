@@ -12,12 +12,18 @@ source:
   name: ura-hcmut/UIT-VSMEC
   url: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC
   license: CC-BY-NC-SA-4.0
+  type: huggingface_csv
   split_urls:
     train: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/train.csv
     dev: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/validation.csv
     test: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/test.csv
 raw_dir: data/raw/uit-vsmec
 processed_dir: data/processed/uit-vsmec
+manifest_path: data/manifests/uit-vsmec.json
+paper_counts:
+  train: 5548
+  dev: 686
+  test: 693
 raw_splits:
   train: train.csv
   dev: validation.csv
