@@ -1,0 +1,675 @@
+{
+  "dataset": "vispamreviews",
+  "status": "ready",
+  "schema_version": "1.0.0",
+  "task_type": "classification",
+  "primary_metric": "macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1"
+  ],
+  "source": {
+    "name": "sonlam1102/vispamdetection (v1)",
+    "url": "https://github.com/sonlam1102/vispamdetection",
+    "archive_url": "https://raw.githubusercontent.com/sonlam1102/vispamdetection/main/dataset/vispamdetection_dataset.zip",
+    "license": "CC-BY-NC-4.0",
+    "type": "github_zip_csv"
+  },
+  "seed": 42,
+  "label2id": {
+    "NO-SPAM": 0,
+    "SPAM-1": 1,
+    "SPAM-2": 2,
+    "SPAM-3": 3
+  },
+  "id2label": {
+    "0": "NO-SPAM",
+    "1": "SPAM-1",
+    "2": "SPAM-2",
+    "3": "SPAM-3"
+  },
+  "paper_counts": {
+    "train": 14306,
+    "dev": 1590,
+    "test": 3974
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/vispamreviews/train.jsonl",
+      "num_samples": 14306,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "8128718aaea3a0babf2036ef4234904e68bf7346413abf7e17cc9ea65d68d518",
+      "label_distribution": {
+        "NO-SPAM": 10585,
+        "SPAM-1": 195,
+        "SPAM-2": 1087,
+        "SPAM-3": 2439
+      }
+    },
+    "dev": {
+      "path": "data/processed/vispamreviews/dev.jsonl",
+      "num_samples": 1590,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "9f58cb81058b0474da99aba9a88464463276b27d82e740b3a6ec58ac3babb233",
+      "label_distribution": {
+        "NO-SPAM": 1157,
+        "SPAM-1": 26,
+        "SPAM-2": 127,
+        "SPAM-3": 280
+      }
+    },
+    "test": {
+      "path": "data/processed/vispamreviews/test.jsonl",
+      "num_samples": 3974,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "06540ae75037cb61a5706e24512eea5d965373d847a92b3cfff5d501b294d384",
+      "label_distribution": {
+        "NO-SPAM": 2867,
+        "SPAM-1": 61,
+        "SPAM-2": 319,
+        "SPAM-3": 727
+      }
+    }
+  },
+  "duplicate_summary": {
+    "exact": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 16,
+          "extra_rows": 19,
+          "label_conflict_groups": 2,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "1922753b61cd59084df0a086e2a9c7cc8b4b1299574a2d028a7ff3d3eb36ad70",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_007037",
+                "vispamreviews_train_010830",
+                "vispamreviews_train_013172"
+              ]
+            },
+            {
+              "text_hash": "f19388c6f80893a83026998b9c36439e208061751146b4b86bf671fef99c3934",
+              "labels": [
+                "SPAM-2",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_005794",
+                "vispamreviews_train_012223"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 1,
+          "extra_rows": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 6,
+          "rows_in_train": 6,
+          "rows_in_dev": 6,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 12,
+          "rows_in_train": 14,
+          "rows_in_test": 12,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "1922753b61cd59084df0a086e2a9c7cc8b4b1299574a2d028a7ff3d3eb36ad70",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "SPAM-3"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_007037",
+                "vispamreviews_train_010830",
+                "vispamreviews_train_013172"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_000772"
+              ]
+            }
+          ]
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 1,
+          "rows_in_dev": 1,
+          "rows_in_test": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    },
+    "near": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 99,
+          "extra_rows": 165,
+          "label_conflict_groups": 16,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "1922753b61cd59084df0a086e2a9c7cc8b4b1299574a2d028a7ff3d3eb36ad70",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_003839",
+                "vispamreviews_train_005488",
+                "vispamreviews_train_007037",
+                "vispamreviews_train_007443",
+                "vispamreviews_train_010830",
+                "vispamreviews_train_013172"
+              ]
+            },
+            {
+              "text_hash": "41443925d153615ed71b73e04f2b0cf2969d772d322347fda380e26cd2386e3c",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-1"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_004829",
+                "vispamreviews_train_006587",
+                "vispamreviews_train_008176",
+                "vispamreviews_train_013069",
+                "vispamreviews_train_013309"
+              ]
+            },
+            {
+              "text_hash": "64db677ce2734abf7f47be295b3069379343ca4cdb23309f8f049478c434e133",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_001549",
+                "vispamreviews_train_003377",
+                "vispamreviews_train_004792",
+                "vispamreviews_train_005607",
+                "vispamreviews_train_011543"
+              ]
+            },
+            {
+              "text_hash": "034b3783b64f1d900ccf2d8178c115e38a21226d31e3359a8c761dd89162ef97",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-1"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_000408",
+                "vispamreviews_train_002439",
+                "vispamreviews_train_005257",
+                "vispamreviews_train_005417"
+              ]
+            },
+            {
+              "text_hash": "0aaae01831cf78a46b28aadff11fa477cc6fdaa535d6a20a93b7d3745b63e93d",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_004954",
+                "vispamreviews_train_007020",
+                "vispamreviews_train_008856",
+                "vispamreviews_train_009006"
+              ]
+            },
+            {
+              "text_hash": "e92ddc4c721438ab524d3e9e87c2bc9ad5bc7754aec4dd4c06a0d366cbc6f6ff",
+              "labels": [
+                "SPAM-2",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_002496",
+                "vispamreviews_train_004611",
+                "vispamreviews_train_005794",
+                "vispamreviews_train_012223"
+              ]
+            },
+            {
+              "text_hash": "de36eaf77e49ad4c08970d4aac1d7a5f65a2f2a02a2f61a3fefbab8fd3b42002",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_002789",
+                "vispamreviews_train_007412",
+                "vispamreviews_train_012621"
+              ]
+            },
+            {
+              "text_hash": "2e0c76e1c7fc1f5d5ff7e52a368922c9caed6d339b17a762041f93cb4833c889",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_006951",
+                "vispamreviews_train_012737"
+              ]
+            },
+            {
+              "text_hash": "409b82918e94524a376e09cca5437a2bf677a281dcdf5d798f68e4247b104250",
+              "labels": [
+                "SPAM-1",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_001653",
+                "vispamreviews_train_009865"
+              ]
+            },
+            {
+              "text_hash": "754220955ec56b0b0455b6c7a8785304f7445264aec6af2186b80ebbdb0aeb2c",
+              "labels": [
+                "SPAM-1",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_002369",
+                "vispamreviews_train_009979"
+              ]
+            },
+            {
+              "text_hash": "7f7b9ed14e18e2ada618cd604a06082515581a2aa8e4411b2c98b561f60faa64",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-1"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_003651",
+                "vispamreviews_train_006830"
+              ]
+            },
+            {
+              "text_hash": "8f6214c651235a4d706c5d4ce9df58adfa1ba3f33c0f6332403acd920c6de16a",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_001985",
+                "vispamreviews_train_013989"
+              ]
+            },
+            {
+              "text_hash": "9e6cc28910c23433df95847008a9658bd699a965ce0887c92d5d1a0899052d8a",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_007892",
+                "vispamreviews_train_008382"
+              ]
+            },
+            {
+              "text_hash": "a8e872955ee6005f77b5f324ad8c7aec136c0fbdf2321689f2bdce4f98b0f8d6",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_008649",
+                "vispamreviews_train_011321"
+              ]
+            },
+            {
+              "text_hash": "b6f0a84c88fb615f8517d50f60259fe39b7209b3175662375b481d7761f2e57d",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_008094",
+                "vispamreviews_train_012097"
+              ]
+            },
+            {
+              "text_hash": "f8e5110e3dc0a271fa6433391e973d1876093e66c8c77fd737033307556a9519",
+              "labels": [
+                "NO-SPAM",
+                "SPAM-1"
+              ],
+              "sample_ids": [
+                "vispamreviews_train_010418",
+                "vispamreviews_train_012644"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 2,
+          "extra_rows": 2,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 14,
+          "extra_rows": 19,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 26,
+          "rows_in_train": 49,
+          "rows_in_dev": 27,
+          "label_conflict_groups": 3,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "41443925d153615ed71b73e04f2b0cf2969d772d322347fda380e26cd2386e3c",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-1"
+              ],
+              "dev_labels": [
+                "SPAM-1"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_004829",
+                "vispamreviews_train_006587",
+                "vispamreviews_train_008176",
+                "vispamreviews_train_013069",
+                "vispamreviews_train_013309"
+              ],
+              "dev_sample_ids": [
+                "vispamreviews_dev_000871"
+              ]
+            },
+            {
+              "text_hash": "d9cabfb272edf861f963022937ef760bb77b683ad66c576a557b5fa53369494b",
+              "train_labels": [
+                "NO-SPAM"
+              ],
+              "dev_labels": [
+                "SPAM-1"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_006288"
+              ],
+              "dev_sample_ids": [
+                "vispamreviews_dev_001428"
+              ]
+            },
+            {
+              "text_hash": "e92ddc4c721438ab524d3e9e87c2bc9ad5bc7754aec4dd4c06a0d366cbc6f6ff",
+              "train_labels": [
+                "SPAM-2",
+                "SPAM-3"
+              ],
+              "dev_labels": [
+                "SPAM-3"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_002496",
+                "vispamreviews_train_004611",
+                "vispamreviews_train_005794",
+                "vispamreviews_train_012223"
+              ],
+              "dev_sample_ids": [
+                "vispamreviews_dev_001405"
+              ]
+            }
+          ]
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 61,
+          "rows_in_train": 143,
+          "rows_in_test": 78,
+          "label_conflict_groups": 12,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "034b3783b64f1d900ccf2d8178c115e38a21226d31e3359a8c761dd89162ef97",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-1"
+              ],
+              "test_labels": [
+                "SPAM-1"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_000408",
+                "vispamreviews_train_002439",
+                "vispamreviews_train_005257",
+                "vispamreviews_train_005417"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_001853"
+              ]
+            },
+            {
+              "text_hash": "0aaae01831cf78a46b28aadff11fa477cc6fdaa535d6a20a93b7d3745b63e93d",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "SPAM-3"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_004954",
+                "vispamreviews_train_007020",
+                "vispamreviews_train_008856",
+                "vispamreviews_train_009006"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_003778"
+              ]
+            },
+            {
+              "text_hash": "1922753b61cd59084df0a086e2a9c7cc8b4b1299574a2d028a7ff3d3eb36ad70",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "SPAM-3"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_003839",
+                "vispamreviews_train_005488",
+                "vispamreviews_train_007037",
+                "vispamreviews_train_007443",
+                "vispamreviews_train_010830",
+                "vispamreviews_train_013172"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_000772"
+              ]
+            },
+            {
+              "text_hash": "2e0c76e1c7fc1f5d5ff7e52a368922c9caed6d339b17a762041f93cb4833c889",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "SPAM-3"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_006951",
+                "vispamreviews_train_012737"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_002465"
+              ]
+            },
+            {
+              "text_hash": "34aa0d651db0977834b0a9baa254d9f3040512e86dda1de1ad3ccb48efa68582",
+              "train_labels": [
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "SPAM-2"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_008149"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_000382"
+              ]
+            },
+            {
+              "text_hash": "64db677ce2734abf7f47be295b3069379343ca4cdb23309f8f049478c434e133",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "NO-SPAM"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_001549",
+                "vispamreviews_train_003377",
+                "vispamreviews_train_004792",
+                "vispamreviews_train_005607",
+                "vispamreviews_train_011543"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_000949"
+              ]
+            },
+            {
+              "text_hash": "7c01566db20802f960ad440cc92b0f774302d7cb01d972d154121662adefe86a",
+              "train_labels": [
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "NO-SPAM"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_004852"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_000100"
+              ]
+            },
+            {
+              "text_hash": "9e6cc28910c23433df95847008a9658bd699a965ce0887c92d5d1a0899052d8a",
+              "train_labels": [
+                "NO-SPAM",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "NO-SPAM"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_007892",
+                "vispamreviews_train_008382"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_002198"
+              ]
+            },
+            {
+              "text_hash": "ae6992f8f9f5b45a2a076d35a87d20d64d881297e63dc1f23cd7e9f50ca91816",
+              "train_labels": [
+                "NO-SPAM"
+              ],
+              "test_labels": [
+                "SPAM-1"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_005324"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_002930"
+              ]
+            },
+            {
+              "text_hash": "b6859cf8c1be1c74db39a9072b68cf49b8a783f140ef2865596feb4090322445",
+              "train_labels": [
+                "SPAM-1"
+              ],
+              "test_labels": [
+                "NO-SPAM"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_008115",
+                "vispamreviews_train_009173"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_002738"
+              ]
+            },
+            {
+              "text_hash": "e92ddc4c721438ab524d3e9e87c2bc9ad5bc7754aec4dd4c06a0d366cbc6f6ff",
+              "train_labels": [
+                "SPAM-2",
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "SPAM-3"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_002496",
+                "vispamreviews_train_004611",
+                "vispamreviews_train_005794",
+                "vispamreviews_train_012223"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_001055"
+              ]
+            },
+            {
+              "text_hash": "edb9c7c560e85753e125f16e2deab9dc0e56cc9f2735509c33f69172572f1992",
+              "train_labels": [
+                "SPAM-3"
+              ],
+              "test_labels": [
+                "NO-SPAM"
+              ],
+              "train_sample_ids": [
+                "vispamreviews_train_001879"
+              ],
+              "test_sample_ids": [
+                "vispamreviews_test_000039"
+              ]
+            }
+          ]
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 10,
+          "rows_in_dev": 12,
+          "rows_in_test": 12,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    }
+  },
+  "duplicate_report_local_path": "data/processed/vispamreviews/duplicate_report.json",
+  "dataset_fingerprint": "797207a24223a8d926c0bbfa72b8a3fd7b2a30caaed166e0df6a41296b8b395b",
+  "created_at_utc": "2026-12-14T14:49:00.310276+00:00",
+  "git_commit": "5944f85c9ab92e6773230c59a7926612195da126"
+}

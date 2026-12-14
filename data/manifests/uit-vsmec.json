@@ -1,0 +1,228 @@
+{
+  "dataset": "uit-vsmec",
+  "status": "ready",
+  "schema_version": "1.0.0",
+  "task_type": "classification",
+  "primary_metric": "macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1"
+  ],
+  "source": {
+    "name": "ura-hcmut/UIT-VSMEC",
+    "url": "https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC",
+    "license": "CC-BY-NC-SA-4.0",
+    "type": "huggingface_csv",
+    "split_urls": {
+      "train": "https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/train.csv",
+      "dev": "https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/validation.csv",
+      "test": "https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/test.csv"
+    }
+  },
+  "seed": 42,
+  "label2id": {
+    "Anger": 0,
+    "Disgust": 1,
+    "Enjoyment": 2,
+    "Fear": 3,
+    "Other": 4,
+    "Sadness": 5,
+    "Surprise": 6
+  },
+  "id2label": {
+    "0": "Anger",
+    "1": "Disgust",
+    "2": "Enjoyment",
+    "3": "Fear",
+    "4": "Other",
+    "5": "Sadness",
+    "6": "Surprise"
+  },
+  "paper_counts": {
+    "train": 5548,
+    "dev": 686,
+    "test": 693
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/uit-vsmec/train.jsonl",
+      "num_samples": 5548,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "7b5b464c0b77d1e3ea893cfd731ccff6fe8547c12d0d8609d48bb36017e77e09",
+      "label_distribution": {
+        "Anger": 391,
+        "Disgust": 1071,
+        "Enjoyment": 1558,
+        "Fear": 318,
+        "Other": 1021,
+        "Sadness": 947,
+        "Surprise": 242
+      }
+    },
+    "dev": {
+      "path": "data/processed/uit-vsmec/dev.jsonl",
+      "num_samples": 686,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "55e5e9e07c2b32bbc1f49dba2e5bb20739090bc814f2a0430643be931dc3243d",
+      "label_distribution": {
+        "Anger": 49,
+        "Disgust": 135,
+        "Enjoyment": 214,
+        "Fear": 31,
+        "Other": 141,
+        "Sadness": 86,
+        "Surprise": 30
+      }
+    },
+    "test": {
+      "path": "data/processed/uit-vsmec/test.jsonl",
+      "num_samples": 693,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "051d80b71294c4899a8525ef14f10bd6cbc21cfa8a0c0633dfd130f43618153b",
+      "label_distribution": {
+        "Anger": 40,
+        "Disgust": 132,
+        "Enjoyment": 193,
+        "Fear": 46,
+        "Other": 129,
+        "Sadness": 116,
+        "Surprise": 37
+      }
+    }
+  },
+  "duplicate_summary": {
+    "exact": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 4,
+          "extra_rows": 4,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "c11cef7371499e7e3eaed7b217798277e9d99fb6928406f226cd9c4a8434b164",
+              "labels": [
+                "Disgust",
+                "Fear"
+              ],
+              "sample_ids": [
+                "uit-vsmec_train_004116",
+                "uit-vsmec_train_004987"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 1,
+          "extra_rows": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 1,
+          "rows_in_train": 1,
+          "rows_in_dev": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 0,
+          "rows_in_train": 0,
+          "rows_in_test": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 0,
+          "rows_in_dev": 0,
+          "rows_in_test": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    },
+    "near": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 11,
+          "extra_rows": 11,
+          "label_conflict_groups": 2,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "c11cef7371499e7e3eaed7b217798277e9d99fb6928406f226cd9c4a8434b164",
+              "labels": [
+                "Disgust",
+                "Fear"
+              ],
+              "sample_ids": [
+                "uit-vsmec_train_004116",
+                "uit-vsmec_train_004987"
+              ]
+            },
+            {
+              "text_hash": "e88c99d3fcb548d7b0913cdcebfacbe1443b4d47e04b090e7921af06c5669cff",
+              "labels": [
+                "Disgust",
+                "Sadness"
+              ],
+              "sample_ids": [
+                "uit-vsmec_train_003553",
+                "uit-vsmec_train_004561"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 2,
+          "extra_rows": 2,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 1,
+          "rows_in_train": 1,
+          "rows_in_dev": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 1,
+          "rows_in_train": 1,
+          "rows_in_test": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 0,
+          "rows_in_dev": 0,
+          "rows_in_test": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    }
+  },
+  "duplicate_report_local_path": "data/processed/uit-vsmec/duplicate_report.json",
+  "dataset_fingerprint": "a81b7fec3f5032502dd8a952e920e726646d1d7c16d9fd5a80be03157426ce4c",
+  "created_at_utc": "2026-12-14T14:48:53.139946+00:00",
+  "git_commit": "5944f85c9ab92e6773230c59a7926612195da126"
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_order": [
+    "uit-vsmec",
+    "uit-vihsd",
+    "vispamreviews",
+    "vihos"
+  ],
+  "ready_count": 4,
+  "total_count": 4,
+  "datasets": {
+    "uit-vsmec": {
+      "status": "ready",
+      "task_type": "classification",
+      "primary_metric": "macro_f1",
+      "config_path": "configs/datasets/uit-vsmec.yaml",
+      "manifest_path": "data/manifests/uit-vsmec.json",
+      "split_counts": {
+        "train": 5548,
+        "dev": 686,
+        "test": 693
+      },
+      "dataset_fingerprint": "a81b7fec3f5032502dd8a952e920e726646d1d7c16d9fd5a80be03157426ce4c"
+    },
+    "uit-vihsd": {
+      "status": "ready",
+      "task_type": "classification",
+      "primary_metric": "macro_f1",
+      "config_path": "configs/datasets/uit-vihsd.yaml",
+      "manifest_path": "data/manifests/uit-vihsd.json",
+      "split_counts": {
+        "train": 24046,
+        "dev": 2672,
+        "test": 6680
+      },
+      "dataset_fingerprint": "3afbfabcadcaa332e0c29f8295de27103877573717c54e7d179367141e3f8638"
+    },
+    "vispamreviews": {
+      "status": "ready",
+      "task_type": "classification",
+      "primary_metric": "macro_f1",
+      "config_path": "configs/datasets/vispamreviews.yaml",
+      "manifest_path": "data/manifests/vispamreviews.json",
+      "split_counts": {
+        "train": 14306,
+        "dev": 1590,
+        "test": 3974
+      },
+      "dataset_fingerprint": "797207a24223a8d926c0bbfa72b8a3fd7b2a30caaed166e0df6a41296b8b395b"
+    },
+    "vihos": {
+      "status": "ready",
+      "task_type": "span_extraction",
+      "primary_metric": "span_macro_f1",
+      "config_path": "configs/datasets/vihos.yaml",
+      "manifest_path": "data/manifests/vihos.json",
+      "split_counts": {
+        "train": 8844,
+        "dev": 1106,
+        "test": 1106
+      },
+      "dataset_fingerprint": "863d539ab9aba41611a14438bdfb085cd2d27599a0cbc56350e2ec2d246c9e53"
+    }
+  },
+  "ready_datasets_fingerprint": "0c64afdfb0259e36a7181be30bedcba52d362c1f82a93b37e997c5e28a57e522",
+  "created_at_utc": "2026-12-14T14:49:01.598833+00:00",
+  "git_commit": "5944f85c9ab92e6773230c59a7926612195da126"
+}
