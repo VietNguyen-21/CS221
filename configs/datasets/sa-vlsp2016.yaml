@@ -1,0 +1,50 @@
+dataset_name: sa-vlsp2016
+task_type: classification
+schema_version: "1.0.0"
+seed: 42
+primary_metric: macro_f1
+metrics:
+  - accuracy
+  - weighted_f1
+  - macro_f1
+num_labels: 3
+source:
+  name: ura-hcmut/vlsp2016
+  url: https://huggingface.co/datasets/ura-hcmut/vlsp2016
+  original_url: https://vlsp.org.vn/resources-vlsp2016
+  license: CC-BY-NC-SA-4.0
+  type: huggingface_train_test_csv
+  split_urls:
+    train: https://huggingface.co/datasets/ura-hcmut/vlsp2016/resolve/main/vlsp2016_train.csv
+    test: https://huggingface.co/datasets/ura-hcmut/vlsp2016/resolve/main/vlsp2016_test.csv
+raw_dir: data/raw/sa-vlsp2016
+processed_dir: data/processed/sa-vlsp2016
+manifest_path: data/manifests/sa-vlsp2016.json
+dev_ids_manifest_path: data/manifests/sa-vlsp2016_dev_ids.json
+paper_counts:
+  train: 5100
+  dev: null
+  test: 1050
+raw_splits:
+  train: vlsp2016_train.csv
+  test: vlsp2016_test.csv
+columns:
+  text: Data
+  label: Class
+raw_label_map:
+  negative: NEG
+  neutral: NEU
+  positive: POS
+label2id:
+  NEG: 0
+  NEU: 1
+  POS: 2
+id2label:
+  0: NEG
+  1: NEU
+  2: POS
+dev_split:
+  method: sklearn_stratified_train_test_split
+  dev_ratio: 0.1
+  seed: 42
+  input_order_description: "vlsp2016_train.csv row order 0..N-1 (negative -> positive -> neutral)"

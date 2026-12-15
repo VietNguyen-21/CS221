@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+import sklearn
+
 from src.data.duplicates import analyze_dataset_duplicates
 from src.data.hashing import compute_dataset_fingerprint, compute_split_fingerprint
 from src.data.io_utils import get_git_commit_hash, load_yaml, write_json, write_jsonl
@@ -12,6 +14,7 @@ from src.data.loaders import (
     load_vihos_span_split,
     resolve_repo_path,
 )
+from src.data.sa_vlsp2016 import build_sa_dev_ids_payload, split_sa_train_dev
 from src.data.schema import (
     SCHEMA_VERSION,
     count_label_distribution,
@@ -23,6 +26,7 @@ DEFAULT_DATASET_ORDER: tuple[str, ...] = (
     "uit-vsmec",
     "uit-vihsd",
     "vispamreviews",
+    "sa-vlsp2016",
     "vihos",
 )
 
@@ -65,6 +69,7 @@ def _finalize_ready_dataset(
     splits_records: Mapping[str, list[dict[str, Any]]],
     dropped_by_split: Mapping[str, list[dict[str, Any]]],
     git_commit: str,
+    extra_metadata: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Write processed JSONL splits, duplicate reports, and full dataset manifest."""
     dataset_name = str(config["dataset_name"])
@@ -124,6 +129,8 @@ def _finalize_ready_dataset(
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
     }
+    if extra_metadata:
+        manifest.update(extra_metadata)
     write_json(manifest_path, manifest)
     return manifest
 
@@ -137,6 +144,7 @@ def process_single_dataset(
     config = load_yaml(config_path)
     dataset_name = str(config["dataset_name"])
     task_type = str(config["task_type"])
+    source_type = str(config["source"]["type"])
     git_commit = get_git_commit_hash(repo_root)
     manifest_path = resolve_repo_path(repo_root, config["manifest_path"])
     raw_paths = ensure_raw_split_paths(config, repo_root, download_missing=download_missing)
@@ -145,6 +153,68 @@ def process_single_dataset(
         write_json(manifest_path, missing_manifest)
         return missing_manifest
     columns = config["columns"]
+    if source_type == "huggingface_train_test_csv":
+        label2id = {str(k): int(v) for k, v in config["label2id"].items()}
+        raw_label_map = {str(k): str(v) for k, v in config["raw_label_map"].items()} if "raw_label_map" in config else None
+        raw_train_records, raw_train_dropped = load_classification_csv_split(
+            csv_path=raw_paths["train"],
+            dataset_name=dataset_name,
+            split_name="rawtrain",
+            text_column=str(columns["text"]),
+            label_column=str(columns["label"]),
+            label2id=label2id,
+            raw_label_map=raw_label_map,
+        )
+        dev_cfg = config["dev_split"]
+        dev_ratio = float(dev_cfg["dev_ratio"])
+        dev_seed = int(dev_cfg["seed"])
+        train_records, dev_records = split_sa_train_dev(
+            raw_train_records=raw_train_records,
+            dev_ratio=dev_ratio,
+            seed=dev_seed,
+        )
+        input_order_desc = str(dev_cfg.get("input_order_description", "train.csv row order 0..N-1"))
+        dev_ids_payload = build_sa_dev_ids_payload(
+            dev_records=dev_records,
+            raw_train_count=len(raw_train_records),
+            train_count=len(train_records),
+            dev_ratio=dev_ratio,
+            seed=dev_seed,
+            source_name=str(config["source"]["name"]),
+            input_order_description=input_order_desc,
+            git_commit=git_commit,
+        )
+        dev_ids_path = resolve_repo_path(repo_root, config["dev_ids_manifest_path"])
+        write_json(dev_ids_path, dev_ids_payload)
+        test_records, test_dropped = load_classification_csv_split(
+            csv_path=raw_paths["test"],
+            dataset_name=dataset_name,
+            split_name="test",
+            text_column=str(columns["text"]),
+            label_column=str(columns["label"]),
+            label2id=label2id,
+            raw_label_map=raw_label_map,
+        )
+        extra_metadata = {
+            "raw_train_total_before_split": len(raw_train_records),
+            "dev_ids_manifest_path": _to_repo_relative(dev_ids_path, repo_root),
+            "dev_ids_fingerprint": dev_ids_payload["dev_ids_fingerprint"],
+            "dev_split_protocol": {
+                "method": str(dev_cfg["method"]),
+                "sklearn_version": sklearn.__version__,
+                "dev_ratio": dev_ratio,
+                "seed": dev_seed,
+                "input_order_description": input_order_desc,
+            },
+        }
+        return _finalize_ready_dataset(
+            config=config,
+            repo_root=repo_root,
+            splits_records={"train": train_records, "dev": dev_records, "test": test_records},
+            dropped_by_split={"train": raw_train_dropped, "dev": [], "test": test_dropped},
+            git_commit=git_commit,
+            extra_metadata=extra_metadata,
+        )
     splits_records: dict[str, list[dict[str, Any]]] = {}
     dropped_by_split: dict[str, list[dict[str, Any]]] = {}
     if task_type == "span_extraction":

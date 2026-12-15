@@ -67,11 +67,23 @@ def ensure_raw_split_paths(
     repo_root: Path,
     download_missing: bool = True,
 ) -> dict[str, Path] | None:
-    """Ensure train, dev, and test raw files exist locally or return None if unavailable."""
+    """Ensure configured raw split files exist locally or return None if unavailable."""
     raw_dir = resolve_repo_path(repo_root, config["raw_dir"])
     raw_splits = config["raw_splits"]
     source = config["source"]
     source_type = str(source["type"])
+    if source_type == "huggingface_train_test_csv":
+        split_urls = source["split_urls"]
+        pair_paths = {
+            split_name: raw_dir / str(raw_splits[split_name])
+            for split_name in ("train", "test")
+        }
+        for split_name, dest in pair_paths.items():
+            if not dest.is_file() or dest.stat().st_size == 0:
+                if not download_missing:
+                    return None
+                download_file_if_missing(str(split_urls[split_name]), dest)
+        return pair_paths
     split_paths = {
         split_name: raw_dir / str(raw_splits[split_name])
         for split_name in ("train", "dev", "test")
