@@ -1,0 +1,25 @@
+dataset_name: uit-victsd
+task_type: classification
+schema_version: "1.0.0"
+seed: 42
+primary_metric: macro_f1
+metrics: [accuracy, weighted_f1, macro_f1]
+num_labels: 2
+source:
+  name: tarudesu/ViCTSD
+  url: https://huggingface.co/datasets/tarudesu/ViCTSD
+  revision: 65a073f2c48401410b264213229a6c52417f367a
+  access: public
+  type: huggingface_csv
+  split_urls:
+    train: https://huggingface.co/datasets/tarudesu/ViCTSD/resolve/65a073f2c48401410b264213229a6c52417f367a/ViCTSD_train.csv
+    dev: https://huggingface.co/datasets/tarudesu/ViCTSD/resolve/65a073f2c48401410b264213229a6c52417f367a/ViCTSD_valid.csv
+    test: https://huggingface.co/datasets/tarudesu/ViCTSD/resolve/65a073f2c48401410b264213229a6c52417f367a/ViCTSD_test.csv
+raw_dir: data/raw/uit-victsd
+processed_dir: data/processed/uit-victsd
+manifest_path: data/manifests/uit-victsd.json
+raw_splits: {train: ViCTSD_train.csv, dev: ViCTSD_valid.csv, test: ViCTSD_test.csv}
+columns: {text: Comment, label: Toxicity}
+raw_label_map: {"0": NON_TOXIC, "1": TOXIC}
+label2id: {NON_TOXIC: 0, TOXIC: 1}
+id2label: {0: NON_TOXIC, 1: TOXIC}
