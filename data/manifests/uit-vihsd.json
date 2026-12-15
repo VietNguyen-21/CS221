@@ -1,0 +1,2488 @@
+{
+  "dataset": "uit-vihsd",
+  "status": "ready",
+  "schema_version": "1.0.0",
+  "task_type": "classification",
+  "primary_metric": "macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1"
+  ],
+  "source": {
+    "name": "uitnlp/vihsd",
+    "url": "https://huggingface.co/datasets/uitnlp/vihsd",
+    "license": "MIT",
+    "access": "gated_auto_local",
+    "type": "local_csv"
+  },
+  "seed": 42,
+  "label2id": {
+    "CLEAN": 0,
+    "OFFENSIVE": 1,
+    "HATE": 2
+  },
+  "id2label": {
+    "0": "CLEAN",
+    "1": "OFFENSIVE",
+    "2": "HATE"
+  },
+  "paper_counts": {
+    "train": 24048,
+    "dev": 2672,
+    "test": 6680
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/uit-vihsd/train.jsonl",
+      "num_samples": 24046,
+      "dropped_count": 2,
+      "dropped_samples": [
+        {
+          "sample_id": "uit-vihsd_train_010950",
+          "row_index": 10950,
+          "raw_label": "1",
+          "reason": "empty_text_after_normalization"
+        },
+        {
+          "sample_id": "uit-vihsd_train_020880",
+          "row_index": 20880,
+          "raw_label": "0",
+          "reason": "empty_text_after_normalization"
+        }
+      ],
+      "fingerprint": "a0299abba3c2cbdff822942ef6f82a335106c51f8b32abf651111e1b5cf46464",
+      "label_distribution": {
+        "CLEAN": 19885,
+        "OFFENSIVE": 1605,
+        "HATE": 2556
+      }
+    },
+    "dev": {
+      "path": "data/processed/uit-vihsd/dev.jsonl",
+      "num_samples": 2672,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "c5ff1308a88e6a259447bbe2562f85eed5cacab24b6ed457f9cc8fb13eb5a481",
+      "label_distribution": {
+        "CLEAN": 2190,
+        "OFFENSIVE": 212,
+        "HATE": 270
+      }
+    },
+    "test": {
+      "path": "data/processed/uit-vihsd/test.jsonl",
+      "num_samples": 6680,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "a49f528317f2dd3534746c76ab0600debee7fb28f8483109e2c40953aa3ab1fa",
+      "label_distribution": {
+        "CLEAN": 5548,
+        "OFFENSIVE": 444,
+        "HATE": 688
+      }
+    }
+  },
+  "duplicate_summary": {
+    "exact": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 1440,
+          "extra_rows": 1503,
+          "label_conflict_groups": 132,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "91ef792ebd6b81ccfb62cf4e5afc438f196ee50414156f19ecd1a853fc54639d",
+              "labels": [
+                "CLEAN",
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_001729",
+                "uit-vihsd_train_001867",
+                "uit-vihsd_train_003568",
+                "uit-vihsd_train_010788",
+                "uit-vihsd_train_011218",
+                "uit-vihsd_train_011674",
+                "uit-vihsd_train_015413",
+                "uit-vihsd_train_016080",
+                "uit-vihsd_train_018660",
+                "uit-vihsd_train_020848"
+              ]
+            },
+            {
+              "text_hash": "6c9a3a33afae5fc6fcb25a0cc0e0682b82bc9d9bb9831a3a51541c2343e08cc9",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004055",
+                "uit-vihsd_train_007052",
+                "uit-vihsd_train_016309",
+                "uit-vihsd_train_017253",
+                "uit-vihsd_train_017384"
+              ]
+            },
+            {
+              "text_hash": "20cd06038c6226e6fec78aab393f05ca5be9ee96cc8cc5b5e86f2fe7534013cc",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_006594",
+                "uit-vihsd_train_009968",
+                "uit-vihsd_train_018167",
+                "uit-vihsd_train_019462"
+              ]
+            },
+            {
+              "text_hash": "11c0de5fdd8047c02bec2c9e0de20396bcc0e0f57268540ab002f02a11517f4b",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_012574",
+                "uit-vihsd_train_015989",
+                "uit-vihsd_train_022748"
+              ]
+            },
+            {
+              "text_hash": "1726e777e5a546ab6325fecb691f8e501f1324cc5d42861433a6a9bdcf577d12",
+              "labels": [
+                "CLEAN",
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004238",
+                "uit-vihsd_train_004911",
+                "uit-vihsd_train_006178"
+              ]
+            },
+            {
+              "text_hash": "2ec6735eba374745ec430295316dfc43d9fb429a47eef7e652cbf121e59e3eaa",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_001769",
+                "uit-vihsd_train_012324",
+                "uit-vihsd_train_020061"
+              ]
+            },
+            {
+              "text_hash": "49eb2540ba0dbb43adf18f0d7dd81d4f944f05656b489dbbb0e7dffc7d3eecc6",
+              "labels": [
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_007074",
+                "uit-vihsd_train_013208",
+                "uit-vihsd_train_019113"
+              ]
+            },
+            {
+              "text_hash": "4bc3dca122b91338ef88dccddacbe02b1d719719ee895e4ad04ee09a5f1d59ea",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004906",
+                "uit-vihsd_train_006908",
+                "uit-vihsd_train_020912"
+              ]
+            },
+            {
+              "text_hash": "73af9b2841fe62ce0a9db6563c6054f3c639cb1d4dac034e5332aaaf40966034",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_012556",
+                "uit-vihsd_train_018226",
+                "uit-vihsd_train_022773"
+              ]
+            },
+            {
+              "text_hash": "83b7dec9a3cb430bef523fdde43fd3129bdb943543003a9eb6b3eb6077e2e6c2",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_015095",
+                "uit-vihsd_train_016923",
+                "uit-vihsd_train_021330"
+              ]
+            },
+            {
+              "text_hash": "8689208163a915bf88ddb42ca5cd367864fdc61638af339237e9ea7b19896362",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_008588",
+                "uit-vihsd_train_009041",
+                "uit-vihsd_train_023350"
+              ]
+            },
+            {
+              "text_hash": "984f69c2a4b9cbaab8adfa6bbd2ff06cde76ed2cac4409bb1945fccd395608f5",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004835",
+                "uit-vihsd_train_007983",
+                "uit-vihsd_train_015232"
+              ]
+            },
+            {
+              "text_hash": "a508de6cbcbe206398d84988a6647be981405c4d28fd4c5aa93ac6867c546a94",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_009729",
+                "uit-vihsd_train_011753",
+                "uit-vihsd_train_016729"
+              ]
+            },
+            {
+              "text_hash": "b3b8e695c7929cbc90fbfc56f303b7ffc65270fc1d17a8f11a93db52ef552e4b",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_005800",
+                "uit-vihsd_train_008028",
+                "uit-vihsd_train_018708"
+              ]
+            },
+            {
+              "text_hash": "cbd63b157a163e486317fbb990e0e3ab248940e74eafa01303c79430b3a466d9",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_001578",
+                "uit-vihsd_train_014963",
+                "uit-vihsd_train_019538"
+              ]
+            },
+            {
+              "text_hash": "e05244a8917a495ed19e8290d43136be95428ca81fdaa7c179243c9ee87ca13d",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_008534",
+                "uit-vihsd_train_009112",
+                "uit-vihsd_train_018115"
+              ]
+            },
+            {
+              "text_hash": "f46782b999f89f176b181690cabe292a29c00aef6aaf058a9e735f0cddc02fa8",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_006402",
+                "uit-vihsd_train_007634",
+                "uit-vihsd_train_019759"
+              ]
+            },
+            {
+              "text_hash": "00969be0a8ce9b16d79f3a8e9738f363ac44eb7882839356106220355475173a",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_017836",
+                "uit-vihsd_train_021017"
+              ]
+            },
+            {
+              "text_hash": "01a1eaa66f476db8eecafa2be0e8d627288c2f73ddde61f96348adb11a7879ac",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_003561",
+                "uit-vihsd_train_016255"
+              ]
+            },
+            {
+              "text_hash": "0a0631b3a90c45fafe1ed177a771202521a3b5fe22dfef8ca19e97143f099da6",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_006994",
+                "uit-vihsd_train_013479"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 21,
+          "extra_rows": 22,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "3cff6cab5923d0aba9e6c91ca24593b1b1b1f3befb28449c7fee710681fb3551",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_dev_001687",
+                "uit-vihsd_dev_002137"
+              ]
+            }
+          ]
+        },
+        "test": {
+          "duplicate_groups": 102,
+          "extra_rows": 106,
+          "label_conflict_groups": 6,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "0711ebaa4a98fc54cbfa7044345e5727b20c8c051850fdc14ac6b8acf4e745dc",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_000572",
+                "uit-vihsd_test_003821"
+              ]
+            },
+            {
+              "text_hash": "2225e2cd7f96302358550b7bb1c9c6e7b7ce27d7a16a999a0e94384d07dc8774",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_002272",
+                "uit-vihsd_test_003698"
+              ]
+            },
+            {
+              "text_hash": "83dd8756d98ffe8839715052849bfc6fabe5575cf7829d119727241b59a27ad7",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_001210",
+                "uit-vihsd_test_001647"
+              ]
+            },
+            {
+              "text_hash": "8e276560e81b1a031aa0c91f65a320de9a7fa416bdaba47b4dfc5ed50c56cc09",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_000234",
+                "uit-vihsd_test_000576"
+              ]
+            },
+            {
+              "text_hash": "954a7f7f095ab9bdaa9afee47906d582a849c8f3a88172faff2ddde56c17e2d4",
+              "labels": [
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_005587",
+                "uit-vihsd_test_006436"
+              ]
+            },
+            {
+              "text_hash": "ffe342364fa654da4c827b0f834efcd07d15a1e3080d30367bfef9356ef308b1",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_004663",
+                "uit-vihsd_test_005189"
+              ]
+            }
+          ]
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 321,
+          "rows_in_train": 351,
+          "rows_in_dev": 324,
+          "label_conflict_groups": 28,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "148ff25d47b224b33520bdd1740e284912143784b4fe95676b84aa9867d0ad55",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_011332"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000585"
+              ]
+            },
+            {
+              "text_hash": "1b8af0353f48cb6be99b5b84d96d74e040c46cc10898e55d5f47e27bd870b160",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_000979"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000068"
+              ]
+            },
+            {
+              "text_hash": "2807c5b7e0d3756fd9bc8eea4d89c378af93e23c581065153f46a5524e8ae84d",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001352"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001814"
+              ]
+            },
+            {
+              "text_hash": "34b2f23e4bda71b178c1bcc73d2ceadd7260d201b1557673c0e76d42c41aec37",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_017322"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001880"
+              ]
+            },
+            {
+              "text_hash": "38673f4cf4948a6d104f894ab3a22b8106d4c87d88593f8e59a7ebc07f18bee3",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_007816"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000596"
+              ]
+            },
+            {
+              "text_hash": "4cc548ce53cf2b858b9110ca7f396ac08592c6d1181b5960f3457d374fd38689",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013467"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000248"
+              ]
+            },
+            {
+              "text_hash": "72071a9011c7ffb00bd6d44fcdac0b910726137bca9f510a187c26e8f9128aef",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_014573"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001049"
+              ]
+            },
+            {
+              "text_hash": "727064ed700c81c9dd8dc55e4ea535c50f7d1574587a14135ffaf29b1710d446",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_002354",
+                "uit-vihsd_train_021057"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002622"
+              ]
+            },
+            {
+              "text_hash": "75be73004170c0b03315d8bcc97d36aef3cd44c0d42c690a67dedc09950dfc15",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001073",
+                "uit-vihsd_train_021730"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000733"
+              ]
+            },
+            {
+              "text_hash": "7d3ed8fe32d8c9508f6ea8c38749af4d6d01cffa1286e3cc32931a402125891a",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_002140",
+                "uit-vihsd_train_007135"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002453"
+              ]
+            },
+            {
+              "text_hash": "831f6de134a2ff144da4faa251199290b6a65a53b121ab6d61dc0d2ab94c4751",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013953",
+                "uit-vihsd_train_020627"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001988"
+              ]
+            },
+            {
+              "text_hash": "85153bc31a3b04102bfd0d5fdd6675556e1e1ca3d48a0a6a54bf14e6fe79494a",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013249"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001810"
+              ]
+            },
+            {
+              "text_hash": "88853e14c6fdb14874172775e2342a485a901a17376db870c59238740cc08af2",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_023003"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001501"
+              ]
+            },
+            {
+              "text_hash": "91ef792ebd6b81ccfb62cf4e5afc438f196ee50414156f19ecd1a853fc54639d",
+              "train_labels": [
+                "CLEAN",
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001729",
+                "uit-vihsd_train_001867",
+                "uit-vihsd_train_003568",
+                "uit-vihsd_train_010788",
+                "uit-vihsd_train_011218",
+                "uit-vihsd_train_011674",
+                "uit-vihsd_train_015413",
+                "uit-vihsd_train_016080",
+                "uit-vihsd_train_018660",
+                "uit-vihsd_train_020848"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000351",
+                "uit-vihsd_dev_001155",
+                "uit-vihsd_dev_002449"
+              ]
+            },
+            {
+              "text_hash": "9328bc823f9c080fe799ad65fe47e44944c3cbc483156805b93fa9176bfa30e2",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_007508"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000714"
+              ]
+            },
+            {
+              "text_hash": "96e9d2e8bd34002c61b5108d64280bba75584fbfc92abe0a2d0b1dc5a3e1b53b",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_003226"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000750"
+              ]
+            },
+            {
+              "text_hash": "a4a8e31c23b1ba84803d75db68da6a91689be10b130fef05161a453d20f019da",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_023477"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001366"
+              ]
+            },
+            {
+              "text_hash": "abb1e1c12da6ca818779bd5b3ddf6a7eccf090a523ac8d4f4c1df72240b9770b",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_014162"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000106"
+              ]
+            },
+            {
+              "text_hash": "b3fd7726cf62cf638cd78f9fef1fed8db1d65177eeafebfa0615cbd07d750337",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_002237"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001116"
+              ]
+            },
+            {
+              "text_hash": "bd231a05f4c9fbc6145353c258552bab50fc9da15825959009c9e2668e3910fb",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_009930"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002598"
+              ]
+            }
+          ]
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 787,
+          "rows_in_train": 840,
+          "rows_in_test": 804,
+          "label_conflict_groups": 79,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "00389012003af8befeff420aaa22431b55b788c73a71bf5aafb0d439238c7e41",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_009116"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002653"
+              ]
+            },
+            {
+              "text_hash": "0844075e78c9b6fd8238234b871a2cf7fc265e3a2f98fbd49231553802e0aaf1",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_012362"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002630"
+              ]
+            },
+            {
+              "text_hash": "0b0622a6641dc3777d35171c7f7942f2ed15336a0584775e59e20a56b2b630d0",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008944"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000227"
+              ]
+            },
+            {
+              "text_hash": "0e4eda5e1b28298559789cf885ad5192ca26c9972ade2509a56663b09c4e7893",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_004487"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005905"
+              ]
+            },
+            {
+              "text_hash": "10187424e28dc5a9dbc07a364546c64222459ffc0185d2d8762493ab2b5c3b24",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_003139"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005821"
+              ]
+            },
+            {
+              "text_hash": "10565ba6a8c32aaa201067f3d28355639fa0bdc1a6bd53867ec87699ac4cab60",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_015983"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006463"
+              ]
+            },
+            {
+              "text_hash": "147eb8cc0777303937c0d19b85d9a41a33eabfb5daa384ba3cc5d92082842fc5",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_022902"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005518"
+              ]
+            },
+            {
+              "text_hash": "149225b5d91c2087579a82ce67f1311f61b78496dd28b6eb46f1149e33f33f58",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_006258"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001042"
+              ]
+            },
+            {
+              "text_hash": "14c8b8445d52c93ea9c02706472a85aef93f0d0920e9d6494e28b91f2260f2ff",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008645"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005938"
+              ]
+            },
+            {
+              "text_hash": "1ae88c822ae9aa67855ea54fe65509b25893cb6d605d57ad9a2c094aa22885cc",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013540"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004379"
+              ]
+            },
+            {
+              "text_hash": "1cb45edefc73a1c6c4c7dd3288b446a630dcf22e3c5e3456688f08357d0e047b",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_018770"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005347"
+              ]
+            },
+            {
+              "text_hash": "21593ccd86595146ad2eb89a73729edb11941a53ebfcb6581cd8facebb4e4a80",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008851",
+                "uit-vihsd_train_023207"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001976"
+              ]
+            },
+            {
+              "text_hash": "25b574f135a1ed08dcb1647a5361ec389ab7df97aa951aadcbedc063767bd82b",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_009967"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001070"
+              ]
+            },
+            {
+              "text_hash": "28d2a5bec23ca8eca2896f943f009cbaf9f8e669192ce529cf71af357e4ae080",
+              "train_labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_020580",
+                "uit-vihsd_train_023880"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001410"
+              ]
+            },
+            {
+              "text_hash": "2a98195cc567281f59cc87ced1bc442989c233bde00f8d737b58f0da5460bf4b",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_014617"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001677"
+              ]
+            },
+            {
+              "text_hash": "32e533a1e171d53e2a07792d373a4fe4a0c680cb6f9bd218622b094205d0ddf5",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_012372"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000945"
+              ]
+            },
+            {
+              "text_hash": "382f36c0f3135ee68604b3ef04919e05b4f5c91201c4ccd677ad3b29774d3e48",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013608"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002991"
+              ]
+            },
+            {
+              "text_hash": "3c9301d5bb6f64123864dec3c0fedac02523bde6aee9f91070fac7e82b123f8a",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_022522"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004297"
+              ]
+            },
+            {
+              "text_hash": "400b1c7dc091acd430c099a7706bdaa6c5e64f5ad7401d55b88b648f187ca9d5",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_000121"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005936"
+              ]
+            },
+            {
+              "text_hash": "41704a71ef232741ee9dd234585a6038d06643e3b77dd2ddbf67ada5eba40181",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_007910"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001099"
+              ]
+            }
+          ]
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 91,
+          "rows_in_dev": 95,
+          "rows_in_test": 94,
+          "label_conflict_groups": 13,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "04c1cc21c658159fa826bc86f0e95c9a1087504e9efb737b7a60d6cf6cc8de6f",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000362"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004455"
+              ]
+            },
+            {
+              "text_hash": "4b75262ad9be8ba28af7dfaaf31eac3a702e3795a7b60b41a5b70b67edb59e79",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000130"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004890"
+              ]
+            },
+            {
+              "text_hash": "5eb088bf393345e24097a6b85f6dbdb1c87188260de5018041ac1e6b2510f527",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001507"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006136"
+              ]
+            },
+            {
+              "text_hash": "63c8559db98df8d52787a9a1651755cafbce0d968701af519914d9c17cebdeb3",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001533"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002258"
+              ]
+            },
+            {
+              "text_hash": "68e4424dd61fcba9d475570f1054c6d2fb27dad371c8a2b2ddb046948e038586",
+              "dev_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000542"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004101"
+              ]
+            },
+            {
+              "text_hash": "71b81dd240834477678dc32dd61e0ee197d4184259bff2afcb342dbb27aa99d1",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000826"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_003366"
+              ]
+            },
+            {
+              "text_hash": "78d53e6ae7620ff56adb636da819bfaa522ec81adc61dc4981e0f7769ff90184",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000209"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_003283"
+              ]
+            },
+            {
+              "text_hash": "d910555e9489c55e8acfcda821f460c29846ca29d47ecc8c91f69e825b4ba3c8",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001948"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000464"
+              ]
+            },
+            {
+              "text_hash": "e32e4aba3561cf621ccea609cdcb2c0b33c9926633f587406d78c9e4aa9eeccf",
+              "dev_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000348"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006560"
+              ]
+            },
+            {
+              "text_hash": "f514672885ad3e32c69f50a95bc337a5493752bb328eab5664fee5aa2630497c",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002178"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000552"
+              ]
+            },
+            {
+              "text_hash": "f6e2df4629e0edb86e494974381acc53fe0d7d896a9e70337112c00f94540492",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001546"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005242"
+              ]
+            },
+            {
+              "text_hash": "f821b2f1c464d10079a393d9ab1ade97b84bf0486cc6a21ca6d17579d5213523",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000078"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000886"
+              ]
+            },
+            {
+              "text_hash": "fcbb38775aa2fa6d2ecb6029d28722efdb89d18958082c6c545284ec0ea92f67",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001301"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002670"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "near": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 1493,
+          "extra_rows": 1731,
+          "label_conflict_groups": 134,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178",
+              "labels": [
+                "CLEAN",
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_001729",
+                "uit-vihsd_train_001867",
+                "uit-vihsd_train_003568",
+                "uit-vihsd_train_010788",
+                "uit-vihsd_train_011218",
+                "uit-vihsd_train_011674",
+                "uit-vihsd_train_015413",
+                "uit-vihsd_train_016080",
+                "uit-vihsd_train_018660",
+                "uit-vihsd_train_020848"
+              ]
+            },
+            {
+              "text_hash": "adbb7410ec2d169d3be2b9595eeb4a51c53b75359113d9bb3381a65f14e069ee",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004055",
+                "uit-vihsd_train_007052",
+                "uit-vihsd_train_007483",
+                "uit-vihsd_train_016309",
+                "uit-vihsd_train_017253",
+                "uit-vihsd_train_017384"
+              ]
+            },
+            {
+              "text_hash": "b0418a0810ea2322845103dbe34a1cdc059623afc9c56f052ef4ec710a43e1ae",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_003310",
+                "uit-vihsd_train_006543",
+                "uit-vihsd_train_006594",
+                "uit-vihsd_train_009968",
+                "uit-vihsd_train_018167",
+                "uit-vihsd_train_019462"
+              ]
+            },
+            {
+              "text_hash": "755a7b3e5b3d7cedeff6dcceca489b6762e8a9f6b0fb2fafea09c80aecf8f865",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_005800",
+                "uit-vihsd_train_007464",
+                "uit-vihsd_train_008028",
+                "uit-vihsd_train_018708",
+                "uit-vihsd_train_020096"
+              ]
+            },
+            {
+              "text_hash": "12cac30557e2bfa91c87190fc46850650c547bb75951a75a2f7ac2ea32d7339e",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_008588",
+                "uit-vihsd_train_009041",
+                "uit-vihsd_train_023350"
+              ]
+            },
+            {
+              "text_hash": "191bfc832956de95f01ddb01a185cbce0a93beb72e912655d7496b2fd96dc2d1",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_008666",
+                "uit-vihsd_train_014060",
+                "uit-vihsd_train_022952"
+              ]
+            },
+            {
+              "text_hash": "3aec1b5eee371e94a2204af41850329907c3bb2570965fa337a74a9462b8e626",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004906",
+                "uit-vihsd_train_006908",
+                "uit-vihsd_train_020912"
+              ]
+            },
+            {
+              "text_hash": "4af3d36b743863e5eeee2e05cd2460cf596588ddf78ed92e825026a77c0e0d8d",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_006402",
+                "uit-vihsd_train_007634",
+                "uit-vihsd_train_019759"
+              ]
+            },
+            {
+              "text_hash": "640e8a6842299eb3283589e6668b2f32707f31df218d0fa87b83722cf797f4c3",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_008534",
+                "uit-vihsd_train_009112",
+                "uit-vihsd_train_018115"
+              ]
+            },
+            {
+              "text_hash": "71d24c6e8724702998259d5f4071a9d565dbd24563a61a206b04a4e546eef132",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_002266",
+                "uit-vihsd_train_013764",
+                "uit-vihsd_train_018576"
+              ]
+            },
+            {
+              "text_hash": "7caadbd37c7ee6ecf76a7b6d49b99a6f5332acea76713ce2292580baa5b286a8",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_001578",
+                "uit-vihsd_train_014963",
+                "uit-vihsd_train_019538"
+              ]
+            },
+            {
+              "text_hash": "7e86478b0397e4c1aea3c29aee5fa042af42db633b099fb211f2bb0a9491da2f",
+              "labels": [
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_007074",
+                "uit-vihsd_train_013208",
+                "uit-vihsd_train_019113"
+              ]
+            },
+            {
+              "text_hash": "8d7d61c6ba8e31db6d70807855879a049ac6e2cff93365df8af9ff3843599fa1",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004835",
+                "uit-vihsd_train_007983",
+                "uit-vihsd_train_015232"
+              ]
+            },
+            {
+              "text_hash": "a4e30746bffc94ee3af092b3472703ca3c087ee4662cf32872c4a17d56a76d8d",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_015095",
+                "uit-vihsd_train_016923",
+                "uit-vihsd_train_021330"
+              ]
+            },
+            {
+              "text_hash": "bc3e754ed2a77d2bb72de2555d56d94833f5b4d577054f608e487e6511575499",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_012556",
+                "uit-vihsd_train_018226",
+                "uit-vihsd_train_022773"
+              ]
+            },
+            {
+              "text_hash": "cbf29ab407269c007108cb5cdb68ebcf02d56c8ae45d1c30d32573a3ec371f5a",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_012574",
+                "uit-vihsd_train_015989",
+                "uit-vihsd_train_022748"
+              ]
+            },
+            {
+              "text_hash": "dcd349c577defeaea46de50415c48a020e6ca674f97a23a77260b3309a17073c",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_009729",
+                "uit-vihsd_train_011753",
+                "uit-vihsd_train_016729"
+              ]
+            },
+            {
+              "text_hash": "ea961dd59aed88fa9a2cc468a4b8ec788c002ae227d01e63ecbb8e4927ea50d7",
+              "labels": [
+                "CLEAN",
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_004238",
+                "uit-vihsd_train_004911",
+                "uit-vihsd_train_006178"
+              ]
+            },
+            {
+              "text_hash": "fc225c42ff4ad6d6844dcecdddd038fc6a83fe10e92bc93c5ac3dfa99892cb29",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_001769",
+                "uit-vihsd_train_012324",
+                "uit-vihsd_train_020061"
+              ]
+            },
+            {
+              "text_hash": "01bac747e61b9016352a17387109cea625a827f356bdc3f2648581abd1de9919",
+              "labels": [
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_train_008035",
+                "uit-vihsd_train_013035"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 26,
+          "extra_rows": 36,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "894c10f85e771468d3743247da0fca973a78008042000484100cc4f152508f04",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_dev_001687",
+                "uit-vihsd_dev_002137"
+              ]
+            }
+          ]
+        },
+        "test": {
+          "duplicate_groups": 115,
+          "extra_rows": 150,
+          "label_conflict_groups": 6,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "417a2156fc48a1f345210b9cd87f2763a95deb4bad0798aeea41b9dfe929bdb5",
+              "labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_000234",
+                "uit-vihsd_test_000576"
+              ]
+            },
+            {
+              "text_hash": "62c1021e83f9ebeb1cf6cac87e0c7a1106cae5b17958872017a71240ba4e8e02",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_002272",
+                "uit-vihsd_test_003698"
+              ]
+            },
+            {
+              "text_hash": "9d2a37c481a10fb9a1cc5d4fe503d5706b200d9cb814c8388b0c8390de5ad83f",
+              "labels": [
+                "HATE",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_005587",
+                "uit-vihsd_test_006436"
+              ]
+            },
+            {
+              "text_hash": "9e8fc5c9f2a0a47e313b2057d50fb8b606004ac3b27b4e9a4c7c61908ab07bfc",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_000572",
+                "uit-vihsd_test_003821"
+              ]
+            },
+            {
+              "text_hash": "bb81a39d8b1aa970c91a3484759bdc94927fa2dd6ef90805a1544fdfccfe38ab",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_001210",
+                "uit-vihsd_test_001647"
+              ]
+            },
+            {
+              "text_hash": "fed5b5f9147f1f1b547d4b46860c100691c8f203193189569f53ebbbc47797d3",
+              "labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "sample_ids": [
+                "uit-vihsd_test_004663",
+                "uit-vihsd_test_005189"
+              ]
+            }
+          ]
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 343,
+          "rows_in_train": 522,
+          "rows_in_dev": 358,
+          "label_conflict_groups": 32,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "0d1b9aaaac145903009378122e9cdd4ae9c591617172111535e64e845580ce85",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_011350"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002198"
+              ]
+            },
+            {
+              "text_hash": "0e7f0013a58b854ec83f30f4c1090deeb32fde2ab51a78a8ed1238dca0db5748",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_023003"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001501"
+              ]
+            },
+            {
+              "text_hash": "0ed6d82df3ff4422eda126a8c98cd06ea57265703915d8397b81ac6c84b5b6b7",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_014162"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000106"
+              ]
+            },
+            {
+              "text_hash": "198bed71e51d06a9cfb4daae134494b9f6f7396db49d382954edf3b1030065a8",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001499"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001948"
+              ]
+            },
+            {
+              "text_hash": "1b4f3e5846b26a2dacadd23ed45b50a5ad71adb69510f1f3b4913afea84fac8c",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013953",
+                "uit-vihsd_train_020627"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001988"
+              ]
+            },
+            {
+              "text_hash": "1cf5929dbf37c0d6b106479812cf54e8345c0638a08030d63ff44e602f158199",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_000979"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000068"
+              ]
+            },
+            {
+              "text_hash": "25f31152769fed4b3939f52c7536e46411a9d0e6976049825ac5bf5ba4c5c20b",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_002140",
+                "uit-vihsd_train_007135"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002453"
+              ]
+            },
+            {
+              "text_hash": "27dad39727aa330c73efaffc8d827ce5c7f8cab372e3e1c676e995d94180aadb",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_011332"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000585"
+              ]
+            },
+            {
+              "text_hash": "2807c5b7e0d3756fd9bc8eea4d89c378af93e23c581065153f46a5524e8ae84d",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001352"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001814"
+              ]
+            },
+            {
+              "text_hash": "4bc444a8a69f42977e82438412619e4dc641d64352669f08393e5b62c65e8472",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001958",
+                "uit-vihsd_train_002727"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001494"
+              ]
+            },
+            {
+              "text_hash": "522a45442726c9f9ddc6cdd60b3b627c4a34268a2a30910475a7347cfe32900d",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001073",
+                "uit-vihsd_train_021730"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000733"
+              ]
+            },
+            {
+              "text_hash": "57976046d927a7e472642405fdb96090aa7b5738209b66d1a3d07f7fe63ced76",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_003226"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000750"
+              ]
+            },
+            {
+              "text_hash": "640e8a6842299eb3283589e6668b2f32707f31df218d0fa87b83722cf797f4c3",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008534",
+                "uit-vihsd_train_009112",
+                "uit-vihsd_train_018115"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002379"
+              ]
+            },
+            {
+              "text_hash": "6f6249110a9bfa3d2c010d0ce465a7e6cfacd860f78a789716f43db7781940a3",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_009393",
+                "uit-vihsd_train_009790"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000258"
+              ]
+            },
+            {
+              "text_hash": "71d24c6e8724702998259d5f4071a9d565dbd24563a61a206b04a4e546eef132",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_002266",
+                "uit-vihsd_train_013764",
+                "uit-vihsd_train_018576"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001800"
+              ]
+            },
+            {
+              "text_hash": "74f2aff2aa2eac15a11ca927bab821764c6434dff39fa95531013ef1cd4696e3",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_011812"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001884"
+              ]
+            },
+            {
+              "text_hash": "755a7b3e5b3d7cedeff6dcceca489b6762e8a9f6b0fb2fafea09c80aecf8f865",
+              "train_labels": [
+                "CLEAN",
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_005800",
+                "uit-vihsd_train_007464",
+                "uit-vihsd_train_008028",
+                "uit-vihsd_train_018708",
+                "uit-vihsd_train_020096"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000839"
+              ]
+            },
+            {
+              "text_hash": "7ddbf0ee29bbf8216a7571410ba6a39f0219905a6d90488c2db1cf06d4e28e3c",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_003094"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000804"
+              ]
+            },
+            {
+              "text_hash": "803289f515c84a759c96afae63e99364c4859a5a25ce7fe2d8a303c4fedd4944",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_007816"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000596"
+              ]
+            },
+            {
+              "text_hash": "80b8005f1c21c08e390290a390d2d7d3a83796a07a26a0fac087fa7cc7314e3f",
+              "train_labels": [
+                "HATE"
+              ],
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_017322"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001880"
+              ]
+            }
+          ]
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 826,
+          "rows_in_train": 1050,
+          "rows_in_test": 886,
+          "label_conflict_groups": 84,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "01d820b45acec54e1b3dc6b3b426646bcec238a20fe0f4937a7d6182d4b1b054",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_005094"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005624"
+              ]
+            },
+            {
+              "text_hash": "06a60799fc8c8683446fa5a337225b69759d0a82cc3dcdb5cf08148a52ce1701",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_022902"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005518"
+              ]
+            },
+            {
+              "text_hash": "0811bf76ea0812eab50e244558005ad5e6871da5e127fe80361646df6e39222a",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_015983"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006463"
+              ]
+            },
+            {
+              "text_hash": "0d8f468cdc996de379b807e520d592f2f181bb802306702795457f9a30c709a6",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008944"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000227"
+              ]
+            },
+            {
+              "text_hash": "1184c8c6cf1d1b73c154e89ec5a151204c06d23c5554e21601e0d9a4288f01a9",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_013608"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002991"
+              ]
+            },
+            {
+              "text_hash": "126a5cd1402046a71aad9cac8ca3bac1c35d251138fdcde44786003f96dbfe37",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_009967"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001070"
+              ]
+            },
+            {
+              "text_hash": "134b2e6bff72257ac9a5bb5975673e0f37d6e383bc3e6b204eceb631917c6257",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_017266"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006326"
+              ]
+            },
+            {
+              "text_hash": "14b95a33df77ac4d8bfb391e29f6233941010e0ce964286b9b9fa67f95a31c97",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_015057"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005395"
+              ]
+            },
+            {
+              "text_hash": "153a75fb415b2e75ae49f846f0ca67f7283e175affcb62c3cfaf4ec81e4005d7",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_007910"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001099"
+              ]
+            },
+            {
+              "text_hash": "190844bab89f6bf1fa5e2dab97fc1d53ed88158073a6bc1ba531f32bcc1bc8d1",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_011793"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000485"
+              ]
+            },
+            {
+              "text_hash": "191bfc832956de95f01ddb01a185cbce0a93beb72e912655d7496b2fd96dc2d1",
+              "train_labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008666",
+                "uit-vihsd_train_014060",
+                "uit-vihsd_train_022952"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001281"
+              ]
+            },
+            {
+              "text_hash": "1b33d8b212105393c3f5dff12be8a739ac981547f6a89a005c1fd1609d0ec5e3",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008795"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005306"
+              ]
+            },
+            {
+              "text_hash": "1cb45edefc73a1c6c4c7dd3288b446a630dcf22e3c5e3456688f08357d0e047b",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_018770"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005347"
+              ]
+            },
+            {
+              "text_hash": "25e96c60bb68c27c46af82239d54f4e86b8e86b0a9cbfb6a275e05440882082f",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_018007"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005039"
+              ]
+            },
+            {
+              "text_hash": "29caa87adb80b4e341ecf55463c81530e4b56ff239b0a2cbdc8948fd561f9363",
+              "train_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_007563"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005289"
+              ]
+            },
+            {
+              "text_hash": "2a89f7f82fbde37e3326cfa84a6fa5b35c69047e5d034f62d8cc6cca5ff60590",
+              "train_labels": [
+                "CLEAN",
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_003522",
+                "uit-vihsd_train_006379"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006172"
+              ]
+            },
+            {
+              "text_hash": "308a0ced5a2c8a8c330abc2ba0f3bfa5ca08fee06affceee9d1d50e588ac8c0c",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_001755"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_001315"
+              ]
+            },
+            {
+              "text_hash": "30c07683ca8d7b1b23997a2447720d6efa3ed2ffe540fda1f55f507e395bfa28",
+              "train_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_014092"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002206"
+              ]
+            },
+            {
+              "text_hash": "3218dcd9047e68d55729ee0d5d19ecfd61bdb6698e521f06abc34335aa78c857",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_005544"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000138"
+              ]
+            },
+            {
+              "text_hash": "34f405a73dfaea255d96e51c424c7faa4f7c25863af6b5d1c00f66fdeb6425fc",
+              "train_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "train_sample_ids": [
+                "uit-vihsd_train_008192"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004098"
+              ]
+            }
+          ]
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 109,
+          "rows_in_dev": 125,
+          "rows_in_test": 144,
+          "label_conflict_groups": 13,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "198bed71e51d06a9cfb4daae134494b9f6f7396db49d382954edf3b1030065a8",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001948"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000464"
+              ]
+            },
+            {
+              "text_hash": "2a5e6dad7e421d5c4eb8fb88309cd171e07b6bd1231a8186d301746478064965",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000209"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_003283"
+              ]
+            },
+            {
+              "text_hash": "39681bfc38eee13d4fcb5264e293e5c78d34b4bfa777bfd492408a0749f8089a",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000078"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000886"
+              ]
+            },
+            {
+              "text_hash": "5dfcf6344ee0b1d9f11474ad22fa2b473c256dadc4db1e0d425e01477c0e3d3c",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001546"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_005242"
+              ]
+            },
+            {
+              "text_hash": "71b81dd240834477678dc32dd61e0ee197d4184259bff2afcb342dbb27aa99d1",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000826"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_003366"
+              ]
+            },
+            {
+              "text_hash": "74380b14825e1c3110930d89190ccb2188ff0e1bf3358ad55952cd9b338e74c3",
+              "dev_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000542"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004101"
+              ]
+            },
+            {
+              "text_hash": "7bdcfb4caaef933263272a591bfb24a743bc02afe7a6de50fe6a83396d2becd1",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001301"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002670"
+              ]
+            },
+            {
+              "text_hash": "abfc2de4c964b5d6eba9fe258c09617d1f837d16cef16d0590a6be785cbdc78b",
+              "dev_labels": [
+                "HATE"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000348"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006560"
+              ]
+            },
+            {
+              "text_hash": "c9373e8adbab0ff4eef1bf3934aab18070c190619ec7b3f1640250000234606a",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001533"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_002258"
+              ]
+            },
+            {
+              "text_hash": "cfb3a1ba3f021c47d2ba16a31ed4befe379801a831775a17c10b6967b25c42ce",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_001507"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_006136"
+              ]
+            },
+            {
+              "text_hash": "d9f4ac25248fe37a7e0843292da5e549336aa277ca8774ec1c796989a41c4ecd",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "HATE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_002178"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_000552"
+              ]
+            },
+            {
+              "text_hash": "dfd3042bc65dcb8f16f2576ba36274ddc8a5c063f633552cb78b7bdeaa868a30",
+              "dev_labels": [
+                "CLEAN"
+              ],
+              "test_labels": [
+                "OFFENSIVE"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000362"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004455"
+              ]
+            },
+            {
+              "text_hash": "dff9163d1bbf32fde902c5b5949e8b7bcb754ca737b2706b317e299c54c2fba5",
+              "dev_labels": [
+                "OFFENSIVE"
+              ],
+              "test_labels": [
+                "CLEAN"
+              ],
+              "dev_sample_ids": [
+                "uit-vihsd_dev_000130"
+              ],
+              "test_sample_ids": [
+                "uit-vihsd_test_004890"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "duplicate_report_local_path": "data/processed/uit-vihsd/duplicate_report.json",
+  "dataset_fingerprint": "3afbfabcadcaa332e0c29f8295de27103877573717c54e7d179367141e3f8638",
+  "created_at_utc": "2026-12-15T00:57:22.593996+00:00",
+  "git_commit": "22d9ff49d7d2247983a305812cef9c88d0c09b80"
+}

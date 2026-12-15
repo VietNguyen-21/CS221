@@ -1,0 +1,56 @@
+dataset_name: uit-vsmec
+task_type: classification
+schema_version: "1.0.0"
+seed: 42
+primary_metric: macro_f1
+metrics:
+  - accuracy
+  - weighted_f1
+  - macro_f1
+num_labels: 7
+source:
+  name: ura-hcmut/UIT-VSMEC
+  url: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC
+  license: CC-BY-NC-SA-4.0
+  type: huggingface_csv
+  split_urls:
+    train: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/train.csv
+    dev: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/validation.csv
+    test: https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC/resolve/main/test.csv
+raw_dir: data/raw/uit-vsmec
+processed_dir: data/processed/uit-vsmec
+manifest_path: data/manifests/uit-vsmec.json
+paper_counts:
+  train: 5548
+  dev: 686
+  test: 693
+raw_splits:
+  train: train.csv
+  dev: validation.csv
+  test: test.csv
+columns:
+  text: Sentence
+  label: Emotion
+label2id:
+  Anger: 0
+  Disgust: 1
+  Enjoyment: 2
+  Fear: 3
+  Other: 4
+  Sadness: 5
+  Surprise: 6
+id2label:
+  0: Anger
+  1: Disgust
+  2: Enjoyment
+  3: Fear
+  4: Other
+  5: Sadness
+  6: Surprise
+pilot:
+  output_dir: data/examples/uit-vsmec
+  manifest_path: data/manifests/uit-vsmec_pilot.json
+  predictions_example_path: data/examples/uit-vsmec/sample_predictions.jsonl
+  train_samples_per_class: 10
+  dev_samples_per_class: 5
+  seed: 42

@@ -1,0 +1,49 @@
+dataset_name: vispamreviews
+task_type: classification
+schema_version: "1.0.0"
+seed: 42
+primary_metric: macro_f1
+metrics:
+  - accuracy
+  - weighted_f1
+  - macro_f1
+num_labels: 4
+source:
+  name: sonlam1102/vispamdetection (v1)
+  url: https://github.com/sonlam1102/vispamdetection
+  archive_url: https://raw.githubusercontent.com/sonlam1102/vispamdetection/main/dataset/vispamdetection_dataset.zip
+  license: CC-BY-NC-4.0
+  type: github_zip_csv
+raw_dir: data/raw/vispamreviews
+processed_dir: data/processed/vispamreviews
+manifest_path: data/manifests/vispamreviews.json
+paper_counts:
+  train: 14306
+  dev: 1590
+  test: 3974
+archive_members:
+  train: dataset/train.csv
+  dev: dataset/dev.csv
+  test: dataset/test.csv
+raw_splits:
+  train: train.csv
+  dev: dev.csv
+  test: test.csv
+columns:
+  text: Comment
+  label: SpamLabel
+raw_label_map:
+  "0": NO-SPAM
+  "1": SPAM-1
+  "2": SPAM-2
+  "3": SPAM-3
+label2id:
+  NO-SPAM: 0
+  SPAM-1: 1
+  SPAM-2: 2
+  SPAM-3: 3
+id2label:
+  0: NO-SPAM
+  1: SPAM-1
+  2: SPAM-2
+  3: SPAM-3

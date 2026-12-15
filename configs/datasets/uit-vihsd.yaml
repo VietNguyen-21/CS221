@@ -1,0 +1,42 @@
+dataset_name: uit-vihsd
+task_type: classification
+schema_version: "1.0.0"
+seed: 42
+primary_metric: macro_f1
+metrics:
+  - accuracy
+  - weighted_f1
+  - macro_f1
+num_labels: 3
+source:
+  name: uitnlp/vihsd
+  url: https://huggingface.co/datasets/uitnlp/vihsd
+  license: MIT
+  access: gated_auto_local
+  type: local_csv
+raw_dir: data/raw/uit-vihsd
+processed_dir: data/processed/uit-vihsd
+manifest_path: data/manifests/uit-vihsd.json
+paper_counts:
+  train: 24048
+  dev: 2672
+  test: 6680
+raw_splits:
+  train: train.csv
+  dev: dev.csv
+  test: test.csv
+columns:
+  text: free_text
+  label: label_id
+raw_label_map:
+  "0": CLEAN
+  "1": OFFENSIVE
+  "2": HATE
+label2id:
+  CLEAN: 0
+  OFFENSIVE: 1
+  HATE: 2
+id2label:
+  0: CLEAN
+  1: OFFENSIVE
+  2: HATE

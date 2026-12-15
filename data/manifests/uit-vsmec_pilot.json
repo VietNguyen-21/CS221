@@ -1,0 +1,82 @@
+{
+  "dataset": "uit-vsmec",
+  "manifest_type": "pilot_slice",
+  "schema_version": "1.0.0",
+  "task_type": "classification",
+  "primary_metric": "macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1"
+  ],
+  "source": {
+    "name": "ura-hcmut/UIT-VSMEC",
+    "url": "https://huggingface.co/datasets/ura-hcmut/UIT-VSMEC",
+    "license": "CC-BY-NC-SA-4.0"
+  },
+  "seed": 42,
+  "label2id": {
+    "Anger": 0,
+    "Disgust": 1,
+    "Enjoyment": 2,
+    "Fear": 3,
+    "Other": 4,
+    "Sadness": 5,
+    "Surprise": 6
+  },
+  "id2label": {
+    "0": "Anger",
+    "1": "Disgust",
+    "2": "Enjoyment",
+    "3": "Fear",
+    "4": "Other",
+    "5": "Sadness",
+    "6": "Surprise"
+  },
+  "full_split_counts": {
+    "train": 5548,
+    "dev": 686
+  },
+  "full_dropped_counts": {
+    "train": 0,
+    "dev": 0
+  },
+  "pilot_samples_per_class": {
+    "train": 10,
+    "dev": 5
+  },
+  "splits": {
+    "train": {
+      "path": "data/examples/uit-vsmec/train.jsonl",
+      "num_samples": 70,
+      "label_distribution": {
+        "Anger": 10,
+        "Disgust": 10,
+        "Enjoyment": 10,
+        "Fear": 10,
+        "Other": 10,
+        "Sadness": 10,
+        "Surprise": 10
+      },
+      "fingerprint": "94a38490f8fe5d2f2ef75a83813caae44560108331cfcded04e92709bf0d2c31"
+    },
+    "dev": {
+      "path": "data/examples/uit-vsmec/dev.jsonl",
+      "num_samples": 35,
+      "label_distribution": {
+        "Anger": 5,
+        "Disgust": 5,
+        "Enjoyment": 5,
+        "Fear": 5,
+        "Other": 5,
+        "Sadness": 5,
+        "Surprise": 5
+      },
+      "fingerprint": "3418bbd9c9f8e281bba91a6e951e238a41d470513aad64034bf80e796ecc2a2f"
+    }
+  },
+  "example_predictions_path": "data/examples/uit-vsmec/sample_predictions.jsonl",
+  "dataset_fingerprint": "01777afae12316b142c4e140ca9f6824c076385302c07f99cc71a0570a0ec604",
+  "created_at_utc": "2026-12-13T16:20:32.030830+00:00",
+  "git_commit": "28fd9faec64c44b54a12261600b0b7b97c80d48c"
+}

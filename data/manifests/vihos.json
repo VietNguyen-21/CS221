@@ -1,0 +1,437 @@
+{
+  "dataset": "vihos",
+  "status": "ready",
+  "schema_version": "1.0.0",
+  "task_type": "span_extraction",
+  "primary_metric": "span_macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1",
+    "span_macro_f1"
+  ],
+  "source": {
+    "name": "phusroyal/ViHOS",
+    "url": "https://huggingface.co/datasets/phusroyal/ViHOS",
+    "license": "MIT",
+    "type": "huggingface_csv",
+    "split_urls": {
+      "train": "https://huggingface.co/datasets/phusroyal/ViHOS/resolve/main/train_span_extraction/train.csv",
+      "dev": "https://huggingface.co/datasets/phusroyal/ViHOS/resolve/main/train_span_extraction/dev.csv",
+      "test": "https://huggingface.co/datasets/phusroyal/ViHOS/resolve/main/test/test.csv"
+    }
+  },
+  "seed": 42,
+  "label2id": {
+    "O": 0,
+    "B-T": 1,
+    "I-T": 2
+  },
+  "id2label": {
+    "0": "O",
+    "1": "B-T",
+    "2": "I-T"
+  },
+  "paper_counts": {
+    "train": 8844,
+    "dev": 1106,
+    "test": 1106
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/vihos/train.jsonl",
+      "num_samples": 8844,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "974966a2ce9f973b6a7ffba367a352117cbfbd8be956e9651287f3d555de7e02",
+      "span_summary": {
+        "total_samples": 8844,
+        "with_spans": 4292,
+        "without_spans": 4552,
+        "total_span_segments": 10096,
+        "total_span_chars": 77410
+      }
+    },
+    "dev": {
+      "path": "data/processed/vihos/dev.jsonl",
+      "num_samples": 1106,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "2aec00a60a1ee55a2080077ef4b5457400b315990f38ee9552e871e328f68f0a",
+      "span_summary": {
+        "total_samples": 1106,
+        "with_spans": 537,
+        "without_spans": 569,
+        "total_span_segments": 1332,
+        "total_span_chars": 10066
+      }
+    },
+    "test": {
+      "path": "data/processed/vihos/test.jsonl",
+      "num_samples": 1106,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "a4a841bf4e15061367d1f48282ec3c228d33187c825949643adf096867234c7f",
+      "span_summary": {
+        "total_samples": 1106,
+        "with_spans": 531,
+        "without_spans": 575,
+        "total_span_segments": 1266,
+        "total_span_chars": 9261
+      }
+    }
+  },
+  "duplicate_summary": {
+    "exact": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 9,
+          "extra_rows": 9,
+          "label_conflict_groups": 6,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "371b1427123ae33fddaa0abcabdcf6f0f007d820537f5e1c75d755c0d97269fe",
+              "labels": [
+                "[4, 5, 6, 7, 8, 9, 10, 11]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_002801",
+                "vihos_train_008758"
+              ]
+            },
+            {
+              "text_hash": "4bc3dca122b91338ef88dccddacbe02b1d719719ee895e4ad04ee09a5f1d59ea",
+              "labels": [
+                "[17, 18, 19, 20, 21]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_006927",
+                "vihos_train_008537"
+              ]
+            },
+            {
+              "text_hash": "578d6704916eb10794257facd23c4c2640f19126fdb99f7c97b3f3c457cfc75e",
+              "labels": [
+                "[9, 10, 11]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_000085",
+                "vihos_train_007463"
+              ]
+            },
+            {
+              "text_hash": "b3b8e695c7929cbc90fbfc56f303b7ffc65270fc1d17a8f11a93db52ef552e4b",
+              "labels": [
+                "[0, 1, 2, 3]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_002623",
+                "vihos_train_006085"
+              ]
+            },
+            {
+              "text_hash": "b8c1d2c99cc7040acb6739a9ec62cfc8f159a924f2e83e77ccaa393a5435d33c",
+              "labels": [
+                "[13, 14, 15, 16, 17, 18, 19, 20]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_001997",
+                "vihos_train_007330"
+              ]
+            },
+            {
+              "text_hash": "f6d9501d50b3b1f24b0b18a1f38d9bcfb010683f8a83fd2c24a696d496428735",
+              "labels": [
+                "[8, 9, 10, 11]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_003216",
+                "vihos_train_005370"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 0,
+          "rows_in_train": 0,
+          "rows_in_dev": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 1,
+          "rows_in_train": 1,
+          "rows_in_test": 1,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "2068d4f631b1d471fb643a873a12e5193f2150ed4f9277f2e18c31da8533f29d",
+              "train_labels": [
+                "[0, 1, 2, 3, 4, 5, 6]"
+              ],
+              "test_labels": [
+                "[]"
+              ],
+              "train_sample_ids": [
+                "vihos_train_005700"
+              ],
+              "test_sample_ids": [
+                "vihos_test_001053"
+              ]
+            }
+          ]
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 1,
+          "rows_in_dev": 1,
+          "rows_in_test": 1,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "49fb83c03ce222bb108f4648f77f0ac72388453f51b8b13dfb354b4e01b86640",
+              "dev_labels": [
+                "[]"
+              ],
+              "test_labels": [
+                "[7, 8, 9, 10]"
+              ],
+              "dev_sample_ids": [
+                "vihos_dev_000266"
+              ],
+              "test_sample_ids": [
+                "vihos_test_000928"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "near": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 41,
+          "extra_rows": 79,
+          "label_conflict_groups": 10,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "12ac7bd90236495ede99be4a6f5d63c84055024c43bf3aa395b65ab039d504b3",
+              "labels": [
+                "[4, 5, 6, 7, 8, 9, 10, 11]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_002801",
+                "vihos_train_008758"
+              ]
+            },
+            {
+              "text_hash": "134b2e6bff72257ac9a5bb5975673e0f37d6e383bc3e6b204eceb631917c6257",
+              "labels": [
+                "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]",
+                "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]"
+              ],
+              "sample_ids": [
+                "vihos_train_002759",
+                "vihos_train_008737"
+              ]
+            },
+            {
+              "text_hash": "191bfc832956de95f01ddb01a185cbce0a93beb72e912655d7496b2fd96dc2d1",
+              "labels": [
+                "[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]",
+                "[6, 7, 8, 9, 10, 11, 12, 13, 15, 16]"
+              ],
+              "sample_ids": [
+                "vihos_train_004720",
+                "vihos_train_007960"
+              ]
+            },
+            {
+              "text_hash": "3aec1b5eee371e94a2204af41850329907c3bb2570965fa337a74a9462b8e626",
+              "labels": [
+                "[17, 18, 19, 20, 21]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_006927",
+                "vihos_train_008537"
+              ]
+            },
+            {
+              "text_hash": "41929dd7434659d6a21048c8c97d8e82d80c98d9856d1d6d735f64033786afc2",
+              "labels": [
+                "[9, 10, 11]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_000085",
+                "vihos_train_007463"
+              ]
+            },
+            {
+              "text_hash": "6f6249110a9bfa3d2c010d0ce465a7e6cfacd860f78a789716f43db7781940a3",
+              "labels": [
+                "[8, 9, 10, 11]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_003216",
+                "vihos_train_005370"
+              ]
+            },
+            {
+              "text_hash": "755a7b3e5b3d7cedeff6dcceca489b6762e8a9f6b0fb2fafea09c80aecf8f865",
+              "labels": [
+                "[0, 1, 2, 3]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_002623",
+                "vihos_train_006085"
+              ]
+            },
+            {
+              "text_hash": "7723ec51e119b753df341dd1a9fa9a1990b7c4ed37ae9d201d4e685a115f45ed",
+              "labels": [
+                "[13, 14, 15, 16, 17, 18, 19, 20]",
+                "[]"
+              ],
+              "sample_ids": [
+                "vihos_train_001997",
+                "vihos_train_007330"
+              ]
+            },
+            {
+              "text_hash": "b601f5a639b8dbc72fc48407cd28b77f032c7159aac835d81e908395d1442bfc",
+              "labels": [
+                "[4, 5]",
+                "[8, 9]"
+              ],
+              "sample_ids": [
+                "vihos_train_001721",
+                "vihos_train_005352"
+              ]
+            },
+            {
+              "text_hash": "cfec1eb1a422e31ef13c6ca71d98c76d0a54aaf2591c0067ccec05065dd905e7",
+              "labels": [
+                "[4, 5, 6, 7, 8, 9, 10, 11, 12]",
+                "[7, 8, 9, 10, 11, 12]"
+              ],
+              "sample_ids": [
+                "vihos_train_005407",
+                "vihos_train_005609"
+              ]
+            }
+          ]
+        },
+        "dev": {
+          "duplicate_groups": 2,
+          "extra_rows": 2,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 2,
+          "extra_rows": 2,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 6,
+          "rows_in_train": 31,
+          "rows_in_dev": 8,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 9,
+          "rows_in_train": 22,
+          "rows_in_test": 10,
+          "label_conflict_groups": 2,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "71d24c6e8724702998259d5f4071a9d565dbd24563a61a206b04a4e546eef132",
+              "train_labels": [
+                "[2, 3, 4]"
+              ],
+              "test_labels": [
+                "[0, 1, 2]"
+              ],
+              "train_sample_ids": [
+                "vihos_train_001410"
+              ],
+              "test_sample_ids": [
+                "vihos_test_000892"
+              ]
+            },
+            {
+              "text_hash": "7ed7205e0bc53bdda0726894141bd8dc0aaca0e98fa735dd9705a9d543b5d7f1",
+              "train_labels": [
+                "[0, 1, 2, 3, 4, 5, 6]"
+              ],
+              "test_labels": [
+                "[]"
+              ],
+              "train_sample_ids": [
+                "vihos_train_005700"
+              ],
+              "test_sample_ids": [
+                "vihos_test_001053"
+              ]
+            }
+          ]
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 1,
+          "rows_in_dev": 1,
+          "rows_in_test": 1,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "12f6222318e644ef516b4f57fcdd2b13606e1c873a07bfa108ff9e1d01e35699",
+              "dev_labels": [
+                "[]"
+              ],
+              "test_labels": [
+                "[7, 8, 9, 10]"
+              ],
+              "dev_sample_ids": [
+                "vihos_dev_000266"
+              ],
+              "test_sample_ids": [
+                "vihos_test_000928"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "duplicate_report_local_path": "data/processed/vihos/duplicate_report.json",
+  "dataset_fingerprint": "863d539ab9aba41611a14438bdfb085cd2d27599a0cbc56350e2ec2d246c9e53",
+  "created_at_utc": "2026-12-15T00:57:29.211199+00:00",
+  "git_commit": "22d9ff49d7d2247983a305812cef9c88d0c09b80"
+}
