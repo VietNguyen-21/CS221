@@ -1,6 +1,7 @@
-"""Reload a classification checkpoint and score a single labeled split."""
+"""Reload a checkpoint or rescore a saved ViHOS predictions file."""
 
 import argparse
+import json
 from pathlib import Path
 
 import torch
@@ -34,8 +35,14 @@ def align_labels(records, predictions):
     return list(gold_by_id.values()), [predicted_by_id[sample_id] for sample_id in gold_by_id]
 
 
-def evaluate(run_dir: Path, split: str):
+def evaluate(run_dir: Path, split: str, predictions_file: Path | None = None):
     config = read_json(run_dir / "resolved_config.json")
+    if config.get("task_type") == "span_extraction":
+        from src.vihos import evaluate_run
+
+        return evaluate_run(run_dir, config, split, predictions_file)
+    if predictions_file is not None:
+        raise ValueError("--predictions is supported for ViHOS only")
     split_file = config.get(f"{split}_file")
     if not split_file:
         raise ValueError(f"No {split} file configured for {run_dir}")
@@ -81,9 +88,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", required=True, type=Path)
     parser.add_argument("--split", required=True, choices=("dev", "test"))
+    parser.add_argument("--predictions", type=Path, help="Rescore ViHOS JSONL without loading a model or writing files")
     args = parser.parse_args()
-    metrics = evaluate(args.run_dir, args.split)
-    print(f"{args.split} Macro-F1: {metrics['macro_f1']:.8f}")
+    metrics = evaluate(args.run_dir, args.split, args.predictions)
+    if "span_macro_f1" in metrics:
+        print(json.dumps(metrics, ensure_ascii=False, indent=2))
+    else:
+        print(f"{args.split} Macro-F1: {metrics['macro_f1']:.8f}")
 
 
 if __name__ == "__main__":

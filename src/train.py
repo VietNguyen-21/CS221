@@ -1,4 +1,4 @@
-"""Fine-tune a sequence classifier and select its checkpoint on dev."""
+"""Fine-tune a sequence or ViHOS token classifier and select on dev."""
 
 import argparse
 import platform
@@ -65,7 +65,7 @@ def tokenize_records(records, tokenizer, label2id, max_length):
     ]
 
 
-def train(config_path: Path, seed: int) -> Path:
+def train(config_path: Path, seed: int, pilot: bool = False) -> Path:
     config = load_yaml(config_path)
     batch_size = config["micro_batch_size"]
     accumulation = config["gradient_accumulation_steps"]
@@ -75,6 +75,12 @@ def train(config_path: Path, seed: int) -> Path:
         raise RuntimeError("CUDA is required for the fp16 experiment")
 
     dataset_config = load_yaml(REPO_ROOT / config["dataset_config"])
+    if dataset_config["task_type"] == "span_extraction":
+        from src.train_span import train_span
+
+        return train_span(config, dataset_config, seed, pilot)
+    if pilot:
+        raise ValueError("--pilot is for ViHOS only. Classification pilots have separate configs.")
     label2id = dataset_config["label2id"]
     id2label = dataset_config["id2label"]
     validate_label_mapping(label2id, id2label)
@@ -203,8 +209,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--pilot", action="store_true", help="ViHOS: first 80 training rows, one epoch, full dev")
     args = parser.parse_args()
-    print(f"Saved run to {train(args.config, args.seed)}")
+    print(f"Saved run to {train(args.config, args.seed, args.pilot)}")
 
 
 if __name__ == "__main__":
