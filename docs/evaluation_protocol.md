@@ -7,7 +7,7 @@
   - `sample_id` được sinh cố định theo thứ tự dòng gốc (`<dataset>_<split>_<row_index:06d>`), không xáo trộn để bảo đảm ghép dự đoán giữa hai mô hình luôn khớp 100%.
   - Tệp dự đoán (`outputs/<dataset>/<model>/seed_<seed>/predictions.jsonl`): mỗi dòng gồm `sample_id` và `predicted_label` (tên nhãn chuỗi đúng theo `label2id`).
 - **Trích xuất span (`vihos`)**:
-  - Tệp chuẩn hóa (`data/processed/vihos/{train,dev,test}.jsonl`): mỗi dòng gồm `sample_id`, `text`, `index_spans` (danh sách chỉ số ký tự tăng dần), `char_spans` (danh sách đoạn nửa mở `[start, end]`).
+  - Tệp chuẩn hóa (`data/processed/vihos/{train,dev,test}.jsonl`): mỗi dòng gồm `sample_id`, `text`, `index_spans` (danh sách chỉ số ký tự tăng dần), `char_spans` (danh sách đoạn nửa mở `[start, end)`).
   - Dự đoán ViHOS quy đổi về khoảng ký tự trên văn bản gốc `text` và đối chiếu theo `sample_id`.
 
 ## 2. Chuẩn hóa văn bản và mapping nhãn
@@ -46,4 +46,43 @@
 ## 6. Độ đo đánh giá
 
 - **Phân loại (`uit-vsmec`, `uit-vihsd`, `vispamreviews`, `sa-vlsp2016`, `uit-victsd`):** báo cáo `Accuracy`, `Weighted-F1`, `Macro-F1` (làm `primary_metric`), kèm Precision/Recall/F1/Support theo từng lớp trọng tâm.
-- **Span `ViHOS`:** `span_macro_f1` và giao thức quy đổi offset chi tiết do cụm trainer và Sơn thống nhất kiểm chứng trong `src/evaluation/span.py`.
+- **ViHOS** dùng `span_macro_f1` trên dev để chọn checkpoint theo mục 7.
+
+## 7. Giao thức ViHOS cho ViSoBERT và BamiBERT
+
+[Hướng dẫn kiểm chéo, pilot và chấm lại](vihos.md) · [Evaluator](../src/evaluation/span.py) · [Ca kiểm](../tests/test_span.py)
+
+### Vị trí và định dạng
+
+Đếm code point từ 0 trên chuỗi Python gốc, không chuẩn hóa Unicode. Khoảng `[start, end)` tương ứng `text[start:end]`. Nhãn thật theo `validate_span_records`. Mỗi dòng dự đoán có đúng hai trường, kể cả khi dự đoán rỗng.
+
+```jsonl
+{"sample_id":"demo_01","predicted_char_spans":[[10,13]]}
+{"sample_id":"demo_02","predicted_char_spans":[]}
+```
+
+Ghép theo ID duy nhất, từ chối ID trống, thiếu, trùng hoặc thừa. Mỗi cặp gồm hai số nguyên (loại bool) trong miền `0 <= start < end <= len(text)`. Các khoảng tăng dần, không chồng lấn. Hai khoảng chạm biên vẫn giữ riêng để dựng BIO. Khi chấm điểm chính, lấy hợp các vị trí.
+
+### Căn chỉnh và huấn luyện
+
+1. Mỗi encoder dùng tokenizer fast riêng. Cắt bên phải ở 128 token gồm token đặc biệt, một cửa sổ mỗi câu. Giữ cả độ phủ trước khi cắt để kiểm tra ký tự bị mất. Bỏ padding, token đặc biệt, khoảng rỗng. Tỉa ký tự `isspace()` hai đầu offset, bỏ token toàn khoảng trắng. Giữ token lạ có offset hợp lệ.
+2. Sắp theo `(start, end, token_index)`. Gộp bắc cầu khi `start < end_nhóm`. Nếu bằng nhau thì mở nhóm mới. Mỗi nhóm giữ chỉ số các token gốc. Mở rộng biên phải qua các dấu có `unicodedata.combining(c) != 0` liền sau chữ hoặc dấu tổ hợp, chỉ khi dấu chưa được token nào phủ **trước khi cắt**. Dấu có token riêng bị cắt vẫn tính là mất do cắt.
+3. Khi tạo nhãn, lấy tập C các vị trí ngoài khoảng trắng của nhóm và G là gold. Nhóm dương khi `2 * len(C & G) >= len(C)`. Chọn đoạn gold có nhiều vị trí chung nhất, hòa lấy đoạn sớm hơn. Gán I-T nếu nhóm liền trước dương cho cùng đoạn, B-T nếu bắt đầu đoạn và O nếu âm. Đặt lại ở đầu câu. Ngưỡng chỉ áp dụng khi tạo nhãn. Nhánh giải mã không đọc gold.
+4. Trung bình logits thô trong mỗi nhóm theo thứ tự O, B-T, I-T. Tính cross-entropy một lần mỗi nhóm, truyền gradient qua phép trung bình. Chia tổng loss cho tổng số nhóm hợp lệ trong **cả lần tích lũy**, kể cả lần cuối ngắn hơn. Micro-batch rỗng đóng góp 0. Nếu cả lần rỗng, không bước optimizer hay scheduler. Khi suy luận chọn argmax, hòa lấy chỉ số nhỏ nhất.
+5. Dùng cùng split, fingerprint, seed 42, batch hiệu dụng 40 và ngân sách huấn luyện cho hai encoder. Chọn `span_macro_f1` dev cao nhất khi chưa làm tròn, hòa chọn epoch sớm hơn. Chỉ chấm test sau khi khóa checkpoint.
+
+### Giải mã
+
+O đóng đoạn, B-T luôn mở đoạn mới. I-T nối vào đoạn đang mở nếu khe rỗng hoặc chỉ chứa khoảng trắng, giữ các khoảng trắng này. Nếu chưa có đoạn mở hoặc khe chứa ký tự khác thì mở đoạn mới và ghi nhận một lần sửa BIO. Không lấp khe trước B-T. Phần ngoài dự đoán nhận O, kể cả phần bị cắt. Luôn chấm trên toàn bộ câu gốc.
+
+### Điểm báo cáo
+
+| Khóa | Cách tính |
+|---|---|
+| `span_macro_f1` | Với mỗi câu, G và P là tập vị trí thật và dự đoán, gồm cả khoảng trắng trong đoạn. Nếu cả hai rỗng, F1 bằng 1. Nếu chỉ một bên rỗng, F1 bằng 0. Còn lại tính hai lần số vị trí giao chia cho tổng kích thước hai tập. Lấy trung bình đều trên các câu, không chấp nhận split rỗng. |
+| `span_f1_positive`, `positive_count` | Trung bình F1 trên các câu có gold khác rỗng và số câu đó. Nếu không có, trả `null` và 0. |
+| `accuracy`, `weighted_f1`, `macro_f1` | Dựng lại BIO theo ký tự từ từng khoảng. Ký tự đầu B-T, phần còn lại I-T, bên ngoài O. Đặt lại ở đầu mỗi câu rồi ghép cả split để gọi hàm phân loại chung. Dùng đủ ba nhãn, mẫu số bằng 0 cho F1 lớp bằng 0. |
+
+Với `Mày là đồ ngu`, gold `[[7,13]]` bao gồm vị trí 9. Dự đoán `[[10,13]]` trùng 3 trong 6 vị trí thật, F1 bằng 2/3. Thêm một câu sạch dự đoán rỗng cho điểm chính 5/6 và điểm nhóm dương 2/3. Lưu điểm ở thang 0–1.
+
+Điểm chính theo [SemEval-2021 Task 5 §5.1](https://aclanthology.org/2021.semeval-1.6.pdf#page=6). Cách căn chỉnh và loss là quy ước của nhóm. [ViHOS §4.3](https://aclanthology.org/2023.eacl-main.47.pdf#page=6) và [ViSoBERT, chú thích 20](https://aclanthology.org/2023.emnlp-main.315.pdf#page=6) chưa đủ để xác minh cùng giao thức. So sánh trực tiếp hai lượt của nhóm. Giữ Acc 91,62%, WF1 91,57%, MF1 86,80% của Table 4 để tham khảo, chưa tính chênh lệch.
