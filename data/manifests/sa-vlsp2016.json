@@ -1,0 +1,183 @@
+{
+  "dataset": "sa-vlsp2016",
+  "status": "ready",
+  "schema_version": "1.0.0",
+  "task_type": "classification",
+  "primary_metric": "macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1"
+  ],
+  "source": {
+    "name": "ura-hcmut/vlsp2016",
+    "url": "https://huggingface.co/datasets/ura-hcmut/vlsp2016",
+    "original_url": "https://vlsp.org.vn/resources-vlsp2016",
+    "license": "CC-BY-NC-SA-4.0",
+    "type": "huggingface_train_test_csv",
+    "split_urls": {
+      "train": "https://huggingface.co/datasets/ura-hcmut/vlsp2016/resolve/main/vlsp2016_train.csv",
+      "test": "https://huggingface.co/datasets/ura-hcmut/vlsp2016/resolve/main/vlsp2016_test.csv"
+    }
+  },
+  "seed": 42,
+  "label2id": {
+    "NEG": 0,
+    "NEU": 1,
+    "POS": 2
+  },
+  "id2label": {
+    "0": "NEG",
+    "1": "NEU",
+    "2": "POS"
+  },
+  "paper_counts": {
+    "train": 5100,
+    "dev": null,
+    "test": 1050
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/sa-vlsp2016/train.jsonl",
+      "num_samples": 4590,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "26f97bd20b9719b3d7d9c09fa6aa554bad588a5c57d9a9eb59ea20e7d6c487fd",
+      "label_distribution": {
+        "NEG": 1530,
+        "NEU": 1530,
+        "POS": 1530
+      }
+    },
+    "dev": {
+      "path": "data/processed/sa-vlsp2016/dev.jsonl",
+      "num_samples": 510,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "7e5cd0112182c4169ed2eb6bad94352d4bbcba3484ff56730ee6707515983b37",
+      "label_distribution": {
+        "NEG": 170,
+        "NEU": 170,
+        "POS": 170
+      }
+    },
+    "test": {
+      "path": "data/processed/sa-vlsp2016/test.jsonl",
+      "num_samples": 1050,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "abd9bc96f25dfbfd90e1dcd71babb3c2c82e0061b4e8ec7f46b857de6c808753",
+      "label_distribution": {
+        "NEG": 350,
+        "NEU": 350,
+        "POS": 350
+      }
+    }
+  },
+  "duplicate_summary": {
+    "exact": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 28,
+          "extra_rows": 35,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 3,
+          "rows_in_train": 3,
+          "rows_in_dev": 3,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 6,
+          "rows_in_train": 13,
+          "rows_in_test": 6,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 1,
+          "rows_in_dev": 1,
+          "rows_in_test": 1,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    },
+    "near": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 34,
+          "extra_rows": 62,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev": {
+          "duplicate_groups": 0,
+          "extra_rows": 0,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 2,
+          "extra_rows": 3,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 7,
+          "rows_in_train": 12,
+          "rows_in_dev": 7,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 10,
+          "rows_in_train": 33,
+          "rows_in_test": 13,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 2,
+          "rows_in_dev": 2,
+          "rows_in_test": 2,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    }
+  },
+  "duplicate_report_local_path": "data/processed/sa-vlsp2016/duplicate_report.json",
+  "dataset_fingerprint": "d0a3a715075bbc13a44fb44a36218c81fa57a1db129d350f3d0d7ce8898028b1",
+  "created_at_utc": "2026-12-15T00:57:27.881198+00:00",
+  "git_commit": "22d9ff49d7d2247983a305812cef9c88d0c09b80",
+  "raw_train_total_before_split": 5100,
+  "dev_ids_manifest_path": "data/manifests/sa-vlsp2016_dev_ids.json",
+  "dev_ids_fingerprint": "a2dc995b7c3d69717b3edd633435eef637c641934b1893355f6ad9f208a5326b",
+  "dev_split_protocol": {
+    "method": "sklearn_stratified_train_test_split",
+    "sklearn_version": "1.10.0",
+    "dev_ratio": 0.1,
+    "seed": 42,
+    "input_order_description": "vlsp2016_train.csv row order 0..N-1 (negative -> positive -> neutral)"
+  }
+}
