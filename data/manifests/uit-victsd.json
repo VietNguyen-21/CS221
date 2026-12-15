@@ -1,0 +1,197 @@
+{
+  "dataset": "uit-victsd",
+  "status": "ready",
+  "schema_version": "1.0.0",
+  "task_type": "classification",
+  "primary_metric": "macro_f1",
+  "metrics": [
+    "accuracy",
+    "weighted_f1",
+    "macro_f1"
+  ],
+  "source": {
+    "name": "tarudesu/ViCTSD",
+    "url": "https://huggingface.co/datasets/tarudesu/ViCTSD",
+    "revision": "65a073f2c48401410b264213229a6c52417f367a",
+    "access": "public",
+    "type": "huggingface_csv",
+    "split_urls": {
+      "train": "https://huggingface.co/datasets/tarudesu/ViCTSD/resolve/65a073f2c48401410b264213229a6c52417f367a/ViCTSD_train.csv",
+      "dev": "https://huggingface.co/datasets/tarudesu/ViCTSD/resolve/65a073f2c48401410b264213229a6c52417f367a/ViCTSD_valid.csv",
+      "test": "https://huggingface.co/datasets/tarudesu/ViCTSD/resolve/65a073f2c48401410b264213229a6c52417f367a/ViCTSD_test.csv"
+    }
+  },
+  "seed": 42,
+  "label2id": {
+    "NON_TOXIC": 0,
+    "TOXIC": 1
+  },
+  "id2label": {
+    "0": "NON_TOXIC",
+    "1": "TOXIC"
+  },
+  "paper_counts": {},
+  "splits": {
+    "train": {
+      "path": "data/processed/uit-victsd/train.jsonl",
+      "num_samples": 7000,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "ac569f07e778a5991acee4297afeffe3c6e8a7c83574a08db3a88a91334b9307",
+      "label_distribution": {
+        "NON_TOXIC": 6241,
+        "TOXIC": 759
+      }
+    },
+    "dev": {
+      "path": "data/processed/uit-victsd/dev.jsonl",
+      "num_samples": 2000,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "658d92dfa3fcd68e6a594489e69c80d800f7db2b659101f148c5dd016b8e8dd4",
+      "label_distribution": {
+        "NON_TOXIC": 1768,
+        "TOXIC": 232
+      }
+    },
+    "test": {
+      "path": "data/processed/uit-victsd/test.jsonl",
+      "num_samples": 1000,
+      "dropped_count": 0,
+      "dropped_samples": [],
+      "fingerprint": "30261993f0eb8addeddd13f0fd3a13b00173f042c90ffd2e404356d193f6a18f",
+      "label_distribution": {
+        "NON_TOXIC": 890,
+        "TOXIC": 110
+      }
+    }
+  },
+  "duplicate_summary": {
+    "exact": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 15,
+          "extra_rows": 31,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev": {
+          "duplicate_groups": 4,
+          "extra_rows": 8,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 2,
+          "extra_rows": 3,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 16,
+          "rows_in_train": 33,
+          "rows_in_dev": 23,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "189001668b224f5f150855aad2add88bf6319a467ad797d0e36f97b8d471db2e",
+              "train_labels": [
+                "TOXIC"
+              ],
+              "dev_labels": [
+                "NON_TOXIC"
+              ],
+              "train_sample_ids": [
+                "uit-victsd_train_001426"
+              ],
+              "dev_sample_ids": [
+                "uit-victsd_dev_001469"
+              ]
+            }
+          ]
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 8,
+          "rows_in_train": 28,
+          "rows_in_test": 11,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 4,
+          "rows_in_dev": 10,
+          "rows_in_test": 7,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    },
+    "near": {
+      "within_split": {
+        "train": {
+          "duplicate_groups": 30,
+          "extra_rows": 54,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev": {
+          "duplicate_groups": 5,
+          "extra_rows": 9,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "test": {
+          "duplicate_groups": 2,
+          "extra_rows": 3,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      },
+      "between_splits": {
+        "train_vs_dev": {
+          "shared_unique_texts": 24,
+          "rows_in_train": 45,
+          "rows_in_dev": 32,
+          "label_conflict_groups": 1,
+          "label_conflict_samples_preview": [
+            {
+              "text_hash": "932a40b0e1903a87dd03d412de28070281514492e5fbf37bec1d55b960e1cf9d",
+              "train_labels": [
+                "TOXIC"
+              ],
+              "dev_labels": [
+                "NON_TOXIC"
+              ],
+              "train_sample_ids": [
+                "uit-victsd_train_001426"
+              ],
+              "dev_sample_ids": [
+                "uit-victsd_dev_001469"
+              ]
+            }
+          ]
+        },
+        "train_vs_test": {
+          "shared_unique_texts": 12,
+          "rows_in_train": 37,
+          "rows_in_test": 15,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        },
+        "dev_vs_test": {
+          "shared_unique_texts": 5,
+          "rows_in_dev": 11,
+          "rows_in_test": 8,
+          "label_conflict_groups": 0,
+          "label_conflict_samples_preview": []
+        }
+      }
+    }
+  },
+  "duplicate_report_local_path": "data/processed/uit-victsd/duplicate_report.json",
+  "dataset_fingerprint": "529c4655c7c2694400123086bac09128676ac9cb7cd2ebe2e19cc6583d8aa34a",
+  "created_at_utc": "2026-12-15T07:10:27.571384+00:00",
+  "git_commit": "unknown"
+}
