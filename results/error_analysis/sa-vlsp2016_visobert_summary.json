@@ -1,0 +1,93 @@
+{
+  "dataset": "sa-vlsp2016",
+  "split": "test",
+  "models": [
+    "visobert"
+  ],
+  "num_samples": 1050,
+  "verified_against_saved_metrics": {
+    "visobert": true
+  },
+  "overall_metrics": {
+    "visobert": {
+      "accuracy": 0.750476,
+      "weighted_f1": 0.749664,
+      "macro_f1": 0.749664
+    }
+  },
+  "per_class": [
+    {
+      "dataset": "sa-vlsp2016",
+      "model": "visobert",
+      "label": "NEG",
+      "precision": 0.742466,
+      "recall": 0.774286,
+      "f1": 0.758042,
+      "support": 350
+    },
+    {
+      "dataset": "sa-vlsp2016",
+      "model": "visobert",
+      "label": "NEU",
+      "precision": 0.711246,
+      "recall": 0.668571,
+      "f1": 0.689249,
+      "support": 350
+    },
+    {
+      "dataset": "sa-vlsp2016",
+      "model": "visobert",
+      "label": "POS",
+      "precision": 0.794944,
+      "recall": 0.808571,
+      "f1": 0.8017,
+      "support": 350
+    }
+  ],
+  "top_confusion_pairs": {
+    "visobert": [
+      {
+        "gold_label": "NEU",
+        "predicted_label": "NEG",
+        "count": 66,
+        "share_of_errors": 0.251908
+      },
+      {
+        "gold_label": "NEG",
+        "predicted_label": "NEU",
+        "count": 56,
+        "share_of_errors": 0.21374
+      },
+      {
+        "gold_label": "NEU",
+        "predicted_label": "POS",
+        "count": 50,
+        "share_of_errors": 0.19084
+      },
+      {
+        "gold_label": "POS",
+        "predicted_label": "NEU",
+        "count": 39,
+        "share_of_errors": 0.148855
+      },
+      {
+        "gold_label": "POS",
+        "predicted_label": "NEG",
+        "count": 28,
+        "share_of_errors": 0.10687
+      },
+      {
+        "gold_label": "NEG",
+        "predicted_label": "POS",
+        "count": 23,
+        "share_of_errors": 0.087786
+      }
+    ]
+  },
+  "figures": {
+    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\sa-vlsp2016_visobert_confusion_matrix.png",
+    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\sa-vlsp2016_visobert_per_class_f1.png"
+  },
+  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\sa-vlsp2016_visobert_per_class.csv",
+  "num_error_cases": 262
+}
