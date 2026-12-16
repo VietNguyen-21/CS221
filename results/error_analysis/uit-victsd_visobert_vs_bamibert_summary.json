@@ -1,0 +1,110 @@
+{
+  "dataset": "uit-victsd",
+  "split": "test",
+  "models": [
+    "visobert",
+    "bamibert"
+  ],
+  "num_samples": 1000,
+  "verified_against_saved_metrics": {
+    "visobert": true,
+    "bamibert": true
+  },
+  "overall_metrics": {
+    "visobert": {
+      "accuracy": 0.908,
+      "weighted_f1": 0.907251,
+      "macro_f1": 0.761252
+    },
+    "bamibert": {
+      "accuracy": 0.896,
+      "weighted_f1": 0.894717,
+      "macro_f1": 0.727894
+    }
+  },
+  "per_class": [
+    {
+      "dataset": "uit-victsd",
+      "model": "visobert",
+      "label": "NON_TOXIC",
+      "precision": 0.946309,
+      "recall": 0.950562,
+      "f1": 0.94843,
+      "support": 890,
+      "delta_f1_vs_second": 0.006661
+    },
+    {
+      "dataset": "uit-victsd",
+      "model": "visobert",
+      "label": "TOXIC",
+      "precision": 0.584906,
+      "recall": 0.563636,
+      "f1": 0.574074,
+      "support": 110,
+      "delta_f1_vs_second": 0.060055
+    },
+    {
+      "dataset": "uit-victsd",
+      "model": "bamibert",
+      "label": "NON_TOXIC",
+      "precision": 0.938616,
+      "recall": 0.944944,
+      "f1": 0.941769,
+      "support": 890,
+      "delta_f1_vs_second": 0.0
+    },
+    {
+      "dataset": "uit-victsd",
+      "model": "bamibert",
+      "label": "TOXIC",
+      "precision": 0.528846,
+      "recall": 0.5,
+      "f1": 0.514019,
+      "support": 110,
+      "delta_f1_vs_second": 0.0
+    }
+  ],
+  "top_confusion_pairs": {
+    "visobert": [
+      {
+        "gold_label": "TOXIC",
+        "predicted_label": "NON_TOXIC",
+        "count": 48,
+        "share_of_errors": 0.521739
+      },
+      {
+        "gold_label": "NON_TOXIC",
+        "predicted_label": "TOXIC",
+        "count": 44,
+        "share_of_errors": 0.478261
+      }
+    ],
+    "bamibert": [
+      {
+        "gold_label": "TOXIC",
+        "predicted_label": "NON_TOXIC",
+        "count": 55,
+        "share_of_errors": 0.528846
+      },
+      {
+        "gold_label": "NON_TOXIC",
+        "predicted_label": "TOXIC",
+        "count": 49,
+        "share_of_errors": 0.471154
+      }
+    ]
+  },
+  "figures": {
+    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-victsd_visobert_vs_bamibert_confusion_matrix.png",
+    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-victsd_visobert_vs_bamibert_per_class_f1.png"
+  },
+  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\uit-victsd_visobert_vs_bamibert_per_class.csv",
+  "comparison_breakdown": {
+    "both_correct": 867,
+    "only_visobert_correct": 41,
+    "only_bamibert_correct": 29,
+    "both_wrong_same_pred": 63,
+    "both_wrong_diff_pred": 0
+  },
+  "num_error_or_disagreement_cases": 133
+}

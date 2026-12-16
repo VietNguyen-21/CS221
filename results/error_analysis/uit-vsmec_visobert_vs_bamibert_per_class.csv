@@ -1,0 +1,15 @@
+dataset,model,label,precision,recall,f1,support,delta_f1_vs_second
+uit-vsmec,visobert,Anger,0.514286,0.45,0.48,40,0.065366
+uit-vsmec,visobert,Disgust,0.648649,0.727273,0.685714,132,0.067394
+uit-vsmec,visobert,Enjoyment,0.77095,0.715026,0.741935,193,-0.012586
+uit-vsmec,visobert,Fear,0.73913,0.73913,0.73913,46,0.103836
+uit-vsmec,visobert,Other,0.545455,0.651163,0.59364,129,-0.001156
+uit-vsmec,visobert,Sadness,0.752212,0.732759,0.742358,116,0.039879
+uit-vsmec,visobert,Surprise,0.611111,0.297297,0.4,37,-0.142373
+uit-vsmec,bamibert,Anger,0.404762,0.425,0.414634,40,0.0
+uit-vsmec,bamibert,Disgust,0.623077,0.613636,0.618321,132,0.0
+uit-vsmec,bamibert,Enjoyment,0.752577,0.756477,0.754522,193,0.0
+uit-vsmec,bamibert,Fear,0.692308,0.586957,0.635294,46,0.0
+uit-vsmec,bamibert,Other,0.571429,0.620155,0.594796,129,0.0
+uit-vsmec,bamibert,Sadness,0.674603,0.732759,0.702479,116,0.0
+uit-vsmec,bamibert,Surprise,0.727273,0.432432,0.542373,37,0.0

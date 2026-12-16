@@ -1,0 +1,246 @@
+{
+  "dataset": "vispamreviews",
+  "split": "test",
+  "models": [
+    "visobert",
+    "bamibert"
+  ],
+  "num_samples": 3974,
+  "verified_against_saved_metrics": {
+    "visobert": true,
+    "bamibert": true
+  },
+  "overall_metrics": {
+    "visobert": {
+      "accuracy": 0.914696,
+      "weighted_f1": 0.911912,
+      "macro_f1": 0.798892
+    },
+    "bamibert": {
+      "accuracy": 0.911173,
+      "weighted_f1": 0.912195,
+      "macro_f1": 0.805882
+    }
+  },
+  "per_class": [
+    {
+      "dataset": "vispamreviews",
+      "model": "visobert",
+      "label": "NO-SPAM",
+      "precision": 0.930953,
+      "recall": 0.964074,
+      "f1": 0.947224,
+      "support": 2867,
+      "delta_f1_vs_second": 0.002925
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "visobert",
+      "label": "SPAM-1",
+      "precision": 0.782609,
+      "recall": 0.590164,
+      "f1": 0.672897,
+      "support": 61,
+      "delta_f1_vs_second": -0.022018
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "visobert",
+      "label": "SPAM-2",
+      "precision": 0.765625,
+      "recall": 0.61442,
+      "f1": 0.681739,
+      "support": 319,
+      "delta_f1_vs_second": 0.004224
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "visobert",
+      "label": "SPAM-3",
+      "precision": 0.908962,
+      "recall": 0.878955,
+      "f1": 0.893706,
+      "support": 727,
+      "delta_f1_vs_second": -0.013091
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "bamibert",
+      "label": "NO-SPAM",
+      "precision": 0.945455,
+      "recall": 0.943146,
+      "f1": 0.944299,
+      "support": 2867,
+      "delta_f1_vs_second": 0.0
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "bamibert",
+      "label": "SPAM-1",
+      "precision": 0.719298,
+      "recall": 0.672131,
+      "f1": 0.694915,
+      "support": 61,
+      "delta_f1_vs_second": 0.0
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "bamibert",
+      "label": "SPAM-2",
+      "precision": 0.641457,
+      "recall": 0.717868,
+      "f1": 0.677515,
+      "support": 319,
+      "delta_f1_vs_second": 0.0
+    },
+    {
+      "dataset": "vispamreviews",
+      "model": "bamibert",
+      "label": "SPAM-3",
+      "precision": 0.924286,
+      "recall": 0.889959,
+      "f1": 0.906797,
+      "support": 727,
+      "delta_f1_vs_second": 0.0
+    }
+  ],
+  "top_confusion_pairs": {
+    "visobert": [
+      {
+        "gold_label": "SPAM-2",
+        "predicted_label": "NO-SPAM",
+        "count": 113,
+        "share_of_errors": 0.333333
+      },
+      {
+        "gold_label": "SPAM-3",
+        "predicted_label": "NO-SPAM",
+        "count": 77,
+        "share_of_errors": 0.227139
+      },
+      {
+        "gold_label": "NO-SPAM",
+        "predicted_label": "SPAM-2",
+        "count": 49,
+        "share_of_errors": 0.144543
+      },
+      {
+        "gold_label": "NO-SPAM",
+        "predicted_label": "SPAM-3",
+        "count": 45,
+        "share_of_errors": 0.132743
+      },
+      {
+        "gold_label": "SPAM-1",
+        "predicted_label": "NO-SPAM",
+        "count": 15,
+        "share_of_errors": 0.044248
+      },
+      {
+        "gold_label": "SPAM-3",
+        "predicted_label": "SPAM-2",
+        "count": 10,
+        "share_of_errors": 0.029499
+      },
+      {
+        "gold_label": "SPAM-2",
+        "predicted_label": "SPAM-3",
+        "count": 10,
+        "share_of_errors": 0.029499
+      },
+      {
+        "gold_label": "SPAM-1",
+        "predicted_label": "SPAM-3",
+        "count": 9,
+        "share_of_errors": 0.026549
+      },
+      {
+        "gold_label": "NO-SPAM",
+        "predicted_label": "SPAM-1",
+        "count": 9,
+        "share_of_errors": 0.026549
+      },
+      {
+        "gold_label": "SPAM-1",
+        "predicted_label": "SPAM-2",
+        "count": 1,
+        "share_of_errors": 0.00295
+      }
+    ],
+    "bamibert": [
+      {
+        "gold_label": "NO-SPAM",
+        "predicted_label": "SPAM-2",
+        "count": 114,
+        "share_of_errors": 0.322946
+      },
+      {
+        "gold_label": "SPAM-2",
+        "predicted_label": "NO-SPAM",
+        "count": 84,
+        "share_of_errors": 0.23796
+      },
+      {
+        "gold_label": "SPAM-3",
+        "predicted_label": "NO-SPAM",
+        "count": 62,
+        "share_of_errors": 0.175637
+      },
+      {
+        "gold_label": "NO-SPAM",
+        "predicted_label": "SPAM-3",
+        "count": 40,
+        "share_of_errors": 0.113314
+      },
+      {
+        "gold_label": "SPAM-3",
+        "predicted_label": "SPAM-2",
+        "count": 11,
+        "share_of_errors": 0.031161
+      },
+      {
+        "gold_label": "SPAM-1",
+        "predicted_label": "NO-SPAM",
+        "count": 10,
+        "share_of_errors": 0.028329
+      },
+      {
+        "gold_label": "NO-SPAM",
+        "predicted_label": "SPAM-1",
+        "count": 9,
+        "share_of_errors": 0.025496
+      },
+      {
+        "gold_label": "SPAM-1",
+        "predicted_label": "SPAM-3",
+        "count": 7,
+        "share_of_errors": 0.01983
+      },
+      {
+        "gold_label": "SPAM-3",
+        "predicted_label": "SPAM-1",
+        "count": 7,
+        "share_of_errors": 0.01983
+      },
+      {
+        "gold_label": "SPAM-2",
+        "predicted_label": "SPAM-3",
+        "count": 6,
+        "share_of_errors": 0.016997
+      }
+    ]
+  },
+  "figures": {
+    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\vispamreviews_visobert_vs_bamibert_confusion_matrix.png",
+    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\vispamreviews_visobert_vs_bamibert_per_class_f1.png"
+  },
+  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\vispamreviews_visobert_vs_bamibert_per_class.csv",
+  "comparison_breakdown": {
+    "both_correct": 3497,
+    "only_visobert_correct": 138,
+    "only_bamibert_correct": 124,
+    "both_wrong_same_pred": 199,
+    "both_wrong_diff_pred": 16
+  },
+  "num_error_or_disagreement_cases": 477
+}
