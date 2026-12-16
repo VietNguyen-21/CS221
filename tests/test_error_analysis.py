@@ -152,3 +152,19 @@ def test_dual_model_comparison_mode_end_to_end(tmp_path: Path) -> None:
     assert f1_path.is_file() and f1_path.read_bytes().startswith(b"\x89PNG")
     assert Path(result["cases_csv"]).is_file()
     assert Path(result["cases_jsonl"]).is_file()
+
+
+def test_dual_model_all_five_datasets_verified_and_figures_valid() -> None:
+    """Verify dual-model summaries and figures exist and match saved metrics across 5 sets."""
+    assert (SUMMARY_DIR / "all_5_classification_visobert_vs_bamibert_per_class.csv").is_file()
+    for dataset_name in ("uit-vihsd", "uit-vsmec", "vispamreviews", "sa-vlsp2016", "uit-victsd"):
+        summary_json = SUMMARY_DIR / f"{dataset_name}_visobert_vs_bamibert_summary.json"
+        per_class_csv = SUMMARY_DIR / f"{dataset_name}_visobert_vs_bamibert_per_class.csv"
+        cm_png = FIGURES_DIR / f"{dataset_name}_visobert_vs_bamibert_confusion_matrix.png"
+        f1_png = FIGURES_DIR / f"{dataset_name}_visobert_vs_bamibert_per_class_f1.png"
+        assert summary_json.is_file()
+        assert per_class_csv.is_file()
+        assert cm_png.is_file() and cm_png.read_bytes().startswith(b"\x89PNG")
+        assert f1_png.is_file() and f1_png.read_bytes().startswith(b"\x89PNG")
+        summary = read_json(summary_json)
+        assert summary["verified_against_saved_metrics"] == {"visobert": True, "bamibert": True}
