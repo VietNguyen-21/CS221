@@ -1,5 +1,6 @@
 """Shared ViHOS input preparation, grouped logits and checkpoint evaluation."""
 
+import math
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -175,14 +176,14 @@ def evaluate_run(run_dir, config, split, predictions_file=None):
         raise ValueError("Wrong BIO mapping")
     examples, alignment = prepare(tokenizer, records, config["max_length"], split)
     scores, predictions, decoding, traces = predict(model.to(device), tokenizer, examples, config, device, split)
+    if split == "dev":
+        expected = read_json(run_dir / "selection.json")["selected_span_macro_f1"]
+        if not math.isclose(scores["span_macro_f1"], expected, rel_tol=0, abs_tol=1e-6):
+            raise ValueError(f"Reloaded dev F1 {scores['span_macro_f1']} differs from {expected}")
     suffix = "_dev" if split == "dev" else ""
     write_jsonl(run_dir / f"predictions{suffix}.jsonl", predictions)
     write_json(run_dir / f"metrics{suffix}.json", scores)
     write_json(run_dir / f"diagnostics{suffix}.json", {**alignment, **decoding})
     if traces:
         write_jsonl(run_dir / f"trace{suffix}.jsonl", traces)
-    if split == "dev":
-        expected = read_json(run_dir / "selection.json")["selected_span_macro_f1"]
-        if abs(scores["span_macro_f1"] - expected) > 1e-6:
-            raise ValueError(f"Reloaded dev F1 {scores['span_macro_f1']} differs from {expected}")
     return scores

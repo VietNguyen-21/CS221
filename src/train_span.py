@@ -14,6 +14,7 @@ from transformers import (
     AutoModelForTokenClassification, AutoTokenizer, get_linear_schedule_with_warmup, set_seed,
 )
 
+from src.optimizer_policy import verify_adamw
 from src.data.io_utils import get_git_commit_hash, read_json, write_json
 from src.data.schema import validate_label_mapping
 from src.evaluation.span import BIO
@@ -99,6 +100,7 @@ def train_span(config, dataset, seed, pilot=False):
     optimizer = torch.optim.AdamW(model.parameters(), lr=config["learning_rate"],
                                   eps=config["adam_epsilon"], weight_decay=0.0,
                                   fused=device.type == "cuda")
+    observed = verify_adamw(optimizer, device.type == "cuda")
     micro = config["micro_batch_size"]
     effective = micro * config["gradient_accumulation_steps"]
     steps = math.ceil(len(train_set) / effective) * config["epochs"]
@@ -169,6 +171,8 @@ def train_span(config, dataset, seed, pilot=False):
             "versions": {p: version(p) for p in ("torch", "transformers", "tokenizers", "sentencepiece")},
             "precision": "fp16" if fp16 else "fp32", "device": str(device),
             "initial_loss_scale": 4096 if fp16 else None,
+            **observed,
+            "optimizer_requested": "adamw_fused" if device.type == "cuda" else "adamw",
             "optimizer": "adamw_fused" if device.type == "cuda" else "adamw",
             "scheduler": "linear", "warmup_steps": 0, "weight_decay": 0.0, "max_grad_norm": 1.0,
             "train_seconds": elapsed, "train_epoch_seconds": times,

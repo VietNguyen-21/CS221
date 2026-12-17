@@ -18,6 +18,7 @@ from transformers import (
     set_seed,
 )
 
+from src.optimizer_policy import classification_options, prepare_classifier
 from src.data.io_utils import get_git_commit_hash, load_yaml, read_jsonl, write_json
 from src.data.schema import validate_classification_records, validate_label_mapping
 from src.evaluation.classification import evaluate_classification
@@ -67,20 +68,42 @@ def tokenize_records(records, tokenizer, label2id, max_length):
 
 def train(config_path: Path, seed: int, pilot: bool = False) -> Path:
     config = load_yaml(config_path)
+    if config["model"] not in ("visobert", "bamibert"):
+        raise ValueError("Unknown model")
+    if Path(config["dataset"]).name != config["dataset"] or config["dataset"] in ("", ".", ".."):
+        raise ValueError("Invalid dataset name")
+    if config["dataset"] != "uit-vsmec-pilot":
+        for part in ("train", "dev", "test"):
+            if config.get(f"{part}_file") != f"data/processed/{config['dataset']}/{part}.jsonl":
+                raise ValueError(f"Unexpected {part} path for official run")
+        if seed != 42 or config["fp16"] is not True:
+            raise ValueError("Official runs require seed 42 and fp16")
+        files = [(REPO_ROOT / config[f"{part}_file"]).resolve()
+                 for part in ("train", "dev", "test")]
+        if len(set(files)) != 3:
+            raise ValueError("Expected distinct train, dev and test paths")
+        for path in files[:2]:
+            if not path.is_file():
+                raise FileNotFoundError(path)
     batch_size = config["micro_batch_size"]
     accumulation = config["gradient_accumulation_steps"]
+    if type(batch_size) is not int or type(accumulation) is not int:
+        raise ValueError("Batch and accumulation must be integers")
     if batch_size <= 0 or accumulation <= 0 or batch_size * accumulation != 40:
         raise ValueError("micro_batch_size * gradient_accumulation_steps must be 40")
     if config["fp16"] and not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for the fp16 experiment")
 
     dataset_config = load_yaml(REPO_ROOT / config["dataset_config"])
+    if config["dataset"].removesuffix("-pilot") != dataset_config["dataset_name"]:
+        raise ValueError("Experiment and dataset configuration disagree")
     if dataset_config["task_type"] == "span_extraction":
         from src.train_span import train_span
 
         return train_span(config, dataset_config, seed, pilot)
     if pilot:
         raise ValueError("--pilot is for ViHOS only. Classification pilots have separate configs.")
+    options = classification_options(config)
     label2id = dataset_config["label2id"]
     id2label = dataset_config["id2label"]
     validate_label_mapping(label2id, id2label)
@@ -129,6 +152,7 @@ def train(config_path: Path, seed: int, pilot: bool = False) -> Path:
             metric_for_best_model="macro_f1",
             greater_is_better=True,
             report_to="none",
+            **options,
         )
         if args.world_size != 1 or args.n_gpu > 1:
             raise RuntimeError("Run on one device to keep the effective batch size at 40")
@@ -143,6 +167,7 @@ def train(config_path: Path, seed: int, pilot: bool = False) -> Path:
             compute_metrics=compute_metrics,
             callbacks=[epoch_timer],
         )
+        observed = prepare_classifier(trainer) if options else {}
         is_cuda = args.device.type == "cuda"
         if is_cuda:
             torch.cuda.synchronize(args.device)
@@ -176,6 +201,7 @@ def train(config_path: Path, seed: int, pilot: bool = False) -> Path:
             "warmup_steps": args.get_warmup_steps(trainer.state.max_steps),
             "weight_decay": args.weight_decay,
             "optimizer": args.optim.value,
+            **observed,
             "git_commit": get_git_commit_hash(REPO_ROOT),
             "python": platform.python_version(),
             "versions": {

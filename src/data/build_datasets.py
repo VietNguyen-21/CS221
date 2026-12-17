@@ -7,7 +7,7 @@ import sklearn
 
 from src.data.duplicates import analyze_dataset_duplicates
 from src.data.hashing import compute_dataset_fingerprint, compute_split_fingerprint
-from src.data.io_utils import get_git_commit_hash, load_yaml, write_json, write_jsonl
+from src.data.io_utils import get_git_commit_hash, load_yaml, read_json, read_jsonl, write_json, write_jsonl
 from src.data.loaders import (
     ensure_raw_split_paths,
     load_classification_csv_split,
@@ -22,13 +22,25 @@ from src.data.schema import (
     validate_label_mapping,
 )
 
-DEFAULT_DATASET_ORDER: tuple[str, ...] = (
+PAPER_DATASET_ORDER: tuple[str, ...] = (
     "uit-vsmec",
     "uit-vihsd",
     "vispamreviews",
     "sa-vlsp2016",
     "vihos",
 )
+DEFAULT_DATASET_ORDER = (*PAPER_DATASET_ORDER, "uit-victsd")
+
+
+def generated_config(path: Path, root: Path) -> dict:
+    """Keep tracked manifests and the SA split reference immutable."""
+    config = load_yaml(path)
+    for key in ("manifest_path", "dev_ids_manifest_path"):
+        if key in config:
+            original = resolve_repo_path(root, config[key])
+            if original.resolve().is_relative_to((root / "data/manifests").resolve()):
+                config[key] = f"data/processed/_manifests/{original.name}"
+    return config
 
 
 def _to_repo_relative(path: Path, repo_root: Path) -> str:
@@ -91,7 +103,11 @@ def _finalize_ready_dataset(
         records = splits_records[split_name]
         dropped = dropped_by_split.get(split_name, [])
         out_path = processed_dir / f"{split_name}.jsonl"
-        write_jsonl(out_path, records)
+        if out_path.exists():
+            if read_jsonl(out_path) != records:
+                raise FileExistsError(f"Processed split differs. Build in a clean copy: {out_path}")
+        else:
+            write_jsonl(out_path, records)
         fp = compute_split_fingerprint(records, label_field=label_field)
         split_fingerprints[split_name] = fp
         split_entry: dict[str, Any] = {
@@ -141,7 +157,7 @@ def process_single_dataset(
     download_missing: bool = True,
 ) -> dict[str, Any]:
     """Process one configured dataset into processed JSONL splits and a manifest JSON."""
-    config = load_yaml(config_path)
+    config = generated_config(config_path, repo_root)
     dataset_name = str(config["dataset_name"])
     task_type = str(config["task_type"])
     source_type = str(config["source"]["type"])
@@ -185,6 +201,9 @@ def process_single_dataset(
             git_commit=git_commit,
         )
         dev_ids_path = resolve_repo_path(repo_root, config["dev_ids_manifest_path"])
+        reference = repo_root / "data/manifests/sa-vlsp2016_dev_ids.json"
+        if reference.exists() and read_json(reference)["dev_sample_ids"] != dev_ids_payload["dev_sample_ids"]:
+            raise ValueError("SA dev IDs differ from the reference")
         write_json(dev_ids_path, dev_ids_payload)
         test_records, test_dropped = load_classification_csv_split(
             csv_path=raw_paths["test"],
@@ -260,7 +279,21 @@ def build_all_datasets(
     download_missing: bool = True,
 ) -> dict[str, Any]:
     """Process all configured datasets and write the master all_datasets manifest."""
-    targets = list(dataset_names) if dataset_names else list(DEFAULT_DATASET_ORDER)
+    targets = list(DEFAULT_DATASET_ORDER if dataset_names is None else dataset_names)
+    if not targets or len(set(targets)) != len(targets) or set(targets) - set(DEFAULT_DATASET_ORDER):
+        raise ValueError("Expected distinct supported dataset names")
+    output_manifest_path = resolve_repo_path(repo_root, output_manifest_path).resolve()
+    if output_manifest_path.is_relative_to((repo_root / "data/manifests").resolve()):
+        raise ValueError("Reference manifests are read-only")
+    if output_manifest_path.exists():
+        raise FileExistsError(f"Choose a fresh --output-manifest: {output_manifest_path}")
+    for name in targets:
+        cfg = generated_config(config_dir / f"{name}.yaml", repo_root)
+        if cfg["dataset_name"] != name:
+            raise ValueError(f"Dataset name mismatch: {name}")
+        if any(output_manifest_path == resolve_repo_path(repo_root, cfg[key]).resolve()
+               for key in ("manifest_path", "dev_ids_manifest_path") if key in cfg):
+            raise ValueError("Master path conflicts with dataset manifest")
     git_commit = get_git_commit_hash(repo_root)
     datasets_summary: dict[str, Any] = {}
     ready_fingerprints: dict[str, str] = {}
@@ -271,7 +304,11 @@ def build_all_datasets(
             repo_root=repo_root,
             download_missing=download_missing,
         )
-        config = load_yaml(config_path)
+        config = generated_config(config_path, repo_root)
+        reference = repo_root / "data/manifests" / f"{dataset_name}.json"
+        if manifest["status"] == "ready" and reference.exists():
+            if read_json(reference)["dataset_fingerprint"] != manifest["dataset_fingerprint"]:
+                raise ValueError(f"Generated fingerprint differs from reference: {dataset_name}")
         split_counts = {
             split_name: int(split_info["num_samples"])
             for split_name, split_info in manifest.get("splits", {}).items()
@@ -302,6 +339,8 @@ def build_all_datasets(
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit,
     }
+    if output_manifest_path.exists():
+        raise FileExistsError(output_manifest_path)
     write_json(output_manifest_path, master_manifest)
     return master_manifest
 
@@ -311,8 +350,10 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build processed splits, duplicate reports, and manifests.")
     parser.add_argument("--config-dir", type=Path, default=Path("configs/datasets"))
     parser.add_argument("--repo-root", type=Path, default=Path("."))
-    parser.add_argument("--output-manifest", type=Path, default=Path("data/manifests/all_datasets.json"))
-    parser.add_argument("--datasets", nargs="*", default=None)
+    parser.add_argument("--output-manifest", type=Path)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--datasets", nargs="+", choices=DEFAULT_DATASET_ORDER)
+    group.add_argument("--paper-only", action="store_true", help="Build the five original datasets")
     parser.add_argument("--no-download", action="store_true")
     return parser.parse_args()
 
@@ -322,18 +363,21 @@ def main() -> None:
     args = parse_args()
     repo_root = args.repo_root.resolve()
     config_dir = resolve_repo_path(repo_root, args.config_dir)
-    output_manifest = resolve_repo_path(repo_root, args.output_manifest)
+    names = PAPER_DATASET_ORDER if args.paper_only else args.datasets
+    tag = "paper" if args.paper_only else ("subset" if args.datasets else "all_six")
+    output_manifest = args.output_manifest or Path(f"data/processed/_manifests/{tag}.json")
     master = build_all_datasets(
         config_dir=config_dir,
         repo_root=repo_root,
         output_manifest_path=output_manifest,
-        dataset_names=args.datasets,
+        dataset_names=names,
         download_missing=not args.no_download,
     )
     print(
         f"Processed {master['ready_count']}/{master['total_count']} ready datasets | "
         f"ready_datasets_fingerprint={master['ready_datasets_fingerprint']}"
     )
+    print(f"Manifest: {resolve_repo_path(repo_root, output_manifest)}")
     for name, info in master["datasets"].items():
         print(f"  {name}: status={info['status']} splits={info['split_counts']} fp={info['dataset_fingerprint']}")
 
