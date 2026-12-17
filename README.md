@@ -1,19 +1,25 @@
 # CS221.R11 · Tái lập ViSoBERT và so sánh với BamiBERT
 
+**Nhóm 16 · Lớp CS221.R11**
+
+**Giảng viên hướng dẫn** Nguyễn Thị Quý
+
+**GitHub của nhóm** — <https://github.com/VietNguyen-21/CS221>
+
 Nhóm tái lập năm tác vụ trong [bài báo ViSoBERT tại EMNLP 2023](https://aclanthology.org/2023.emnlp-main.315/), bổ sung bài toán phát hiện bình luận độc hại trên UIT-ViCTSD và so sánh hai mô hình trên cùng sáu bộ dữ liệu. Mỗi mô hình chạy một lần trên mỗi bộ với seed 42, tổng cộng 12 lượt.
 
-[Mã nguồn](https://github.com/VietNguyen-21/CS221) · [Dữ liệu và nhãn](data/README.md) · [Kết quả test](results/summary.csv) · [Biểu đồ](results/figures/) · [Thư mục slide](docs/slides/)
+[Dữ liệu và nhãn](https://github.com/VietNguyen-21/CS221/blob/main/data/README.md) · [Kết quả test](https://github.com/VietNguyen-21/CS221/blob/main/results/summary.csv) · [Biểu đồ](https://github.com/VietNguyen-21/CS221/tree/main/results/figures) · [Thư mục slide](https://github.com/VietNguyen-21/CS221/tree/main/docs/slides)
 
 ## Thành viên và phạm vi thực nghiệm
 
-Mỗi hàng dưới đây tương ứng với ba lượt chạy trong [bảng nguồn kết quả](results/sources.csv).
+Mỗi hàng dưới đây tương ứng với ba lượt chạy trong [bảng nguồn kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/sources.csv).
 
-| Thành viên | Mô hình | Bộ dữ liệu |
-|---|---|---|
-| Nguyễn Duy Thành | ViSoBERT | UIT-VSMEC, SA-VLSP2016, ViSpamReviews |
-| Đỗ Thành Sơn | ViSoBERT | UIT-ViHSD, ViHOS, UIT-ViCTSD |
-| Nguyễn Quốc Việt | BamiBERT | UIT-VSMEC, ViSpamReviews, ViHOS |
-| Đào Minh Quân | BamiBERT | SA-VLSP2016, UIT-ViHSD, UIT-ViCTSD |
+| MSSV | Họ và tên | Mô hình | Bộ dữ liệu |
+|---|---|---|---|
+| 24521525 | Đỗ Thành Sơn | ViSoBERT | UIT-ViHSD, ViHOS, UIT-ViCTSD |
+| 24522001 | Nguyễn Quốc Việt | BamiBERT | UIT-VSMEC, ViSpamReviews, ViHOS |
+| 24521424 | Đào Minh Quân | BamiBERT | SA-VLSP2016, UIT-ViHSD, UIT-ViCTSD |
+| 24521625 | Nguyễn Duy Thành | ViSoBERT | UIT-VSMEC, SA-VLSP2016, ViSpamReviews |
 
 Thư mục slide hiện chưa có bản trình chiếu. Để hỏi về quyền đọc kho mã hoặc các gói kết quả riêng, liên hệ [chủ kho mã](https://github.com/VietNguyen-21) qua kênh liên lạc của lớp.
 
@@ -85,10 +91,10 @@ Bản mã dùng để soạn hướng dẫn là [4fe443d](https://github.com/Vie
 
 | Đường dẫn | Bạn sẽ tìm thấy gì? |
 |---|---|
-| [configs/](configs/) | Nguồn dữ liệu, nhãn, mô hình, phiên bản trọng số và tham số huấn luyện |
-| [data/](data/) | Ví dụ và danh sách mã băm tham chiếu. Dữ liệu đầy đủ cần chuẩn bị ở B2 |
-| [src/](src/), [scripts/](scripts/), [tests/](tests/) | Mã xử lý, lệnh chạy thực nghiệm và bộ kiểm thử |
-| [results/](results/) | Bảng và hình đã khóa SHA-256. Giữ nguyên khi chạy lại |
+| [configs/](https://github.com/VietNguyen-21/CS221/tree/main/configs) | Nguồn dữ liệu, nhãn, mô hình, phiên bản trọng số và tham số huấn luyện |
+| [data/](https://github.com/VietNguyen-21/CS221/tree/main/data) | Ví dụ và danh sách mã băm tham chiếu. Dữ liệu đầy đủ cần chuẩn bị ở B2 |
+| [src/](https://github.com/VietNguyen-21/CS221/tree/main/src), [scripts/](https://github.com/VietNguyen-21/CS221/tree/main/scripts), [tests/](https://github.com/VietNguyen-21/CS221/tree/main/tests) | Mã xử lý, lệnh chạy thực nghiệm và bộ kiểm thử |
+| [results/](https://github.com/VietNguyen-21/CS221/tree/main/results) | Bảng và hình đã khóa SHA-256. Giữ nguyên khi chạy lại |
 | `outputs/` | Nơi lưu trọng số, dự đoán và điểm do máy bạn tạo |
 
 Nếu mở cửa sổ mới, quay về thư mục dự án bằng `Set-Location "$HOME\CS221"` (Windows) hoặc `cd "$HOME/CS221"` (Linux/macOS), rồi chạy lại dòng kích hoạt môi trường tương ứng ở A1 hoặc B1. Nếu bạn đã chọn chỗ lưu khác, thay đường dẫn cho phù hợp.
@@ -161,7 +167,7 @@ Nếu khác, kiểm tra phiên bản, `.gitattributes` và các tệp thiếu tr
 <a id="scores"></a>
 ### A3. Đọc điểm test
 
-Điểm dưới đây lấy từ [summary.csv](results/summary.csv), cột `primary_score` nhân 100, làm tròn hai chữ số. Mỗi hàng so sánh hai mô hình trên cùng tập test.
+Điểm dưới đây lấy từ [summary.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/summary.csv), cột `primary_score` nhân 100, làm tròn hai chữ số. Mỗi hàng so sánh hai mô hình trên cùng tập test.
 
 | Bộ dữ liệu | Tác vụ | Chỉ số chính | ViSoBERT (%) | BamiBERT (%) |
 |---|---|---|---:|---:|
@@ -174,7 +180,7 @@ Nếu khác, kiểm tra phiên bản, `.gitattributes` và các tệp thiếu tr
 
 Ví dụ, trên UIT-ViCTSD, ViSoBERT cao hơn BamiBERT **3,68 điểm phần trăm**. Hãy trừ hai điểm gốc trước khi nhân 100 và làm tròn. Với ViHOS, dùng `span_macro_f1` theo bình luận, tránh nhầm với `macro_f1` theo nhãn ký tự.
 
-Xem [dev.csv](results/dev.csv) để biết nhóm chọn mô hình ở epoch nào và [hướng dẫn đọc kết quả](results/README.md) để tra nguồn, lỗi từng lớp và các trường hợp hai mô hình dự đoán khác nhau. **Bạn có thể dừng tại đây nếu chỉ cần kiểm tra kết quả công bố.**
+Xem [dev.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/dev.csv) để biết nhóm chọn mô hình ở epoch nào và [hướng dẫn đọc kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md) để tra nguồn, lỗi từng lớp và các trường hợp hai mô hình dự đoán khác nhau. **Bạn có thể dừng tại đây nếu chỉ cần kiểm tra kết quả công bố.**
 
 ### A4. Tùy chọn cho người có tệp thực nghiệm riêng
 
@@ -186,7 +192,7 @@ Hai thao tác này phục vụ kiểm tra sâu. Người tự chạy từ dữ l
 **Dựng lại bảng gốc**
 
 1. Xin bốn gói từ các thành viên ở đầu trang cùng danh sách SHA-256 riêng. Đặt mỗi ZIP vào một thư mục theo người gửi. Sơn và Thành cùng dùng tên `KetQua_ViSoBERT.zip`, Việt và Quân cùng dùng tên `KetQua_BamiBERT.zip`. Chọn đợt AdamW Fused của Quân.
-2. Mở [sources.csv](results/sources.csv), lọc theo `owner` rồi so sánh `zip_sha256`. Ví dụ dưới đây giả sử đã đặt gói của Sơn trong `archive/son/`. Thay đường dẫn khi kiểm ba gói còn lại.
+2. Mở [sources.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/sources.csv), lọc theo `owner` rồi so sánh `zip_sha256`. Ví dụ dưới đây giả sử đã đặt gói của Sơn trong `archive/son/`. Thay đường dẫn khi kiểm ba gói còn lại.
 3. Sau khi mã khớp, giải nén từng gói riêng. Chỉ chép các thư mục con từ `outputs/` theo cột `config_path`, `selection_path`, `metrics_path` và `prediction_path` vào `archive/outputs/`. Nếu có đường dẫn trùng, dừng và kiểm tra người gửi. Giữ bản gốc riêng.
 
 | Hệ điều hành | Lệnh kiểm ZIP |
@@ -263,7 +269,7 @@ python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda
 
 Dòng đầu cần trỏ vào `.venv-gpu`. Mong đợi `No broken requirements found.` và `2.15.0+cu132 13.2 True 1`. Nếu thấy `False`, `None` hoặc số GPU khác 1, dừng ở đây. Không đổi sang bản CPU để chạy benchmark.
 
-| Thư viện trong [requirements.txt](requirements.txt) | Công dụng |
+| Thư viện trong [requirements.txt](https://github.com/VietNguyen-21/CS221/blob/main/requirements.txt) | Công dụng |
 |---|---|
 | torch, transformers, accelerate | Tính toán trên GPU, tải mô hình và quản lý huấn luyện |
 | tokenizers, sentencepiece, protobuf | Đọc bộ tách từ và mã hóa văn bản thành token |
@@ -282,7 +288,7 @@ python -m pytest -q
 
 ### B2. Lấy sáu bộ dữ liệu
 
-Đặt tệp thô trong `data/raw/<tên bộ dữ liệu>/`. Các tên dưới đây trùng với [cấu hình dữ liệu](configs/datasets/). Mở liên kết nguồn để xem điều khoản trước khi tải.
+Đặt tệp thô trong `data/raw/<tên bộ dữ liệu>/`. Các tên dưới đây trùng với [cấu hình dữ liệu](https://github.com/VietNguyen-21/CS221/tree/main/configs/datasets). Mở liên kết nguồn để xem điều khoản trước khi tải.
 
 | Tên thư mục và nguồn | Tệp cần có | Cách chuẩn bị |
 |---|---|---|
@@ -323,14 +329,14 @@ Phải thấy đủ ba tên trên với kích thước lớn hơn 0. Mở bằng
 
 | Cấu hình | Cột văn bản / nhãn gốc | Nhãn sau xử lý | Train / dev / test |
 |---|---|---|---:|
-| [UIT-ViHSD](configs/datasets/uit-vihsd.yaml) | `free_text` / `label_id` | 0 CLEAN, 1 OFFENSIVE, 2 HATE | 24.046 / 2.672 / 6.680 |
-| [UIT-VSMEC](configs/datasets/uit-vsmec.yaml) | `Sentence` / `Emotion` | Anger, Disgust, Enjoyment, Fear, Other, Sadness, Surprise | 5.548 / 686 / 693 |
-| [SA-VLSP2016](configs/datasets/sa-vlsp2016.yaml) | `Data` / `Class` | negative → NEG, neutral → NEU, positive → POS | 4.590 / 510 / 1.050 |
-| [ViSpamReviews](configs/datasets/vispamreviews.yaml) | `Comment` / `SpamLabel` | NO-SPAM, SPAM-1, SPAM-2, SPAM-3 | 14.306 / 1.590 / 3.974 |
-| [ViHOS](configs/datasets/vihos.yaml) | `content` / `index_spans` | Vị trí ký tự, mô hình dùng O, B-T, I-T | 8.844 / 1.106 / 1.106 |
-| [UIT-ViCTSD](configs/datasets/uit-victsd.yaml) | `Comment` / `Toxicity` | 0 NON_TOXIC, 1 TOXIC | 7.000 / 2.000 / 1.000 |
+| [UIT-ViHSD](https://github.com/VietNguyen-21/CS221/blob/main/configs/datasets/uit-vihsd.yaml) | `free_text` / `label_id` | 0 CLEAN, 1 OFFENSIVE, 2 HATE | 24.046 / 2.672 / 6.680 |
+| [UIT-VSMEC](https://github.com/VietNguyen-21/CS221/blob/main/configs/datasets/uit-vsmec.yaml) | `Sentence` / `Emotion` | Anger, Disgust, Enjoyment, Fear, Other, Sadness, Surprise | 5.548 / 686 / 693 |
+| [SA-VLSP2016](https://github.com/VietNguyen-21/CS221/blob/main/configs/datasets/sa-vlsp2016.yaml) | `Data` / `Class` | negative → NEG, neutral → NEU, positive → POS | 4.590 / 510 / 1.050 |
+| [ViSpamReviews](https://github.com/VietNguyen-21/CS221/blob/main/configs/datasets/vispamreviews.yaml) | `Comment` / `SpamLabel` | NO-SPAM, SPAM-1, SPAM-2, SPAM-3 | 14.306 / 1.590 / 3.974 |
+| [ViHOS](https://github.com/VietNguyen-21/CS221/blob/main/configs/datasets/vihos.yaml) | `content` / `index_spans` | Vị trí ký tự, mô hình dùng O, B-T, I-T | 8.844 / 1.106 / 1.106 |
+| [UIT-ViCTSD](https://github.com/VietNguyen-21/CS221/blob/main/configs/datasets/uit-victsd.yaml) | `Comment` / `Toxicity` | 0 NON_TOXIC, 1 TOXIC | 7.000 / 2.000 / 1.000 |
 
-UIT-ViHSD ban đầu có 24.048 dòng train, chương trình loại hai dòng trống. SA-VLSP2016 ban đầu có 5.100 mẫu train, chương trình chia theo tỷ lệ nhãn với seed 42 rồi đối chiếu [ID dev](data/manifests/sa-vlsp2016_dev_ids.json). Các tập còn lại dùng số mẫu như bảng. Không tự lọc thêm, xáo trộn hay tách lại dữ liệu.
+UIT-ViHSD ban đầu có 24.048 dòng train, chương trình loại hai dòng trống. SA-VLSP2016 ban đầu có 5.100 mẫu train, chương trình chia theo tỷ lệ nhãn với seed 42 rồi đối chiếu [ID dev](https://github.com/VietNguyen-21/CS221/blob/main/data/manifests/sa-vlsp2016_dev_ids.json). Các tập còn lại dùng số mẫu như bảng. Không tự lọc thêm, xáo trộn hay tách lại dữ liệu.
 
 <a id="build"></a>
 
@@ -350,9 +356,9 @@ python -m src.data.build_datasets --no-download
 
 Dòng thành công bắt đầu bằng `Processed 6/6 ready datasets`. Mở `data/processed/_manifests/all_six.json` và đối chiếu `ready_count`, `total_count`, `status` và `split_counts` với bảng B2. Nếu thấy `pending_manual_download`, xử lý nguồn thiếu trước khi chạy tiếp. Dùng thư mục mới cho lần dựng mới vì chương trình bảo vệ các tệp đầu ra. Để thử riêng trong bản sao khác, có thể chọn `--paper-only` cho năm bộ gốc hoặc `--datasets uit-victsd` cho một bộ.
 
-Kiểm tra đủ 6/6 bộ sẵn sàng và đối chiếu 18 mã băm với [bản tham chiếu](data/manifests/). Mỗi bộ có ba tệp JSONL trong `data/processed/<dataset>/`. Dùng `train` để học, `dev` để chọn mô hình và `test` để chấm sau khi khóa lựa chọn.
+Kiểm tra đủ 6/6 bộ sẵn sàng và đối chiếu 18 mã băm với [bản tham chiếu](https://github.com/VietNguyen-21/CS221/tree/main/data/manifests). Mỗi bộ có ba tệp JSONL trong `data/processed/<dataset>/`. Dùng `train` để học, `dev` để chọn mô hình và `test` để chấm sau khi khóa lựa chọn.
 
-**Ví dụ phân loại** — Mỗi dòng là một đối tượng JSON. So sánh [đầu vào UIT-VSMEC](data/examples/uit-vsmec/dev.jsonl) với [dự đoán mẫu](data/examples/uit-vsmec/sample_predictions.jsonl) qua cùng `sample_id`.
+**Ví dụ phân loại** — Mỗi dòng là một đối tượng JSON. So sánh [đầu vào UIT-VSMEC](https://github.com/VietNguyen-21/CS221/blob/main/data/examples/uit-vsmec/dev.jsonl) với [dự đoán mẫu](https://github.com/VietNguyen-21/CS221/blob/main/data/examples/uit-vsmec/sample_predictions.jsonl) qua cùng `sample_id`.
 
 ```json
 {"sample_id":"uit-vsmec_dev_000002","text":"bị từ chối rồi","label":"Sadness"}
@@ -374,15 +380,15 @@ Dự đoán đúng đoạn trên có dạng
 {"sample_id":"vihos_dev_000001","predicted_char_spans":[[4,7]]}
 ```
 
-Dùng `[]` khi không có đoạn. Giữ nguyên khoảng trắng, dấu và chữ hoa vì thay đổi văn bản có thể làm lệch vị trí. Nhãn BIO lần lượt mô tả bắt đầu vùng (B-T), bên trong vùng (I-T) và bên ngoài (O). Xem [quy tắc ViHOS](docs/vihos.md).
+Dùng `[]` khi không có đoạn. Giữ nguyên khoảng trắng, dấu và chữ hoa vì thay đổi văn bản có thể làm lệch vị trí. Nhãn BIO lần lượt mô tả bắt đầu vùng (B-T), bên trong vùng (I-T) và bên ngoài (O). Xem [quy tắc ViHOS](https://github.com/VietNguyen-21/CS221/blob/main/docs/vihos.md).
 
 <a id="plan"></a>
 
 ### B4. Kiểm tra cấu hình và lập kế hoạch
 
-Đối chiếu phiên bản [ViSoBERT](https://huggingface.co/uitnlp/visobert) và [BamiBERT](https://huggingface.co/Qualcomm-AI-Research/BamiBERT) với trường `revision` trong [YAML thực nghiệm](configs/experiments/). Cấu hình chính dùng seed 42, 10 epoch, tối đa 128 token, FP16, batch 8, tích lũy gradient 5 bước, tốc độ học 2e-5 và epsilon 1e-8.
+Đối chiếu phiên bản [ViSoBERT](https://huggingface.co/uitnlp/visobert) và [BamiBERT](https://huggingface.co/Qualcomm-AI-Research/BamiBERT) với trường `revision` trong [YAML thực nghiệm](https://github.com/VietNguyen-21/CS221/tree/main/configs/experiments). Cấu hình chính dùng seed 42, 10 epoch, tối đa 128 token, FP16, batch 8, tích lũy gradient 5 bước, tốc độ học 2e-5 và epsilon 1e-8.
 
-Ví dụ mở [cấu hình ViSoBERT trên UIT-ViHSD](configs/experiments/visobert/uit-vihsd.yaml). Ba trường `train_file`, `dev_file`, `test_file` phải trỏ vào dữ liệu vừa tạo. Một epoch là một lượt đi qua tập train. Tích lũy 5 lần, mỗi lần 8 mẫu, cho batch hiệu dụng tối đa 40 mẫu trên một GPU. Hai tệp uit-vsmec-pilot.yaml chỉ dùng để chạy thử, không thuộc 12 lượt chính thức.
+Ví dụ mở [cấu hình ViSoBERT trên UIT-ViHSD](https://github.com/VietNguyen-21/CS221/blob/main/configs/experiments/visobert/uit-vihsd.yaml). Ba trường `train_file`, `dev_file`, `test_file` phải trỏ vào dữ liệu vừa tạo. Một epoch là một lượt đi qua tập train. Tích lũy 5 lần, mỗi lần 8 mẫu, cho batch hiệu dụng tối đa 40 mẫu trên một GPU. Hai tệp uit-vsmec-pilot.yaml chỉ dùng để chạy thử, không thuộc 12 lượt chính thức.
 
 Mở hai trang trọng số cố định [ViSoBERT 80164d1](https://huggingface.co/uitnlp/visobert/tree/80164d176be1df83c1c6ded102ae222efa10d6fb) và [BamiBERT 57bc134](https://huggingface.co/Qualcomm-AI-Research/BamiBERT/tree/57bc1340debbe4e348ec549047a763caebe4a977). Trình huấn luyện tải mô hình và tokenizer theo YAML vào bộ nhớ đệm Hugging Face lần đầu. Giữ kết nối mạng và mở shell mới nếu trước đó đã đặt `HF_HUB_OFFLINE=1`.
 
@@ -390,7 +396,7 @@ Mở hai trang trọng số cố định [ViSoBERT 80164d1](https://huggingface.
 python -m scripts.run_benchmark --dry-run
 ```
 
-Lệnh đọc lại ba tập của từng bộ và tính mã băm từ nội dung JSONL theo [hàm fingerprint](src/data/hashing.py). Cả 12 khối đều phải có `bad/missing splits: []`. Mỗi bộ xuất hiện hai lần vì dùng cho hai mô hình. Với máy mới, tìm dòng `NEW bad/missing splits: []` và cuối cùng `CUDA single device: True execute: False`. Mã thoát 0 ở bước này chỉ có nghĩa là đã lập xong kế hoạch.
+Lệnh đọc lại ba tập của từng bộ và tính mã băm từ nội dung JSONL theo [hàm fingerprint](https://github.com/VietNguyen-21/CS221/blob/main/src/data/hashing.py). Cả 12 khối đều phải có `bad/missing splits: []`. Mỗi bộ xuất hiện hai lần vì dùng cho hai mô hình. Với máy mới, tìm dòng `NEW bad/missing splits: []` và cuối cùng `CUDA single device: True execute: False`. Mã thoát 0 ở bước này chỉ có nghĩa là đã lập xong kế hoạch.
 
 Kiểm tra 12 lượt chính thức, các tập thiếu hoặc sai và trạng thái CUDA. Lệnh này chỉ lập kế hoạch. `NEW` là lượt mới, `COMPLETE` sẽ được bỏ qua, `CONFLICT` cần kiểm tra đầu ra cũ trước khi tiếp tục.
 
@@ -451,7 +457,7 @@ Khi thấy `Wrote 12 dev and 12 test rows`, mở `scratch/new-results/dev.csv` v
 
 Với ViHOS, `span_f1_positive` chỉ tính trên bình luận có vùng thật. Accuracy, Weighted-F1 và Macro-F1 thông thường của bộ này chấm BIO theo từng ký tự. Khi so hai lần chạy, luôn kiểm tra cùng `split`, `n`, `primary_unit` và `primary_metric`.
 
-[Phân tích theo lớp](results/class_counts.csv) cho biết mô hình nhầm sang đâu (`fn_to`) và nhầm từ đâu (`fp_from`). [Bảng ghép cặp](results/paired_counts.csv) cho biết số mẫu chỉ một mô hình đúng. Không cộng dòng tổng với từng lớp. Trong từng lớp thật, chênh lệch Accuracy tương ứng chênh lệch Recall. Xem [sáu cặp](results/figures/01_pairs.png), [lớp HATE](results/figures/02_hate.png), [độc tính](results/figures/03_toxicity.png) và [bất đồng ViHSD](results/figures/04_disagreement.png). Đọc chiều phép trừ trên từng hình.
+[Phân tích theo lớp](https://github.com/VietNguyen-21/CS221/blob/main/results/class_counts.csv) cho biết mô hình nhầm sang đâu (`fn_to`) và nhầm từ đâu (`fp_from`). [Bảng ghép cặp](https://github.com/VietNguyen-21/CS221/blob/main/results/paired_counts.csv) cho biết số mẫu chỉ một mô hình đúng. Không cộng dòng tổng với từng lớp. Trong từng lớp thật, chênh lệch Accuracy tương ứng chênh lệch Recall. Xem [sáu cặp](https://github.com/VietNguyen-21/CS221/blob/main/results/figures/01_pairs.png), [lớp HATE](https://github.com/VietNguyen-21/CS221/blob/main/results/figures/02_hate.png), [độc tính](https://github.com/VietNguyen-21/CS221/blob/main/results/figures/03_toxicity.png) và [bất đồng ViHSD](https://github.com/VietNguyen-21/CS221/blob/main/results/figures/04_disagreement.png). Đọc chiều phép trừ trên từng hình.
 
 ### 4.2. Đối chiếu ViSoBERT với bài báo
 
@@ -504,8 +510,8 @@ HF_HUB_OFFLINE=1 python -B -m src.evaluate --run-dir scratch/run --split dev
 | Phép kiểm | Kết quả và giới hạn |
 |---|---|
 | Kiểm gói công bố | Đạt trên Windows trong môi trường mới Python 3.12.14 và PyYAML 6.0.4. |
-| Chấm lại dự đoán có sẵn | Theo [biên bản kết quả](results/README.md), 72/72 phép chấm CPU khớp khi thử ba thứ tự. Phép kiểm này không nạp mô hình. |
-| Nạp lại dev | Windows, RTX 4060 Laptop, FP16, batch 8. Có 10/12 lượt khớp hoàn toàn. BamiBERT trên SA-VLSP2016 khác 1/510 dự đoán và trên UIT-ViHSD khác 2/2.672. Cả hai chưa đạt ngưỡng. Giữ điểm gốc trong [dev.csv](results/dev.csv). |
+| Chấm lại dự đoán có sẵn | Theo [biên bản kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md), 72/72 phép chấm CPU khớp khi thử ba thứ tự. Phép kiểm này không nạp mô hình. |
+| Nạp lại dev | Windows, RTX 4060 Laptop, FP16, batch 8. Có 10/12 lượt khớp hoàn toàn. BamiBERT trên SA-VLSP2016 khác 1/510 dự đoán và trên UIT-ViHSD khác 2/2.672. Cả hai chưa đạt ngưỡng. Giữ điểm gốc trong [dev.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/dev.csv). |
 | Cài mới đầy đủ và chạy 12 lượt | Chưa xác minh toàn bộ từ bản tải sạch. Chưa kiểm trực tiếp trên Linux hoặc macOS. |
 
 Nhóm đã xem điểm test cũ trước khi thay cả ba lượt BamiBERT của Quân bằng AdamW Fused và giữ cả ba kết quả mới, kể cả khi giảm. Chưa có tập test độc lập mới. Ba lượt này thiếu mã băm trọng số cục bộ và bản ghi khác biệt mã nguồn lúc chạy. Chín lượt ngoài Sơn thiếu bằng chứng độc lập về thời điểm khóa dev.
@@ -537,4 +543,4 @@ Khi cần hỗ trợ, gửi nhóm hệ điều hành, mã commit từ `git rev-p
 - Nguyen và cộng sự (2023), [ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing](https://aclanthology.org/2023.emnlp-main.315/), EMNLP 2023. Có thể lấy BibTeX từ trang ACL Anthology.
 - Thẻ mô hình và hướng dẫn sử dụng trọng số của [UIT NLP](https://huggingface.co/uitnlp/visobert) và [Qualcomm AI Research](https://huggingface.co/Qualcomm-AI-Research/BamiBERT).
 - Khi sử dụng lại dữ liệu, mở từng nguồn ở [B2](#data), đọc điều khoản và trích dẫn công trình gốc tương ứng. Với SA-VLSP2016, xem thêm [nguồn VLSP](https://vlsp.org.vn/resources-vlsp2016). Không phân phối lại dữ liệu, dự đoán hoặc trọng số nếu chưa có quyền.
-- Tài liệu dự án gồm [giao thức đánh giá](docs/evaluation_protocol.md), [ViHOS](docs/vihos.md), [UIT-ViCTSD](docs/uit-victsd.md) và [nguồn số liệu](results/sources.csv).
+- Tài liệu dự án gồm [giao thức đánh giá](https://github.com/VietNguyen-21/CS221/blob/main/docs/evaluation_protocol.md), [ViHOS](https://github.com/VietNguyen-21/CS221/blob/main/docs/vihos.md), [UIT-ViCTSD](https://github.com/VietNguyen-21/CS221/blob/main/docs/uit-victsd.md) và [nguồn số liệu](https://github.com/VietNguyen-21/CS221/blob/main/results/sources.csv).
