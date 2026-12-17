@@ -5,7 +5,7 @@ from typing import Any
 
 import yaml
 
-from src.data.build_datasets import DEFAULT_DATASET_ORDER, process_single_dataset
+from src.data.build_datasets import DEFAULT_DATASET_ORDER, PAPER_DATASET_ORDER, process_single_dataset
 from src.data.duplicates import analyze_dataset_duplicates
 from src.data.hashing import compute_dataset_fingerprint, compute_split_fingerprint
 from src.data.io_utils import load_yaml, read_json, read_jsonl
@@ -27,7 +27,7 @@ MANIFEST_DIR: Path = REPO_ROOT / "data" / "manifests"
 
 
 def test_all_configs_and_manifests_exist() -> None:
-    """Verify all five dataset YAML configs, individual manifests, and master manifest exist."""
+    """Verify all six dataset YAML configs, individual manifests, and master manifest exist."""
     assert (MANIFEST_DIR / "all_datasets.json").is_file()
     assert (MANIFEST_DIR / "sa-vlsp2016_dev_ids.json").is_file()
     for dataset_name in DEFAULT_DATASET_ORDER:
@@ -92,11 +92,11 @@ def test_vihos_span_integrity() -> None:
 def test_master_manifest_matches_individual_manifests() -> None:
     """Verify master manifest mirrors individual statuses, counts, and fingerprints accurately."""
     master = read_json(MANIFEST_DIR / "all_datasets.json")
-    assert tuple(master["dataset_order"]) == DEFAULT_DATASET_ORDER
+    assert tuple(master["dataset_order"]) == PAPER_DATASET_ORDER
     assert master["ready_count"] == 5
     assert master["total_count"] == 5
     ready_fps: dict[str, str] = {}
-    for dataset_name in DEFAULT_DATASET_ORDER:
+    for dataset_name in PAPER_DATASET_ORDER:
         item = master["datasets"][dataset_name]
         individual = read_json(MANIFEST_DIR / f"{dataset_name}.json")
         assert item["status"] == individual["status"] == "ready"

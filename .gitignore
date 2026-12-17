@@ -22,3 +22,6 @@ __pycache__/
 .venv/
 venv/
 .env
+/.venv-gpu/
+/archive/
+/scratch/

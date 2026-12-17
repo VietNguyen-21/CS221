@@ -1,0 +1,15 @@
+dataset: uit-victsd
+dataset_config: configs/datasets/uit-victsd.yaml
+model: visobert
+pretrained: uitnlp/visobert
+revision: 80164d176be1df83c1c6ded102ae222efa10d6fb
+train_file: data/processed/uit-victsd/train.jsonl
+dev_file: data/processed/uit-victsd/dev.jsonl
+test_file: data/processed/uit-victsd/test.jsonl
+max_length: 128
+learning_rate: 2.0e-5
+adam_epsilon: 1.0e-8
+epochs: 10
+micro_batch_size: 8
+gradient_accumulation_steps: 5
+fp16: true
