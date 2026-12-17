@@ -21,7 +21,7 @@ Mỗi hàng dưới đây tương ứng với ba lượt chạy trong [bảng ng
 
 Thư mục slide hiện chưa có bản trình chiếu. Để hỏi về quyền đọc kho mã hoặc các gói kết quả riêng, liên hệ [chủ kho mã](https://github.com/VietNguyen-21) qua kênh liên lạc của lớp.
 
-**Truy cập nhanh** · [Xem điểm test](#scores) · [Cài công cụ](#install) · [Kiểm tra kết quả bằng CPU](#verify) · [Chạy lại bằng GPU](#train)
+**Truy cập nhanh** · [Chạy thử 70 mẫu](#pilot) · [Xem điểm test](#scores) · [Cài công cụ](#install) · [Kiểm tra kết quả bằng CPU](#verify) · [Chạy lại bằng GPU](#train)
 
 ## Mục lục
 
@@ -265,16 +265,38 @@ Mở [trang dự án](https://github.com/VietNguyen-21/CS221) trong trình duy�
 
 ```text
 git --version
-git clone --branch main https://github.com/VietNguyen-21/CS221.git
+git clone --config core.autocrlf=false --branch main https://github.com/VietNguyen-21/CS221.git CS221
 cd CS221
 git rev-parse HEAD
 ```
+
+Tùy chọn `--config core.autocrlf=false` giữ nguyên kiểu xuống dòng LF của tệp mẫu trên Windows. Thiết lập chỉ áp dụng cho bản tải này. Nếu Git báo thư mục `CS221` đã tồn tại, giữ nguyên thư mục cũ. Chọn tên mới như `CS221-clean` ở cuối lệnh clone rồi chạy `cd CS221-clean`.
+
+**Kiểm tra vị trí làm việc.** Lệnh `cd CS221` đưa bạn vào thư mục gốc dự án. Dòng đầu bên dưới in đường dẫn hiện tại, dòng sau liệt kê nội dung.
+
+**Windows PowerShell**
+
+```powershell
+Get-Location
+Get-ChildItem -Name
+```
+
+**Linux Bash và macOS zsh**
+
+```bash
+pwd
+ls
+```
+
+Bạn cần thấy `requirements.txt`, `README.md` và các thư mục `configs`, `data`, `docs`, `outputs`, `results`, `scripts`, `src`, `tests`. Nếu thiếu `src` hoặc `requirements.txt`, chạy `git rev-parse --show-toplevel` để tìm gốc kho hiện tại rồi dùng `cd` với đường dẫn đó. Nếu Git báo bạn đang ở ngoài kho, mở lại thư mục vừa tải.
+
+Trước khi nhóm gộp nhánh tài liệu, hãy giữ [README đang duyệt](https://github.com/VietNguyen-21/CS221/blob/docs/readme-quan/README.md) hoặc tệp được nộp riêng bên cạnh terminal. Lệnh trên tải mã thực nghiệm từ `main`, nơi có thể vẫn hiển thị hướng dẫn cũ.
 
 Bản mã dùng để soạn hướng dẫn là [4fe443d](https://github.com/VietNguyen-21/CS221/tree/4fe443dbe644e1563aff040a382709ede867a31c). Chạy các lệnh tiếp theo từ thư mục chứa `requirements.txt`. Nếu đã tải mã, mở thư mục đó và kiểm tra phiên bản trước khi tiếp tục.
 
 Nếu mở cửa sổ mới, quay về thư mục dự án bằng `Set-Location "$HOME\CS221"` (Windows) hoặc `cd "$HOME/CS221"` (Linux/macOS), rồi chạy lại dòng kích hoạt môi trường tương ứng ở 6.1 hoặc 7.1. Nếu bạn đã chọn chỗ lưu khác, thay đường dẫn cho phù hợp.
 
-Kiểm tra bằng `git status --short`. Bản vừa tải sẽ không liệt kê thay đổi. Muốn tái hiện đúng bản mã bàn giao trong một thư mục khác, từ thư mục cha hãy chạy `git clone https://github.com/VietNguyen-21/CS221.git CS221-pinned`, `cd CS221-pinned` rồi `git switch --detach 4fe443dbe644e1563aff040a382709ede867a31c`. Giữ trang hướng dẫn này mở vì README ở commit cũ ngắn hơn.
+Kiểm tra bằng `git status --short`. Bản vừa tải sẽ không liệt kê thay đổi. Muốn tái hiện đúng bản mã bàn giao trong một thư mục khác, từ thư mục cha hãy chạy `git clone --config core.autocrlf=false https://github.com/VietNguyen-21/CS221.git CS221-pinned`, `cd CS221-pinned` rồi `git switch --detach 4fe443dbe644e1563aff040a382709ede867a31c`. Giữ trang hướng dẫn này mở vì README ở commit cũ ngắn hơn.
 
 Khi đã ở thư mục chứa `requirements.txt`, chọn [luồng A](#verify) hoặc [luồng B](#train). Hai luồng dùng môi trường riêng và có thể thực hiện độc lập.
 
@@ -391,14 +413,28 @@ Với dev, đổi đồng thời `--split test` thành `--split dev` và tên t�
 <a id="train"></a>
 ## 7. Luồng B · Chạy lại toàn bộ thực nghiệm
 
-Đi theo thứ tự [môi trường](#gpu) → [dữ liệu](#data) → [chuẩn hóa](#build) → [kiểm tra](#plan) → [huấn luyện](#benchmark) → [tổng hợp](#summary). Dự án bắt đầu từ trọng số đã huấn luyện sẵn và tinh chỉnh cho từng tác vụ. Bạn không cần huấn luyện mô hình ngôn ngữ từ đầu.
+Đi theo thứ tự [môi trường](#gpu) → [dữ liệu](#data) → [chuẩn hóa](#build) → [kiểm thử](#tests) → [kiểm tra GPU và dữ liệu](#plan) → [huấn luyện](#benchmark) → [tổng hợp](#summary). Dự án bắt đầu từ trọng số đã huấn luyện sẵn và tinh chỉnh cho từng tác vụ. Bạn không cần huấn luyện mô hình ngôn ngữ từ đầu.
 
 <a id="gpu"></a>
 ### 7.1. Thiết lập môi trường GPU
 
 **Điều kiện** — Máy Windows hoặc Linux 64 bit, một GPU NVIDIA có CUDA và hỗ trợ FP16, Internet để tải thư viện, dữ liệu và trọng số. Giữ đủ dung lượng cho bộ nhớ đệm mô hình, checkpoint tạm trong lúc huấn luyện và 12 checkpoint đã chọn. Nhóm đã nạp lại mô hình trên RTX 4060 Laptop. Dung lượng tối thiểu và thời gian chạy đủ 12 lượt chưa được đo thống nhất. Quy trình chính thức dùng AdamW Fused trên CUDA. Trên macOS hoặc máy chỉ có CPU, dùng luồng A hoặc chuyển luồng B sang máy NVIDIA.
 
-**1. Kiểm tra trình điều khiển.** Mở terminal ở gốc dự án. Nếu đang kích hoạt môi trường A, chạy `deactivate`. Chạy `nvidia-smi`. Kiểm tra tên GPU, số thứ tự và bộ nhớ trống. Nếu lệnh không nhận thiết bị, cài [trình điều khiển NVIDIA](https://www.nvidia.com/Download/index.aspx), khởi động lại rồi kiểm tra lại. Giá trị CUDA ở đây phản ánh khả năng của driver. Bước 3 sẽ kiểm tra trực tiếp bằng Torch.
+**Dung lượng và thời gian tham khảo trên Windows**
+
+Trong lần cài thử, gói Torch tải về khoảng 2,1 GB. Thư mục `.venv-gpu` sau cài đặt chiếm khoảng 3,75 GB và `data/` sau khi dựng đủ sáu bộ chiếm khoảng 32 MB. Cần thêm chỗ cho bộ nhớ đệm pip, mô hình Hugging Face, checkpoint tạm và kết quả. Kiểm tra ổ đĩa bằng `Get-PSDrive -PSProvider FileSystem` trên PowerShell hoặc `df -h . "$HOME"` trên Linux. Nếu thư mục dự án và thư mục người dùng ở hai ổ khác nhau, kiểm tra cả hai.
+
+Ba lượt BamiBERT của Quân dùng RTX 4060 Laptop với Torch 2.7.1+cu118. Các số dưới đây lấy từ `train_seconds` và `peak_vram_allocated_bytes` trong `resolved_config.json` có mã băm khớp [sources.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/sources.csv).
+
+| Bộ dữ liệu | Thời gian huấn luyện 10 epoch | VRAM tối đa do PyTorch cấp phát |
+|---|---:|---:|
+| SA-VLSP2016 | 7 phút 03 giây | 2,34 GB |
+| UIT-ViCTSD | 14 phút 16 giây | 2,35 GB |
+| UIT-ViHSD | 37 phút 04 giây | 2,34 GB |
+
+Đây là số đo của từng lượt, chưa gồm thời gian cài đặt, tải mô hình và chấm lại sau huấn luyện. VRAM do PyTorch cấp phát chỉ là một phần bộ nhớ GPU được sử dụng. Nhóm chưa xác định RAM, VRAM và ổ đĩa tối thiểu cho toàn bộ quy trình.
+
+**1. Kiểm tra trình điều khiển.** Mở terminal ở gốc dự án. Nếu đang kích hoạt môi trường A, chạy `deactivate`. Chạy `nvidia-smi`. Kiểm tra tên GPU, số thứ tự và bộ nhớ trống. Nếu lệnh không nhận thiết bị, cài [trình điều khiển NVIDIA](https://www.nvidia.com/Download/index.aspx), khởi động lại rồi kiểm tra lại. Giá trị CUDA ở đây phản ánh khả năng của driver. Mục 7.2 sẽ kiểm tra trực tiếp bằng Torch.
 
 **2. Tạo môi trường riêng và chọn GPU.** Ví dụ chọn GPU số 0. Nếu máy dùng GPU khác, thay 0 bằng số thứ tự từ `nvidia-smi`. Khi mở lại terminal, chỉ kích hoạt và đặt biến môi trường, bỏ qua dòng tạo venv.
 
@@ -443,16 +479,35 @@ Dòng đầu cần trỏ vào `.venv-gpu`. Mong đợi `No broken requirements f
 | pandas, requests, PyYAML | Xử lý bảng, tải nguồn và đọc cấu hình |
 | scikit-learn, pytest | Chia tập, hỗ trợ đánh giá và kiểm thử mã |
 
-**Kiểm tra mã trước khi chạy lâu**
+> **Chưa chạy toàn bộ pytest tại đây.** Một số bài kiểm thử đọc dữ liệu sẽ được tạo ở mục 7.4. Nếu đã sẵn sàng chạy đủ sáu bộ, đi tới [7.3](#data). Nếu muốn thử nhanh trước, dùng ví dụ dưới đây.
+
+<a id="pilot"></a>
+#### Chạy thử nhanh với 70 mẫu UIT-VSMEC (tùy chọn)
+
+Sau khi cài xong mục 7.2, bạn có thể thử BamiBERT bằng 70 mẫu train và 35 mẫu dev trong `data/examples/uit-vsmec/`. Cần một GPU CUDA và Internet trong lần tải đầu. Chưa cần tải sáu bộ dữ liệu hay xin quyền UIT-ViHSD.
+
+**Bước 1.** Chạy từ gốc dự án trong môi trường `.venv-gpu`. Cấu hình pilot đã nằm trong tên YAML, không thêm cờ `--pilot` cho bài phân loại này.
 
 ```text
-python -m pytest -q
+python -m src.train --config configs/experiments/bamibert/uit-vsmec-pilot.yaml --seed 42
 ```
 
-Đọc tổng kết cuối màn hình. Nếu có `failed` hoặc `error`, giữ thông báo và kiểm tra môi trường trước khi tiếp tục. Bộ kiểm thử không thay thế việc kiểm tra dữ liệu thật ở 7.8.
+Đợi đến khi thấy `Saved run to` và đường dẫn kết thúc bằng `outputs/uit-vsmec-pilot/bamibert/seed_42`. Kiểm tra thư mục đó có `checkpoint/`, `selection.json` và `resolved_config.json`. Nếu lệnh lỗi, dừng tại đây.
+
+**Bước 2.** Nạp lại mô hình đã lưu và chấm trên dev.
+
+```text
+python -m src.evaluate --run-dir outputs/uit-vsmec-pilot/bamibert/seed_42 --split dev
+```
+
+Khi thành công, terminal in `dev Macro-F1` và thư mục trên có thêm `metrics_dev.json`, `predictions_dev.jsonl`. Lần thử trên RTX 4060 Laptop mất khoảng 15 giây cho riêng phần huấn luyện sau khi tải mô hình. Mục đích là kiểm tra chương trình chạy được. Không dùng điểm pilot để so sánh với bảng 3.1. Pilot không có test, không khóa dev và không tính vào 12 lượt chính. Nếu đã có đầu ra, tránh chạy lại hai lệnh vào cùng thư mục.
+
+Bạn có thể tiếp tục mục 7.3 ngay trên bản sao này vì pilot dùng thư mục riêng.
 
 <a id="data"></a>
 ### 7.3. Thu thập sáu bộ dữ liệu
+
+> **Nếu chưa có quyền UIT-ViHSD**, bạn có thể dùng [luồng A](#verify), [chạy thử nhanh](#pilot) hoặc [chạy riêng UIT-ViCTSD](#subset). Chỉ tiếp tục quy trình đủ 12 lượt khi có ba CSV hợp lệ của UIT-ViHSD.
 
 Đặt tệp thô trong `data/raw/<tên bộ dữ liệu>/`. Các tên dưới đây trùng với [cấu hình dữ liệu](https://github.com/VietNguyen-21/CS221/tree/main/configs/datasets). Mở liên kết nguồn để xem điều khoản trước khi tải.
 
@@ -504,6 +559,24 @@ Phải thấy đủ ba tên trên với kích thước lớn hơn 0. Mở bằng
 
 UIT-ViHSD ban đầu có 24.048 dòng train, chương trình loại hai dòng trống. SA-VLSP2016 ban đầu có 5.100 mẫu train, chương trình chia theo tỷ lệ nhãn với seed 42 rồi đối chiếu [ID dev](https://github.com/VietNguyen-21/CS221/blob/main/data/manifests/sa-vlsp2016_dev_ids.json). Các tập còn lại dùng số mẫu như bảng. Không tự lọc thêm, xáo trộn hay tách lại dữ liệu.
 
+<a id="subset"></a>
+#### Chạy riêng UIT-ViCTSD khi đang chờ cấp quyền (tùy chọn)
+
+Dùng một bản sao riêng theo mục 5.4 và môi trường GPU ở 7.1–7.2. Chỉ thực hiện nhánh này nếu muốn chạy một tác vụ công khai. Chạy lần lượt hai lệnh sau.
+
+```text
+python -m src.data.build_datasets --datasets uit-victsd
+python -m scripts.run_benchmark --dataset uit-victsd --model visobert --dry-run
+```
+
+Cần thấy `Processed 1/1 ready datasets`, `NEW bad/missing splits: []` và `CUDA single device: True execute: False`. Nếu chỉ thử tải và kiểm dữ liệu, bạn có thể dừng ở đây. Nếu muốn huấn luyện thật 10 epoch, chạy tiếp khi cả ba điều kiện trên đã đạt.
+
+```text
+python -m scripts.run_benchmark --dataset uit-victsd --model visobert --execute
+```
+
+Đọc `outputs/uit-victsd/visobert/seed_42/metrics.json` theo [mục 7.12](#evaluate). Khi chỉ có một bộ, không chạy pytest toàn dự án, benchmark đủ 12 lượt hoặc tổng hợp ở mục 7.13. Khi được cấp quyền, quay lại bản sao dành cho sáu bộ và làm từ đầu mục 7.3.
+
 <a id="build"></a>
 ### 7.4. Tiền xử lý và kiểm tra dữ liệu
 
@@ -523,7 +596,7 @@ Dòng thành công bắt đầu bằng `Processed 6/6 ready datasets`. Mở `dat
 
 Kiểm tra đủ 6/6 bộ sẵn sàng và đối chiếu 18 mã băm với [bản tham chiếu](https://github.com/VietNguyen-21/CS221/tree/main/data/manifests). Mỗi bộ có ba tệp JSONL trong `data/processed/<dataset>/`. Dùng `train` để học, `dev` để chọn mô hình và `test` để chấm sau khi khóa lựa chọn.
 
-Manifest là tệp ghi thông tin về từng tập dữ liệu. Fingerprint là mã băm tính từ nội dung để phát hiện sai khác. Bước [7.8](#plan) đối chiếu tự động các tập vừa tạo với bản tham chiếu.
+Manifest là tệp ghi thông tin về từng tập dữ liệu. Fingerprint là mã băm tính từ nội dung để phát hiện sai khác. Bước [7.9](#plan) đối chiếu tự động các tập vừa tạo với bản tham chiếu.
 
 ### 7.5. Định dạng đầu vào và đầu ra
 
@@ -553,13 +626,49 @@ Dự đoán đúng đoạn trên có dạng
 
 Dùng `[]` khi không có đoạn. Giữ nguyên khoảng trắng, dấu và chữ hoa vì thay đổi văn bản có thể làm lệch vị trí. Nhãn BIO lần lượt mô tả bắt đầu vùng (B-T), bên trong vùng (I-T) và bên ngoài (O). Xem [quy tắc ViHOS](https://github.com/VietNguyen-21/CS221/blob/main/docs/vihos.md).
 
-### 7.6. Chuẩn bị mô hình đã huấn luyện sẵn
+<a id="tests"></a>
+### 7.6. Chạy kiểm thử sau khi đã dựng đủ dữ liệu
+
+Chỉ chạy khi mục 7.4 báo `Processed 6/6 ready datasets`. Giữ kết nối Internet khi chạy lần đầu vì kiểm thử cần tải bộ tách token ViSoBERT từ Hugging Face. Nếu từng bật `HF_HUB_OFFLINE=1`, mở terminal mới, quay lại gốc dự án và kích hoạt lại môi trường GPU theo 7.1.
+
+```text
+python -m pytest -q
+```
+
+Kết quả tham khảo trên Windows với mã nguồn `4fe443d` là `71 passed, 2 skipped, 11 subtests passed`. Thời gian và số cảnh báo có thể khác.
+
+| Thông báo | Cách xử lý |
+|---|---|
+| `passed` / `subtests passed` | Bài kiểm thử hoặc phép kiểm con đã đạt. |
+| `skipped` | Hai kiểm thử tích hợp ViHOS mặc định chưa bật. Nếu có thêm bài bị bỏ qua, chạy `python -m pytest -q -rs` để xem lý do. |
+| `warning` | Đọc cảnh báo. Chẳng hạn, Hugging Face có thể tốn thêm dung lượng khi Windows không hỗ trợ liên kết tượng trưng. |
+| `failed` / `error` | Dừng trước khi huấn luyện. Kiểm tra lỗi đầu tiên theo [mục 9](#errors), sau đó chạy lại pytest. |
+
+**Kiểm thêm hai tokenizer trên ViHOS (tùy chọn).** Cần dữ liệu dev ViHOS và quyền tải cả hai tokenizer. Kiểm thử ghi chẩn đoán vào `outputs/vihos-audit/`. Chọn một khối theo hệ điều hành.
+
+**Windows PowerShell**
+
+```powershell
+$env:VIHOS_INTEGRATION = "1"
+python -m pytest -q tests/test_vihos_integration.py
+Remove-Item Env:VIHOS_INTEGRATION
+```
+
+**Linux Bash**
+
+```bash
+VIHOS_INTEGRATION=1 python -m pytest -q tests/test_vihos_integration.py
+```
+
+Mong đợi `2 passed`. Hai bài này kiểm tra cách mã hóa và xử lý vùng ký tự. Sau khi kiểm thử, vẫn cần kiểm tra 12 lượt ở [mục 7.9](#plan) trước khi huấn luyện.
+
+### 7.7. Chuẩn bị mô hình đã huấn luyện sẵn
 
 Đối chiếu phiên bản [ViSoBERT](https://huggingface.co/uitnlp/visobert) và [BamiBERT](https://huggingface.co/Qualcomm-AI-Research/BamiBERT) với trường `revision` trong [YAML thực nghiệm](https://github.com/VietNguyen-21/CS221/tree/main/configs/experiments). Trường này xác định phiên bản trọng số cần tải để tránh dùng nhầm bản cập nhật mới hơn.
 
 Mở hai trang trọng số cố định [ViSoBERT 80164d1](https://huggingface.co/uitnlp/visobert/tree/80164d176be1df83c1c6ded102ae222efa10d6fb) và [BamiBERT 57bc134](https://huggingface.co/Qualcomm-AI-Research/BamiBERT/tree/57bc1340debbe4e348ec549047a763caebe4a977). Trình huấn luyện tải mô hình và tokenizer theo YAML vào bộ nhớ đệm Hugging Face lần đầu. Giữ kết nối mạng và mở shell mới nếu trước đó đã đặt `HF_HUB_OFFLINE=1`.
 
-### 7.7. Cấu hình siêu tham số
+### 7.8. Cấu hình siêu tham số
 
 Ví dụ mở [cấu hình ViSoBERT trên UIT-ViHSD](https://github.com/VietNguyen-21/CS221/blob/main/configs/experiments/visobert/uit-vihsd.yaml). Ba trường `train_file`, `dev_file`, `test_file` phải trỏ vào dữ liệu vừa tạo. Một epoch là một lượt đi qua tập train. Tích lũy 5 lần, mỗi lần 8 mẫu, cho batch hiệu dụng tối đa 40 mẫu trên một GPU. Hai tệp uit-vsmec-pilot.yaml chỉ dùng để chạy thử, không thuộc 12 lượt chính thức.
 
@@ -577,7 +686,7 @@ Ví dụ mở [cấu hình ViSoBERT trên UIT-ViHSD](https://github.com/VietNguy
 Các lượt chính dùng AdamW Fused, phiên bản gộp các phép tính cập nhật trọng số trên GPU. Giữ nguyên cấu hình để so với kết quả đã công bố.
 
 <a id="plan"></a>
-### 7.8. Kiểm tra trước khi huấn luyện
+### 7.9. Kiểm tra trước khi huấn luyện
 
 ```text
 python -m scripts.run_benchmark --dry-run
@@ -587,12 +696,12 @@ Lệnh đọc lại ba tập của từng bộ và tính mã băm từ nội dun
 
 Kiểm tra 12 lượt chính thức, các tập thiếu hoặc sai và trạng thái CUDA. Lệnh này chỉ lập kế hoạch. `NEW` là lượt mới, `COMPLETE` sẽ được bỏ qua, `CONFLICT` cần kiểm tra đầu ra cũ trước khi tiếp tục.
 
-> **Chọn một cách chạy sau bước 7.8.** Để chạy đủ 12 lượt, chuyển thẳng đến [7.10](#benchmark). Để xem từng bước của một lượt, chọn [7.9](#execute). Tránh chạy cả hai cách trên cùng thư mục đầu ra.
+> **Chọn một cách chạy sau bước 7.9.** Để chạy đủ 12 lượt, chuyển thẳng đến [7.11](#benchmark). Để xem từng bước của một lượt, chọn [7.10](#execute). Tránh chạy cả hai cách trên cùng thư mục đầu ra.
 
 Từ bước này, lệnh thực sự sử dụng GPU và ghi tệp. Nếu lệnh thất bại, lưu thông báo lỗi cùng tên lượt chạy. Để xem mã thoát, gõ ngay `$LASTEXITCODE` trên PowerShell hoặc `echo $?` trên Bash. Mã 0 là hoàn thành, mã 2 thường báo sai đối số, mã 1 thường liên quan dữ liệu hoặc môi trường.
 
 <a id="execute"></a>
-### 7.9. Tinh chỉnh từng mô hình và đánh giá một lượt
+### 7.10. Tinh chỉnh từng mô hình và đánh giá một lượt
 
 Ví dụ dưới đây chạy ViSoBERT trên UIT-ViHSD. Chạy lần lượt từng lệnh. Nếu lệnh nào báo lỗi, dừng ngay. Lệnh đầu huấn luyện, ba lệnh sau lần lượt chấm dev, khóa lựa chọn và chấm test.
 
@@ -616,21 +725,37 @@ python -m src.evaluate --run-dir outputs/uit-vihsd/bamibert/seed_42 --lock-dev
 python -m src.evaluate --run-dir outputs/uit-vihsd/bamibert/seed_42 --split test
 ```
 
-Để chọn bộ khác, thay `uit-vihsd` ở cả bốn lệnh bằng tên thư mục trong [mục 7.3](#data). Với ViHOS, đọc `span_macro_f1`. Chuyển tới [7.11](#evaluate) để kiểm đầu ra.
+Để chọn bộ khác, thay `uit-vihsd` ở cả bốn lệnh bằng tên thư mục trong [mục 7.3](#data). Với ViHOS, đọc `span_macro_f1`. Chuyển tới [7.12](#evaluate) để kiểm đầu ra.
 
 <a id="benchmark"></a>
-### 7.10. Chạy benchmark toàn bộ
+### 7.11. Chạy benchmark toàn bộ
 
-Khi bước 7.8 đạt yêu cầu, chạy lệnh sau trên bản sao sạch. Chương trình tự thực hiện bốn bước của mục 7.9 cho từng lượt mới. Không cần gõ thêm lệnh đánh giá sau khi hoàn tất.
+Khi bước 7.9 đạt yêu cầu, chạy lệnh sau trên bản sao sạch. Chương trình tự thực hiện bốn bước của mục 7.10 cho từng lượt mới. Không cần gõ thêm lệnh đánh giá sau khi hoàn tất.
 
 ```text
 python -m scripts.run_benchmark --execute
 ```
 
-Nếu tiến trình bị gián đoạn, chạy lại lệnh lập kế hoạch ở 7.8 trước. Khi chỉ còn `NEW` và `COMPLETE` và mọi kiểm tra đều đạt, lệnh trên sẽ bỏ qua các lượt hoàn tất. Nếu gặp `CONFLICT`, giữ nguyên tệp để kiểm tra theo [mục 9](#errors).
+Nếu tiến trình bị gián đoạn, chạy lại lệnh lập kế hoạch ở 7.9 trước. Khi chỉ còn `NEW` và `COMPLETE` và mọi kiểm tra đều đạt, lệnh trên sẽ bỏ qua các lượt hoàn tất. Nếu gặp `CONFLICT`, giữ nguyên tệp để kiểm tra theo [mục 9](#errors).
 
 <a id="evaluate"></a>
-### 7.11. Kiểm tra kết quả đánh giá của từng lượt
+### 7.12. Kiểm tra kết quả đánh giá của từng lượt
+
+Ví dụ sau một lượt ViSoBERT trên UIT-ViHSD, thư mục kết quả có các thành phần chính sau.
+
+```text
+outputs/uit-vihsd/visobert/seed_42/
+├── checkpoint/             ← trọng số và tokenizer đã chọn
+├── resolved_config.json    ← cấu hình thực tế, môi trường chạy
+├── selection.json          ← điểm từng epoch và epoch được chọn
+├── metrics_dev.json        ← điểm khi nạp lại mô hình trên dev
+├── predictions_dev.jsonl   ← dự đoán từng mẫu dev
+├── dev_lock.sha256.json    ← mã băm được khóa trước khi chấm test
+├── metrics.json            ← điểm cuối trên test
+└── predictions.jsonl       ← dự đoán từng mẫu test
+```
+
+Để xem nội dung thư mục, dùng `Get-ChildItem outputs/uit-vihsd/visobert/seed_42` trên PowerShell hoặc `ls outputs/uit-vihsd/visobert/seed_42` trên Bash. Có thể mở JSON bằng trình soạn thảo văn bản. Không lưu đè các tệp đã khóa.
 
 Với cả hai cách, thay `<dataset>` và `<model>` bằng tên trong YAML. Mỗi hàng dưới đây là một mốc kiểm tra. Nếu thiếu tệp, tìm lỗi ở bước tương ứng trước khi tổng hợp.
 
@@ -648,7 +773,7 @@ python -c "import json, pathlib; p=pathlib.Path('outputs/uit-vihsd/visobert/seed
 ```
 
 <a id="summary"></a>
-### 7.12. Tổng hợp kết quả của 12 lượt mới
+### 7.13. Tổng hợp kết quả của 12 lượt mới
 
 Sau khi chạy đủ 12 lượt, chọn một thư mục đích chưa tồn tại.
 
@@ -684,7 +809,7 @@ Ví dụ, nếu epoch 3 và epoch 6 cùng đạt điểm dev cao nhất, bản l
 
 ### 8.3. Kiểm tra khả năng tái lập trên dev (tùy chọn)
 
-Chỉ dùng khi có checkpoint đầy đủ và môi trường ở 7.1–7.2. Bước này kiểm tra một mô hình đã lưu, độc lập với việc huấn luyện ở 7.9 hoặc 7.10. Ví dụ dưới đây dùng kết quả mới của ViSoBERT trên UIT-ViHSD. Với gói lưu trữ, kiểm tra SHA-256 trước rồi thay `outputs/` bằng `archive/outputs/` nếu đã giải nén cả checkpoint.
+Chỉ dùng khi có checkpoint đầy đủ và môi trường ở 7.1–7.2. Bước này kiểm tra một mô hình đã lưu, độc lập với việc huấn luyện ở 7.10 hoặc 7.11. Ví dụ dưới đây dùng kết quả mới của ViSoBERT trên UIT-ViHSD. Với gói lưu trữ, kiểm tra SHA-256 trước rồi thay `outputs/` bằng `archive/outputs/` nếu đã giải nén cả checkpoint.
 
 1. Kiểm tra `data/processed/uit-vihsd/dev.jsonl` đúng phiên bản và thư mục nguồn có `checkpoint/` chứa mô hình, tokenizer, cùng hai tệp `resolved_config.json`, `selection.json` ở cấp thư mục lượt chạy.
 2. Dùng thư mục `scratch/run` chưa tồn tại. Chép đúng ba thành phần trên, giữ `metrics_dev.json` và `predictions_dev.jsonl` gốc ở nơi cũ để đối chiếu. Nếu tạo thư mục lỗi, dừng ngay.
@@ -723,7 +848,9 @@ HF_HUB_OFFLINE=1 python -B -m src.evaluate --run-dir scratch/run --split dev
 | Kiểm gói công bố | Đạt trên Windows trong môi trường mới Python 3.12.14 và PyYAML 6.0.4. |
 | Chấm lại dự đoán có sẵn | Theo [biên bản kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md), 72/72 phép chấm CPU khớp khi thử ba thứ tự. Phép kiểm này không nạp mô hình. |
 | Nạp lại dev | Windows, RTX 4060 Laptop, FP16, batch 8. Có 10/12 lượt khớp hoàn toàn. BamiBERT trên SA-VLSP2016 khác 1/510 dự đoán và trên UIT-ViHSD khác 2/2.672. Cả hai chưa đạt ngưỡng. Giữ điểm gốc trong [dev.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/dev.csv). |
-| Cài mới đầy đủ và chạy 12 lượt | Chưa xác minh toàn bộ từ bản tải sạch. Chưa kiểm trực tiếp trên Linux hoặc macOS. |
+| Cài mới trên Windows | Đã thử Python 3.12.14, Torch 2.15.0+cu132, Transformers 4.57.6 và một RTX 4060 Laptop. Tải tự động năm bộ, dùng CSV UIT-ViHSD có sẵn. Cả hai cách dựng dữ liệu ở 7.4 cho cùng fingerprint tổng. |
+| Kiểm thử và chạy thử | 71 bài mặc định đạt, hai bài ViHOS tùy chọn đạt khi bật riêng. Đã huấn luyện và chấm lại dev cho pilot BamiBERT trên UIT-VSMEC. |
+| Benchmark từ bản tải sạch | Đã kiểm tra kế hoạch 12 lượt và kế hoạch riêng UIT-ViCTSD. Chưa chạy lại đủ 12 lượt từ bản tải sạch. Linux và macOS chưa được kiểm thử trực tiếp. |
 
 Nhóm đã xem điểm test cũ trước khi thay cả ba lượt BamiBERT của Quân bằng AdamW Fused và giữ cả ba kết quả mới, kể cả khi giảm. Chưa có tập test độc lập mới. Ba lượt này thiếu mã băm trọng số cục bộ và bản ghi khác biệt mã nguồn lúc chạy. Chín lượt ngoài Sơn thiếu bằng chứng độc lập về thời điểm khóa dev.
 
@@ -743,9 +870,27 @@ UIT-ViHSD có 804 câu test trùng văn bản train và UIT-ViCTSD có 11 câu. 
 | `CUDA single device: False` hoặc hết VRAM | Xem `nvidia-smi`, chọn một GPU trống, đóng tác vụ GPU của mình nếu cần, chạy lại kiểm tra 7.2. Đổi batch hoặc FP16 sẽ làm khác giao thức. |
 | `pending_manual_download`, `bad/missing splits` | Kiểm tên CSV, cột và bộ còn thiếu tại 7.3. So với mã băm gốc trong `data/manifests/`. Dựng lại trên bản sao sạch nếu đã có đầu ra dở. |
 | `Fingerprint mismatch` hoặc SHA sai | Kiểm đúng phiên bản, thứ tự dòng, định dạng và nguồn tải. Giữ tệp lỗi để đối chiếu, không sửa mã băm tham chiếu. |
+| Pytest báo thiếu JSONL hoặc `FileNotFoundError` | Kiểm tra đã làm xong 7.4 và có đủ sáu bộ. Các tệp trong `data/examples/` chỉ đủ cho pilot. |
+| `test_pilot_fingerprints_match_and_reproducible` báo khác byte trên Windows | Chạy `git ls-files --eol data/examples/uit-vsmec`. Nếu tệp JSONL hiện `i/lf` và `w/crlf`, tạo bản sao mới với `--config core.autocrlf=false` theo 5.4. Cần thấy `w/lf`. Giữ nguyên bản cũ, chép các thư mục CSV từ `data/raw/` sang đúng vị trí trong bản mới, rồi làm lại 7.4 với `--no-download` và 7.6. |
+| Không tải được tokenizer khi chạy pytest | Kiểm tra kết nối Hugging Face và chế độ ngoại tuyến. Mở terminal mới, kích hoạt lại môi trường và thử lại. |
 | `CONFLICT`, `FileExistsError` hoặc `Lock mismatch` | Giữ lượt cũ và log. Dùng thư mục đích mới khi tổng hợp hoặc bản sao sạch khi chạy lại. `COMPLETE` chỉ báo đã qua kiểm tra sơ bộ và sẽ được bỏ qua. |
 | `Mismatched sample_id sets` hoặc sai nhãn | Kiểm việc ghép đúng bộ, đúng dev/test và đúng phiên bản dự đoán. Không tự đổi ID hoặc nhãn để vượt kiểm tra. |
 | Điểm dev nạp lại khác lúc chọn | Dừng trước khi khóa hoặc chấm test. Xem mục 8.3 và lưu phiên bản GPU, Torch, Transformers cùng thông báo sai khác. |
+
+### Khi mất mạng, mất điện hoặc hết bộ nhớ giữa chừng
+
+1. Giữ nguyên thư mục đầu ra và lưu thông báo lỗi cuối cùng. Mở lại terminal, về thư mục gốc, kích hoạt `.venv-gpu` và chọn GPU theo 7.1. Nếu hết VRAM, dùng `nvidia-smi` để kiểm tra bộ nhớ trống trước khi thử tiếp.
+2. Nếu lỗi xảy ra khi tải CSV, kiểm tra đúng nguồn, tên tệp và kích thước. Trình tải có thể bỏ qua tệp đã có dữ liệu dù tải chưa đủ. Giữ bản tải dở riêng, tải lại tệp cần thiết trong một bản sao sạch và kiểm tra fingerprint ở 7.4. Nếu lỗi khi tải mô hình, kiểm tra kết nối và phiên bản ở 7.7.
+3. Chạy lại `python -m scripts.run_benchmark --dry-run`. Nếu chỉ chạy UIT-ViCTSD, giữ bộ lọc `--dataset uit-victsd --model visobert`. Đọc trạng thái từng lượt.
+
+| Trạng thái | Bước tiếp theo |
+|---|---|
+| `NEW` | Chưa có thư mục kết quả chính thức. Nếu lượt này bị ngắt trong lúc train, lượt đó sẽ huấn luyện từ đầu. |
+| `COMPLETE` | Chương trình bỏ qua lượt đã qua kiểm tra sơ bộ. Không chạy lại thủ công vào thư mục đó. |
+| `CONFLICT` | Có đầu ra chưa hoàn chỉnh. Đối chiếu cây tệp ở 7.12 để tìm bước bị ngắt. Giữ bản cũ và dùng bản sao sạch nếu cần thực hiện lại. |
+| `Lock mismatch` | Dừng. Kiểm tra checkpoint, cấu hình, lựa chọn và kết quả dev với bản lưu tin cậy. Không tạo lại khóa để hợp thức hóa tệp đã thay đổi. |
+
+Chỉ chạy lại lệnh `--execute` tương ứng khi các lượt đều là `NEW` hoặc `COMPLETE`, danh sách tập lỗi rỗng và CUDA nhận đúng một thiết bị. Lệnh này tiếp tục theo từng lượt, không khôi phục trạng thái giữa một epoch.
 
 Khi cần hỗ trợ, gửi nhóm hệ điều hành, mã commit từ `git rev-parse HEAD`, bước đang chạy, lệnh và phần lỗi đã ẩn thông tin cá nhân. Không gửi token, dữ liệu thô hoặc dự đoán riêng lên GitHub. Khi hoàn tất, chạy `deactivate` nếu đã kích hoạt venv. Lệnh này giữ nguyên tệp và môi trường để sử dụng lần sau.
 
