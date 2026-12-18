@@ -653,7 +653,9 @@ Chỉ chạy khi mục 7.4 báo `Processed 6/6 ready datasets`. Giữ kết nố
 python -m pytest -q
 ```
 
-Kết quả tham khảo trên Windows với mã nguồn `4fe443d` là `71 passed, 2 skipped, 11 subtests passed`. Thời gian và số cảnh báo có thể khác.
+Trên Windows, nhóm kiểm tra bản [`8150963`](https://github.com/VietNguyen-21/CS221/commit/81509630432c046e8066230431c1a1361c0d0abb) với dữ liệu và tokenizer có sẵn. Lệnh mặc định cho kết quả `75 passed, 2 skipped, 11 subtests passed`. Hai bài bị bỏ qua là kiểm thử ViHOS tùy chọn bên dưới. Khi bật riêng, cả hai đều đạt, nâng tổng số bài đạt lên **77**. Không cộng 11 kiểm thử con vào tổng này.
+
+Mốc cũ `71 passed, 2 skipped, 11 subtests passed` thuộc bản `4fe443d`, trước khi tích hợp bốn bài kiểm thử phân tích lỗi.
 
 | Thông báo | Cách xử lý |
 |---|---|
@@ -894,7 +896,8 @@ HF_HUB_OFFLINE=1 python -B -m src.evaluate --run-dir scratch/run --split dev
 | Chấm lại dự đoán có sẵn | Theo [biên bản kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md), 72/72 phép chấm CPU khớp khi thử ba thứ tự. Phép kiểm này không nạp mô hình. |
 | Nạp lại dev | Windows, RTX 4060 Laptop, FP16, batch 8. Có 10/12 lượt khớp hoàn toàn. Theo [biên bản kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md), hai lượt BamiBERT có trạng thái **PARTIAL** do khác 1/510 dự đoán trên SA-VLSP2016 và 2/2.672 trên UIT-ViHSD. Giữ điểm gốc trong [dev.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/dev.csv). |
 | Cài mới trên Windows (kiểm thử bổ sung) | Đã thử Python 3.12.14, Torch 2.15.0+cu132, Transformers 4.57.6 và một RTX 4060 Laptop. Tải tự động năm bộ, dùng CSV UIT-ViHSD có sẵn. Cả hai cách dựng dữ liệu ở 7.4 cho cùng fingerprint tổng. |
-| Kiểm thử và chạy thử | 71 bài mặc định đạt, hai bài ViHOS tùy chọn đạt khi bật riêng. Đã huấn luyện và chấm lại dev cho pilot BamiBERT trên UIT-VSMEC. |
+| Kiểm thử và chạy thử ở bản `4fe443d` | 71 bài mặc định đạt, hai bài ViHOS tùy chọn đạt khi bật riêng. Đã huấn luyện và chấm lại dev cho pilot BamiBERT trên UIT-VSMEC. |
+| Kiểm tra ngoại tuyến ở bản `8150963` | Dựng lại 18 tập từ dữ liệu cục bộ, khớp toàn bộ fingerprint. [Mục 7.6](#tests) ghi nhận 75 bài mặc định và 2 bài ViHOS đạt. Lệnh `--dry-run` lập đủ 12 lượt, không thực hiện huấn luyện. |
 | Benchmark từ bản tải sạch | Đã kiểm tra kế hoạch 12 lượt và kế hoạch riêng UIT-ViCTSD. Đã chạy trọn quy trình cho 3/12 lượt trên Windows. Chưa kiểm thử trực tiếp trên Linux hoặc macOS. |
 
 #### Kiểm tra lại từ bản tải sạch ngày 18/12/2026

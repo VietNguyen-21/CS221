@@ -13,14 +13,20 @@ Bộ xử lý lấy Comment làm text và Toxicity làm label. Giữ nguyên th�
 
 ## Tạo lại từ thư mục gốc repo
 
-Cài các thư viện trong requirements.txt. Chạy hai lệnh sau từ thư mục chứa src. Lệnh đầu tự tải CSV nếu thiếu. Nếu đã có CSV, có thể thêm --no-download. Tùy chọn --output-manifest lưu tóm tắt riêng để giữ nguyên all_datasets.json của nhóm.
+Dùng môi trường [README mục 7.1–7.2](../README.md#gpu) trên nhánh `main`. Lệnh mặc định dựng sáu bộ. Nếu đã dựng đủ sáu bộ, bỏ qua lệnh đầu và chỉ chạy lệnh kiểm tra.
 
-~~~bash
-python -m src.data.build_datasets --datasets uit-victsd --output-manifest data/processed/uit-victsd/summary.json
-python -c "import runpy; runpy.run_path('tests/test_uit_victsd.py', run_name='__main__')"
-~~~
+Để dựng riêng UIT-ViCTSD trong bản sao mới, dùng các lệnh sau trên Windows PowerShell hoặc Linux Bash. Thêm `--no-download` vào lệnh đầu nếu đã có đủ ba CSV trong `data/raw/uit-victsd/`.
 
-Dữ liệu train.jsonl, dev.jsonl và test.jsonl nằm trong data/processed/uit-victsd/. Giữ raw và processed ở máy cá nhân. Gói bàn giao chỉ chứa cấu hình, manifest, tài liệu và kiểm thử. Chỉ định rõ --datasets uit-victsd vì danh sách mặc định của nhóm vẫn gồm 5 bộ gốc.
+```text
+python -m src.data.build_datasets --datasets uit-victsd
+python -m pytest -q tests/test_uit_victsd.py
+```
+
+Kiểm tra `Processed 1/1 ready datasets` nếu chỉ dựng UIT-ViCTSD. Lệnh thứ hai cần trả về `1 passed`. Nếu thấy `skipped`, kiểm tra lại sự hiện diện của dữ liệu cục bộ.
+
+- Ba tệp `train.jsonl`, `dev.jsonl`, `test.jsonl` nằm trong `data/processed/uit-victsd/`.
+- Trong `data/processed/_manifests/`, tệp `uit-victsd.json` mô tả riêng bộ này. Tệp tổng hợp là `subset.json` khi dùng `--datasets` và `all_six.json` khi dựng đủ sáu bộ với đường dẫn mặc định.
+- Giữ dữ liệu thô và dữ liệu đã xử lý trên máy. Đối chiếu với [manifest tham chiếu](../data/manifests/uit-victsd.json) trước khi chạy `python -m scripts.run_benchmark --dataset uit-victsd --model visobert --dry-run`. Nếu đã dựng dữ liệu, bỏ qua lệnh dựng ở [hướng dẫn chạy riêng](../README.md#subset).
 
 ## Lưu ý khi đánh giá
 
