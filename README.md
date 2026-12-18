@@ -21,7 +21,16 @@ Mỗi hàng dưới đây tương ứng với ba lượt chạy trong [bảng ng
 
 Thư mục slide hiện chưa có bản trình chiếu. Để hỏi về quyền đọc kho mã hoặc các gói kết quả riêng, liên hệ [chủ kho mã](https://github.com/VietNguyen-21) qua kênh liên lạc của lớp.
 
-**Truy cập nhanh** · [Chạy thử 70 mẫu](#pilot) · [Xem điểm test](#scores) · [Cài công cụ](#install) · [Kiểm tra kết quả bằng CPU](#verify) · [Chạy lại bằng GPU](#train)
+## Bắt đầu nhanh
+
+| Mục tiêu | Các bước cần làm | Khi nào có thể dừng? |
+|---|---|---|
+| Xem kết quả | Đọc [bảng 3.1](#scores) và [giới hạn thực nghiệm](#limits) | Có thể xem ngay trong README |
+| Kiểm tra bảng và hình bằng CPU | [Cài công cụ](#install) → [Tải mã](#clone) → [Mục 6.1–6.3](#verify) | Chương trình báo `PASS` và mã SHA-256 khớp |
+| Thử huấn luyện trên GPU | [Cài công cụ](#install) → [Tải mã](#clone) → [Mục 7.1–7.2](#gpu) → [Pilot](#pilot) | BamiBERT học trên 70 mẫu và chấm được 35 mẫu dev |
+| Tái lập đủ 12 lượt | [Cài công cụ](#install) → [Tải mã](#clone) → [Mục 7.1–7.9](#gpu) → [Chạy tự động](#benchmark) → [Kiểm tra đầu ra](#evaluate) → [Tổng hợp](#summary) | Có hai bảng mới, mỗi bảng đủ 12 dòng dữ liệu |
+
+**Chưa có quyền tải UIT-ViHSD?** Bạn vẫn có thể kiểm tra bằng CPU, chạy pilot hoặc [thử riêng UIT-ViCTSD](#subset). [Mục 6.4](#archive) giải thích cách xin gói kết quả riêng để dựng lại bảng hoặc chấm lại dự đoán cũ.
 
 ## Mục lục
 
@@ -130,7 +139,7 @@ Biểu đồ lấy điểm ViSoBERT trừ điểm BamiBERT. Giá trị dương n
 
 ### 3.3. Đối chiếu ViSoBERT với bài báo
 
-Bốn tác vụ dưới đây cùng báo cáo Macro-F1 theo lớp. Cột cuối lấy điểm nhóm trừ số đã làm tròn trong [bảng 4 của bài báo](https://aclanthology.org/2023.emnlp-main.315.pdf#page=6). Đây là so sánh mô tả vì có khác biệt về xử lý dữ liệu và cách chọn mô hình.
+Bốn tác vụ dưới đây cùng báo cáo Macro-F1 theo lớp. Bảng này chỉ tính chênh lệch Macro-F1, còn Slide 20 lấy trung bình chênh lệch (Δ) của ba độ đo nên hai bảng có thể cho số khác nhau. Cột cuối lấy điểm nhóm trừ số đã làm tròn trong [bảng 4 của bài báo](https://aclanthology.org/2023.emnlp-main.315.pdf#page=6). Đây là so sánh mô tả vì có khác biệt về xử lý dữ liệu và cách chọn mô hình.
 
 | Bộ dữ liệu | Bài báo (%) | Nhóm (%) | Chênh lệch (điểm phần trăm) |
 |---|---:|---:|---:|
@@ -208,9 +217,9 @@ Trong bản tải mới, `raw/`, `processed/` và `outputs/` chưa có dữ li�
 |---|---|---|
 | Hệ điều hành | Windows, Linux hoặc macOS | Windows hoặc Linux 64 bit |
 | GPU | Không cần | Một GPU NVIDIA hỗ trợ CUDA và FP16 |
-| Công cụ | Git và Python 3.12 | Git và Python 3.12 |
-| Thư viện | PyYAML 6.0.4 | [requirements.txt](https://github.com/VietNguyen-21/CS221/blob/main/requirements.txt), gồm PyYAML, Torch và Transformers |
-| Dữ liệu | Chỉ cần gói `results/` để kiểm bảng và hình | Sáu bộ dữ liệu, cần quyền tải UIT-ViHSD |
+| Công cụ | Git và Python 3.12.10 | Git và Python 3.12.10 |
+| Thư viện | PyYAML 6.0.4 | [requirements.txt](https://github.com/VietNguyen-21/CS221/blob/main/requirements.txt), gồm PyYAML, Torch 2.15.0+cu132 (cài trước theo [7.2](#libs)) và Transformers |
+| Dữ liệu | Mã nguồn và thư mục `results/` có sẵn trong kho | Sáu bộ dữ liệu, cần quyền tải UIT-ViHSD |
 | Trọng số | Không cần | Tải tự động khi tinh chỉnh lần đầu |
 
 Chỉ xem bảng ở [mục 3](#scores) thì bạn có thể đọc ngay trong tệp này. Nếu muốn chấm lại dự đoán cũ, xem điều kiện bổ sung ở [mục 6.4](#archive).
@@ -218,7 +227,7 @@ Chỉ xem bảng ở [mục 3](#scores) thì bạn có thể đọc ngay trong t
 <a id="install"></a>
 ### 5.3. Cài Git và Python
 
-Dùng Python 3.12 bản 64 bit. Nếu chỉ xem bảng và biểu đồ trên GitHub, bỏ qua phần cài đặt. Các lệnh trong cùng một khối chạy lần lượt từ trên xuống. Chỉ sao chép nội dung khối phù hợp với máy bạn. Khi có lỗi, dừng ở lệnh đó và xem [mục xử lý lỗi](#errors).
+Môi trường cài đặt chuẩn của nhóm dùng Python 3.12.10 bản 64 bit. Nếu chỉ xem bảng và biểu đồ trên GitHub, bỏ qua phần cài đặt. Các lệnh trong cùng một khối chạy lần lượt từ trên xuống. Chỉ sao chép nội dung khối phù hợp với máy bạn. Khi có lỗi, dừng ở lệnh đó và xem [mục xử lý lỗi](#errors).
 
 **Windows 10/11 · PowerShell**
 
@@ -254,7 +263,7 @@ python3.12 --version
 cd "$HOME"
 ```
 
-Bạn cần thấy phiên bản Git và `Python 3.12.x`. Chưa thấy phiên bản thì kiểm tra lại cài đặt trước khi tải mã.
+Kiểm tra phiên bản Git và Python trước khi tải mã. Môi trường chuẩn cần hiện `Python 3.12.10`. Trên Linux, gói `python3.12` của hệ điều hành có thể cung cấp bản vá khác. Nếu dùng bản khác để kiểm thử bổ sung, hãy ghi lại phiên bản thực tế.
 
 <a id="clone"></a>
 ### 5.4. Tải mã nguồn
@@ -290,13 +299,18 @@ ls
 
 Bạn cần thấy `requirements.txt`, `README.md` và các thư mục `configs`, `data`, `docs`, `outputs`, `results`, `scripts`, `src`, `tests`. Nếu thiếu `src` hoặc `requirements.txt`, chạy `git rev-parse --show-toplevel` để tìm gốc kho hiện tại rồi dùng `cd` với đường dẫn đó. Nếu Git báo bạn đang ở ngoài kho, mở lại thư mục vừa tải.
 
-Trước khi nhóm gộp nhánh tài liệu, hãy giữ [README đang duyệt](https://github.com/VietNguyen-21/CS221/blob/docs/readme-quan/README.md) hoặc tệp được nộp riêng bên cạnh terminal. Lệnh trên tải mã thực nghiệm từ `main`, nơi có thể vẫn hiển thị hướng dẫn cũ.
+**Kiểm tra phiên bản.** Bản mã dùng để kiểm thử hướng dẫn là [4fe443d](https://github.com/VietNguyen-21/CS221/tree/4fe443dbe644e1563aff040a382709ede867a31c). Chạy `git status --short` trong thư mục vừa tải. Bản mới sẽ không liệt kê thay đổi.
 
-Bản mã dùng để soạn hướng dẫn là [4fe443d](https://github.com/VietNguyen-21/CS221/tree/4fe443dbe644e1563aff040a382709ede867a31c). Chạy các lệnh tiếp theo từ thư mục chứa `requirements.txt`. Nếu đã tải mã, mở thư mục đó và kiểm tra phiên bản trước khi tiếp tục.
+Nếu `git rev-parse HEAD` đã trả về mã bên dưới, bỏ qua khối này. Nếu khác và muốn dùng đúng phiên bản đã kiểm thử, giữ hướng dẫn này mở rồi chạy trong bản sao mới, sạch. README tại commit cũ có thể ngắn hơn.
+
+```text
+git switch --detach 4fe443dbe644e1563aff040a382709ede867a31c
+git rev-parse HEAD
+```
 
 Nếu mở cửa sổ mới, quay về thư mục dự án bằng `Set-Location "$HOME\CS221"` (Windows) hoặc `cd "$HOME/CS221"` (Linux/macOS), rồi chạy lại dòng kích hoạt môi trường tương ứng ở 6.1 hoặc 7.1. Nếu bạn đã chọn chỗ lưu khác, thay đường dẫn cho phù hợp.
 
-Kiểm tra bằng `git status --short`. Bản vừa tải sẽ không liệt kê thay đổi. Muốn tái hiện đúng bản mã bàn giao trong một thư mục khác, từ thư mục cha hãy chạy `git clone --config core.autocrlf=false https://github.com/VietNguyen-21/CS221.git CS221-pinned`, `cd CS221-pinned` rồi `git switch --detach 4fe443dbe644e1563aff040a382709ede867a31c`. Giữ trang hướng dẫn này mở vì README ở commit cũ ngắn hơn.
+Chạy mọi lệnh tiếp theo từ thư mục chứa `requirements.txt`. Khi mở lại môi trường GPU, nhớ chọn lại thiết bị theo [mục 7.1](#gpu).
 
 Khi đã ở thư mục chứa `requirements.txt`, chọn [luồng A](#verify) hoặc [luồng B](#train). Hai luồng dùng môi trường riêng và có thể thực hiện độc lập.
 
@@ -399,7 +413,7 @@ Chương trình kiểm mã băm tệp nguồn và tổng hợp điểm đã lưu
 
 **Tính lại điểm từ dự đoán**
 
-Cần thêm tập nhãn chuẩn (gold) ở `data/processed/<dataset>/test.jsonl` từ 7.4 hoặc bản đã xử lý được phép chia sẻ. Nếu chỉ có môi trường A, hãy xin đúng tệp đã xử lý. Chọn lệnh theo tác vụ.
+Để chấm một lượt trên CPU, bạn chỉ cần gói có lượt đó và dữ liệu chuẩn tương ứng. Với test, cần `data/processed/<dataset>/test.jsonl`. Với dev, cần `data/processed/<dataset>/dev.jsonl`. Thay `<dataset>` bằng tên bộ dữ liệu, ví dụ `uit-vihsd`. Dùng tệp tạo ở [mục 7.4](#build) hoặc xin bản đã xử lý được phép chia sẻ nếu chỉ có môi trường A. Chọn lệnh theo tác vụ.
 
 ```text
 python -m src.evaluate --run-dir archive/outputs/uit-vihsd/visobert/seed_42 --split test --predictions archive/outputs/uit-vihsd/visobert/seed_42/predictions.jsonl
@@ -424,7 +438,7 @@ Với dev, đổi đồng thời `--split test` thành `--split dev` và tên t�
 
 Trong lần cài thử, gói Torch tải về khoảng 2,1 GB. Thư mục `.venv-gpu` sau cài đặt chiếm khoảng 3,75 GB và `data/` sau khi dựng đủ sáu bộ chiếm khoảng 32 MB. Cần thêm chỗ cho bộ nhớ đệm pip, mô hình Hugging Face, checkpoint tạm và kết quả. Kiểm tra ổ đĩa bằng `Get-PSDrive -PSProvider FileSystem` trên PowerShell hoặc `df -h . "$HOME"` trên Linux. Nếu thư mục dự án và thư mục người dùng ở hai ổ khác nhau, kiểm tra cả hai.
 
-Ba lượt BamiBERT của Quân dùng RTX 4060 Laptop với Torch 2.7.1+cu118. Các số dưới đây lấy từ `train_seconds` và `peak_vram_allocated_bytes` trong `resolved_config.json` có mã băm khớp [sources.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/sources.csv).
+Các số đo thời gian và VRAM bên dưới chỉ dùng để tham khảo. Quân chạy ba lượt BamiBERT này trên RTX 4060 Laptop với Torch 2.7.1+cu118. Khi cài đặt, dùng Torch 2.15.0+cu132 theo [mục 7.2](#libs). Các số dưới đây lấy từ `train_seconds` và `peak_vram_allocated_bytes` trong `resolved_config.json` có mã băm khớp [sources.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/sources.csv).
 
 | Bộ dữ liệu | Thời gian huấn luyện 10 epoch | VRAM tối đa do PyTorch cấp phát |
 |---|---:|---:|
@@ -459,7 +473,7 @@ Nếu bị chặn kích hoạt, dùng đường dẫn Python trực tiếp như 
 <a id="libs"></a>
 ### 7.2. Cài thư viện và kiểm tra thiết bị
 
-Môi trường tham chiếu của Sơn và Việt dùng Python 3.12.10, Torch 2.15.0+cu132 và Transformers 4.57.6. [Kho gói cu132](https://download.pytorch.org/whl/cu132/torch/) có bản CPython 3.12 cho Windows x64 và Linux x86-64. Đối chiếu [hướng dẫn PyTorch](https://pytorch.org/get-started/locally/) với máy trước khi cài. Cài Torch trước để chọn đúng bản CUDA.
+Môi trường cài đặt chuẩn của nhóm cho luồng B dùng **Python 3.12.10**, **Torch 2.15.0+cu132** và Transformers 4.57.6. [Kho gói cu132](https://download.pytorch.org/whl/cu132/torch/) có bản CPython 3.12 cho Windows x64 và Linux x86-64. Đối chiếu [hướng dẫn PyTorch](https://pytorch.org/get-started/locally/) với máy trước khi cài. Cài Torch trước để chọn đúng bản CUDA.
 
 ```text
 python -c "import sys; print(sys.executable, sys.version)"
@@ -594,9 +608,13 @@ python -m src.data.build_datasets --no-download
 
 Dòng thành công bắt đầu bằng `Processed 6/6 ready datasets`. Mở `data/processed/_manifests/all_six.json` và đối chiếu `ready_count`, `total_count`, `status` và `split_counts` với bảng 7.3. Nếu thấy `pending_manual_download`, xử lý nguồn thiếu trước khi chạy tiếp. Dùng thư mục mới cho lần dựng mới vì chương trình bảo vệ các tệp đầu ra. Để thử riêng trong bản sao khác, có thể chọn `--paper-only` cho năm bộ gốc hoặc `--datasets uit-victsd` cho một bộ.
 
-Kiểm tra đủ 6/6 bộ sẵn sàng và đối chiếu 18 mã băm với [bản tham chiếu](https://github.com/VietNguyen-21/CS221/tree/main/data/manifests). Mỗi bộ có ba tệp JSONL trong `data/processed/<dataset>/`. Dùng `train` để học, `dev` để chọn mô hình và `test` để chấm sau khi khóa lựa chọn.
+Mỗi bộ có ba tệp JSONL trong `data/processed/<dataset>/`. Tệp `data/manifests/all_datasets.json` chỉ tổng hợp năm bộ gốc. Với cả sáu bộ, hãy mở `data/processed/_manifests/all_six.json`. Ở phiên bản `4fe443d`, `ready_count` và `total_count` đều bằng 6, còn `ready_datasets_fingerprint` là
 
-Manifest là tệp ghi thông tin về từng tập dữ liệu. Fingerprint là mã băm tính từ nội dung để phát hiện sai khác. Bước [7.9](#plan) đối chiếu tự động các tập vừa tạo với bản tham chiếu.
+```text
+a2806c398ecc15c2d7c3f1f383532c5d0df915d1755fe6a97675bec2d3c47a24
+```
+
+Manifest ghi thông tin từng tập. Fingerprint của mỗi tập được tính từ ID, nhãn và mã băm văn bản theo thứ tự mẫu. Băm trực tiếp tệp CSV hoặc JSONL sẽ cho giá trị khác. [Mục 7.9](#plan) tự động đối chiếu 18 tập với [manifest tham chiếu của từng bộ](https://github.com/VietNguyen-21/CS221/tree/main/data/manifests).
 
 ### 7.5. Định dạng đầu vào và đầu ra
 
@@ -812,8 +830,20 @@ Ví dụ, nếu epoch 3 và epoch 6 cùng đạt điểm dev cao nhất, bản l
 Chỉ dùng khi có checkpoint đầy đủ và môi trường ở 7.1–7.2. Bước này kiểm tra một mô hình đã lưu, độc lập với việc huấn luyện ở 7.10 hoặc 7.11. Ví dụ dưới đây dùng kết quả mới của ViSoBERT trên UIT-ViHSD. Với gói lưu trữ, kiểm tra SHA-256 trước rồi thay `outputs/` bằng `archive/outputs/` nếu đã giải nén cả checkpoint.
 
 1. Kiểm tra `data/processed/uit-vihsd/dev.jsonl` đúng phiên bản và thư mục nguồn có `checkpoint/` chứa mô hình, tokenizer, cùng hai tệp `resolved_config.json`, `selection.json` ở cấp thư mục lượt chạy.
-2. Dùng thư mục `scratch/run` chưa tồn tại. Chép đúng ba thành phần trên, giữ `metrics_dev.json` và `predictions_dev.jsonl` gốc ở nơi cũ để đối chiếu. Nếu tạo thư mục lỗi, dừng ngay.
-3. Từ môi trường GPU đã kích hoạt, chạy khối tương ứng. Dùng shell mới sau khi kiểm tra để tải mô hình qua mạng trở lại.
+2. **Kiểm tra SHA-256 trước khi nạp checkpoint.** Chọn một trong hai cách dưới đây theo nguồn kết quả.
+
+**Lượt có khóa dev.** Chạy lệnh sau ở gốc dự án trên thư mục nguồn đầy đủ, trước khi chép sang `scratch/run`. Hàm `verify_lock` tính lại SHA-256 của các tệp trong `checkpoint/`, cấu hình, lựa chọn, điểm và dự đoán dev rồi đối chiếu với trường `sha256` trong `dev_lock.sha256.json` của chính lượt đó.
+
+```text
+python -B -c "from pathlib import Path; from src.artifacts import verify_lock; verify_lock(Path('outputs/uit-vihsd/visobert/seed_42')); print('PASS: dev lock')"
+```
+
+Chỉ tiếp tục khi thấy `PASS: dev lock`. Nếu khóa có sẵn nhưng kiểm tra lỗi, dừng và giữ nguyên thư mục để đối chiếu. Không tạo lại khóa.
+
+**Gói lưu trữ không có khóa dev.** Kiểm tra ZIP theo [mục 6.4](#archive). Dùng manifest SHA-256 do nhóm bàn giao cho đúng bộ dữ liệu, mô hình và seed. So từng mã theo đường dẫn tương đối của `resolved_config.json`, `selection.json` và mọi tệp trong `checkpoint/`. Ví dụ, với `selection.json`, chạy `Get-FileHash -Algorithm SHA256 archive/outputs/uit-vihsd/visobert/seed_42/selection.json` trên PowerShell hoặc `sha256sum archive/outputs/uit-vihsd/visobert/seed_42/selection.json` trên Bash rồi so với dòng tương ứng trong manifest. Bỏ qua khác biệt chữ hoa và chữ thường. Nếu thiếu mã tham chiếu hoặc có mã khác, dừng và xin lại manifest hoặc tệp đúng từ nhóm.
+
+3. Sau khi xác minh, chép `checkpoint/`, `resolved_config.json` và `selection.json` vào thư mục mới `scratch/run`. Giữ `metrics_dev.json` và `predictions_dev.jsonl` gốc ở nơi cũ để đối chiếu. Nếu tạo thư mục hoặc sao chép lỗi, dừng ngay.
+4. Từ môi trường GPU đã kích hoạt, chạy khối tương ứng. Dùng shell mới sau khi kiểm tra để tải mô hình qua mạng trở lại.
 
 **Windows PowerShell**
 
@@ -822,7 +852,6 @@ $run = "outputs/uit-vihsd/visobert/seed_42"
 New-Item -ItemType Directory -Path scratch/run -ErrorAction Stop
 Copy-Item "$run/checkpoint" -Destination scratch/run -Recurse
 Copy-Item "$run/resolved_config.json","$run/selection.json" -Destination scratch/run
-Get-FileHash -Algorithm SHA256 scratch/run/selection.json
 $env:HF_HUB_OFFLINE = "1"
 python -B -m src.evaluate --run-dir scratch/run --split dev
 ```
@@ -834,7 +863,6 @@ run="outputs/uit-vihsd/visobert/seed_42"
 mkdir -p scratch
 mkdir scratch/run &&
 cp -R "$run/checkpoint" "$run/resolved_config.json" "$run/selection.json" scratch/run/ &&
-sha256sum scratch/run/selection.json &&
 HF_HUB_OFFLINE=1 python -B -m src.evaluate --run-dir scratch/run --split dev
 ```
 
@@ -845,12 +873,28 @@ HF_HUB_OFFLINE=1 python -B -m src.evaluate --run-dir scratch/run --split dev
 
 | Phép kiểm | Kết quả và giới hạn |
 |---|---|
-| Kiểm gói công bố | Đạt trên Windows trong môi trường mới Python 3.12.14 và PyYAML 6.0.4. |
+| Kiểm gói công bố | Đạt trên Windows với Python 3.12.10 và PyYAML 6.0.4. Kiểm thử bổ sung với Python 3.12.14 cũng đạt. |
 | Chấm lại dự đoán có sẵn | Theo [biên bản kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md), 72/72 phép chấm CPU khớp khi thử ba thứ tự. Phép kiểm này không nạp mô hình. |
-| Nạp lại dev | Windows, RTX 4060 Laptop, FP16, batch 8. Có 10/12 lượt khớp hoàn toàn. BamiBERT trên SA-VLSP2016 khác 1/510 dự đoán và trên UIT-ViHSD khác 2/2.672. Cả hai chưa đạt ngưỡng. Giữ điểm gốc trong [dev.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/dev.csv). |
-| Cài mới trên Windows | Đã thử Python 3.12.14, Torch 2.15.0+cu132, Transformers 4.57.6 và một RTX 4060 Laptop. Tải tự động năm bộ, dùng CSV UIT-ViHSD có sẵn. Cả hai cách dựng dữ liệu ở 7.4 cho cùng fingerprint tổng. |
+| Nạp lại dev | Windows, RTX 4060 Laptop, FP16, batch 8. Có 10/12 lượt khớp hoàn toàn. Theo [biên bản kết quả](https://github.com/VietNguyen-21/CS221/blob/main/results/README.md), hai lượt BamiBERT có trạng thái **PARTIAL** do khác 1/510 dự đoán trên SA-VLSP2016 và 2/2.672 trên UIT-ViHSD. Giữ điểm gốc trong [dev.csv](https://github.com/VietNguyen-21/CS221/blob/main/results/dev.csv). |
+| Cài mới trên Windows (kiểm thử bổ sung) | Đã thử Python 3.12.14, Torch 2.15.0+cu132, Transformers 4.57.6 và một RTX 4060 Laptop. Tải tự động năm bộ, dùng CSV UIT-ViHSD có sẵn. Cả hai cách dựng dữ liệu ở 7.4 cho cùng fingerprint tổng. |
 | Kiểm thử và chạy thử | 71 bài mặc định đạt, hai bài ViHOS tùy chọn đạt khi bật riêng. Đã huấn luyện và chấm lại dev cho pilot BamiBERT trên UIT-VSMEC. |
-| Benchmark từ bản tải sạch | Đã kiểm tra kế hoạch 12 lượt và kế hoạch riêng UIT-ViCTSD. Chưa chạy lại đủ 12 lượt từ bản tải sạch. Linux và macOS chưa được kiểm thử trực tiếp. |
+| Benchmark từ bản tải sạch | Đã kiểm tra kế hoạch 12 lượt và kế hoạch riêng UIT-ViCTSD. Đã chạy trọn quy trình cho 3/12 lượt trên Windows. Chưa kiểm thử trực tiếp trên Linux hoặc macOS. |
+
+#### Kiểm tra lại từ bản tải sạch ngày 18/12/2026
+
+Trên Windows với Python 3.12.10, Torch 2.15.0+cu132, Transformers 4.57.6 và RTX 4060 Laptop, cả 18 tập dữ liệu khớp fingerprint tham chiếu. Ba lượt đầu của [benchmark](#benchmark) đã hoàn thành huấn luyện, nạp lại checkpoint trên dev, khóa dev và chấm test với seed 42.
+
+| Bộ dữ liệu | Mô hình | Macro-F1 test công bố (%) | Macro-F1 test chạy lại (%) | Chênh lệch (điểm phần trăm) |
+|---|---|---:|---:|---:|
+| UIT-VSMEC | ViSoBERT | 62,61 | 62,85 | +0,23 |
+| UIT-VSMEC | BamiBERT | 60,89 | 60,71 | −0,18 |
+| UIT-ViHSD | ViSoBERT | 67,63 | 67,63 | 0,00 |
+
+Chênh lệch bằng điểm chạy lại trừ điểm công bố, tính trước khi làm tròn. Chấm lại sáu tệp dự đoán dev và test trên CPU cho kết quả khớp hoàn toàn với các tệp điểm của ba lượt mới. Hai lượt UIT-VSMEC chọn epoch khác lần công bố. Cùng seed vẫn có thể cho điểm khác khi huấn luyện lại.
+
+Đợt kiểm tra dừng chủ động trong lượt thứ tư. Khi chạy lại `--dry-run`, chương trình báo 3 lượt `COMPLETE` và 9 lượt `NEW`. Chưa kiểm tra bước tổng hợp 12 lượt mới ở mục 7.13 trong đợt này. [Bảng 3.1](#scores) giữ nguyên kết quả công bố của nhóm.
+
+#### Giới hạn khi diễn giải kết quả
 
 Nhóm đã xem điểm test cũ trước khi thay cả ba lượt BamiBERT của Quân bằng AdamW Fused và giữ cả ba kết quả mới, kể cả khi giảm. Chưa có tập test độc lập mới. Ba lượt này thiếu mã băm trọng số cục bộ và bản ghi khác biệt mã nguồn lúc chạy. Chín lượt ngoài Sơn thiếu bằng chứng độc lập về thời điểm khóa dev.
 
@@ -862,13 +906,13 @@ UIT-ViHSD có 804 câu test trùng văn bản train và UIT-ViCTSD có 11 câu. 
 | Hiện tượng | Cách kiểm tra và xử lý |
 |---|---|
 | `Repository not found` hoặc 403 | Mở liên kết trong trình duyệt, kiểm tài khoản, lời mời GitHub hoặc quyền UIT-ViHSD. Với ViHSD, đăng nhập và tải thủ công theo 7.3. |
-| `git`, `py` hoặc `python3.12` không được nhận diện | Mở terminal mới sau khi cài. Kiểm tra `Get-Command git,py` trên Windows hoặc `command -v git python3.12` trên Linux/macOS rồi quay lại 1.1. |
+| `git`, `py` hoặc `python3.12` không được nhận diện | Mở terminal mới sau khi cài. Kiểm tra `Get-Command git,py` trên Windows hoặc `command -v git python3.12` trên Linux/macOS rồi quay lại [mục 5.3](#install). |
 | PowerShell chặn `Activate.ps1` | Chạy trực tiếp `& .\.venv\Scripts\python.exe -m pip check` hoặc đổi sang `.venv-gpu`. Áp dụng cùng cách cho các lệnh Python tiếp theo. |
 | `No module named src` hoặc `scripts` | Chạy `git rev-parse --show-toplevel`, chuyển đến thư mục được in ra. Dùng `python -m` như ví dụ. |
 | Thiếu `yaml`, `torch` hoặc thư viện khác | Kiểm `python -m pip --version` và `python -c "import sys; print(sys.executable)"`. Cài lại theo 6.2 hoặc 7.2 trong đúng môi trường. |
-| `No matching distribution found` | Kiểm tra Python 3.12 64 bit, hệ điều hành, kết nối và kho wheel ở 7.2. Nếu phiên bản không tương thích, lưu log và thông báo cho nhóm trước khi thay cấu hình. |
+| `No matching distribution found` | Kiểm tra Python 3.12.10 64 bit, hệ điều hành, kết nối và kho wheel ở 7.2. Nếu phiên bản không tương thích, lưu log và thông báo cho nhóm trước khi thay cấu hình. |
 | `CUDA single device: False` hoặc hết VRAM | Xem `nvidia-smi`, chọn một GPU trống, đóng tác vụ GPU của mình nếu cần, chạy lại kiểm tra 7.2. Đổi batch hoặc FP16 sẽ làm khác giao thức. |
-| `pending_manual_download`, `bad/missing splits` | Kiểm tên CSV, cột và bộ còn thiếu tại 7.3. So với mã băm gốc trong `data/manifests/`. Dựng lại trên bản sao sạch nếu đã có đầu ra dở. |
+| `pending_manual_download`, `bad/missing splits` | Kiểm tra tên CSV, tiêu đề cột và bộ còn thiếu ở [7.3](#data). Nếu đã tạo đầu ra dở, giữ bản cũ và dựng lại trong bản sao sạch theo [7.4](#build). Kiểm tra fingerprint bằng lệnh ở [7.9](#plan). |
 | `Fingerprint mismatch` hoặc SHA sai | Kiểm đúng phiên bản, thứ tự dòng, định dạng và nguồn tải. Giữ tệp lỗi để đối chiếu, không sửa mã băm tham chiếu. |
 | Pytest báo thiếu JSONL hoặc `FileNotFoundError` | Kiểm tra đã làm xong 7.4 và có đủ sáu bộ. Các tệp trong `data/examples/` chỉ đủ cho pilot. |
 | `test_pilot_fingerprints_match_and_reproducible` báo khác byte trên Windows | Chạy `git ls-files --eol data/examples/uit-vsmec`. Nếu tệp JSONL hiện `i/lf` và `w/crlf`, tạo bản sao mới với `--config core.autocrlf=false` theo 5.4. Cần thấy `w/lf`. Giữ nguyên bản cũ, chép các thư mục CSV từ `data/raw/` sang đúng vị trí trong bản mới, rồi làm lại 7.4 với `--no-download` và 7.6. |
