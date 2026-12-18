@@ -1,7 +1,7 @@
 dataset,model,label,precision,recall,f1,support,delta_f1_vs_second
-uit-vihsd,visobert,CLEAN,0.941378,0.940699,0.941039,5548,0.005403
-uit-vihsd,visobert,OFFENSIVE,0.423762,0.481982,0.451001,444,0.031839
-uit-vihsd,visobert,HATE,0.66561,0.610465,0.636846,688,0.025773
-uit-vihsd,bamibert,CLEAN,0.93852,0.932769,0.935636,5548,0.0
-uit-vihsd,bamibert,OFFENSIVE,0.44757,0.394144,0.419162,444,0.0
-uit-vihsd,bamibert,HATE,0.576774,0.649709,0.611073,688,0.0
+uit-vihsd,visobert,CLEAN,0.941378,0.940699,0.941039,5548,0.005041
+uit-vihsd,visobert,OFFENSIVE,0.423762,0.481982,0.451001,444,0.036222
+uit-vihsd,visobert,HATE,0.66561,0.610465,0.636846,688,0.019985
+uit-vihsd,bamibert,CLEAN,0.938883,0.933129,0.935997,5548,0.0
+uit-vihsd,bamibert,OFFENSIVE,0.440506,0.391892,0.414779,444,0.0
+uit-vihsd,bamibert,HATE,0.583658,0.65407,0.616861,688,0.0

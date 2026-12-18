@@ -17,9 +17,9 @@
       "macro_f1": 0.676295
     },
     "bamibert": {
-      "accuracy": 0.867814,
-      "weighted_f1": 0.867879,
-      "macro_f1": 0.65529
+      "accuracy": 0.868413,
+      "weighted_f1": 0.868484,
+      "macro_f1": 0.655879
     }
   },
   "per_class": [
@@ -31,7 +31,7 @@
       "recall": 0.940699,
       "f1": 0.941039,
       "support": 5548,
-      "delta_f1_vs_second": 0.005403
+      "delta_f1_vs_second": 0.005041
     },
     {
       "dataset": "uit-vihsd",
@@ -41,7 +41,7 @@
       "recall": 0.481982,
       "f1": 0.451001,
       "support": 444,
-      "delta_f1_vs_second": 0.031839
+      "delta_f1_vs_second": 0.036222
     },
     {
       "dataset": "uit-vihsd",
@@ -51,15 +51,15 @@
       "recall": 0.610465,
       "f1": 0.636846,
       "support": 688,
-      "delta_f1_vs_second": 0.025773
+      "delta_f1_vs_second": 0.019985
     },
     {
       "dataset": "uit-vihsd",
       "model": "bamibert",
       "label": "CLEAN",
-      "precision": 0.93852,
-      "recall": 0.932769,
-      "f1": 0.935636,
+      "precision": 0.938883,
+      "recall": 0.933129,
+      "f1": 0.935997,
       "support": 5548,
       "delta_f1_vs_second": 0.0
     },
@@ -67,9 +67,9 @@
       "dataset": "uit-vihsd",
       "model": "bamibert",
       "label": "OFFENSIVE",
-      "precision": 0.44757,
-      "recall": 0.394144,
-      "f1": 0.419162,
+      "precision": 0.440506,
+      "recall": 0.391892,
+      "f1": 0.414779,
       "support": 444,
       "delta_f1_vs_second": 0.0
     },
@@ -77,9 +77,9 @@
       "dataset": "uit-vihsd",
       "model": "bamibert",
       "label": "HATE",
-      "precision": 0.576774,
-      "recall": 0.649709,
-      "f1": 0.611073,
+      "precision": 0.583658,
+      "recall": 0.65407,
+      "f1": 0.616861,
       "support": 688,
       "delta_f1_vs_second": 0.0
     }
@@ -127,52 +127,52 @@
       {
         "gold_label": "CLEAN",
         "predicted_label": "HATE",
-        "count": 221,
-        "share_of_errors": 0.250283
+        "count": 215,
+        "share_of_errors": 0.244596
       },
       {
         "gold_label": "HATE",
         "predicted_label": "CLEAN",
-        "count": 177,
-        "share_of_errors": 0.200453
+        "count": 173,
+        "share_of_errors": 0.196815
       },
       {
         "gold_label": "OFFENSIVE",
         "predicted_label": "CLEAN",
-        "count": 162,
-        "share_of_errors": 0.183465
+        "count": 164,
+        "share_of_errors": 0.186576
       },
       {
         "gold_label": "CLEAN",
         "predicted_label": "OFFENSIVE",
-        "count": 152,
-        "share_of_errors": 0.17214
+        "count": 156,
+        "share_of_errors": 0.177474
       },
       {
         "gold_label": "OFFENSIVE",
         "predicted_label": "HATE",
-        "count": 107,
-        "share_of_errors": 0.121178
+        "count": 106,
+        "share_of_errors": 0.120592
       },
       {
         "gold_label": "HATE",
         "predicted_label": "OFFENSIVE",
-        "count": 64,
-        "share_of_errors": 0.07248
+        "count": 65,
+        "share_of_errors": 0.073948
       }
     ]
   },
   "figures": {
-    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-vihsd_visobert_vs_bamibert_confusion_matrix.png",
-    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-vihsd_visobert_vs_bamibert_per_class_f1.png"
+    "confusion_matrix": "results/figures/uit-vihsd_visobert_vs_bamibert_confusion_matrix.png",
+    "per_class_f1": "results/figures/uit-vihsd_visobert_vs_bamibert_per_class_f1.png"
   },
-  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\uit-vihsd_visobert_vs_bamibert_per_class.csv",
+  "per_class_csv": "results/error_analysis/uit-vihsd_visobert_vs_bamibert_per_class.csv",
   "comparison_breakdown": {
-    "both_correct": 5544,
-    "only_visobert_correct": 309,
+    "both_correct": 5548,
+    "only_visobert_correct": 305,
     "only_bamibert_correct": 253,
-    "both_wrong_same_pred": 497,
-    "both_wrong_diff_pred": 77
+    "both_wrong_same_pred": 488,
+    "both_wrong_diff_pred": 86
   },
-  "num_error_or_disagreement_cases": 1136
+  "num_error_or_disagreement_cases": 1132
 }
