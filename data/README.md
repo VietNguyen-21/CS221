@@ -2,7 +2,7 @@
 
 Thư mục `raw/` và `processed/` chỉ lưu cục bộ (đã chặn bởi `.gitignore`). Các tệp trong `configs/datasets/`, `data/manifests/` và `data/examples/` được đưa lên Git để cả nhóm dùng chung cùng phiên bản, cùng `sample_id` và cùng fingerprint SHA-256.
 
-> Lưu ý: Tài liệu này tổng hợp đủ **5 bộ dữ liệu gốc** trong bài báo ViSoBERT (EMNLP 2023, Table 2). Bộ thứ 6 (`uit-victsd`, [tarudesu/ViCTSD](https://huggingface.co/datasets/tarudesu/ViCTSD)) do Đào Minh Quân phụ trách theo cùng schema.
+> Nhóm đánh giá **6 bộ dữ liệu**. Bảng dưới liệt kê 5 bộ gốc của ViSoBERT (EMNLP 2023, Bảng 2). Bộ thứ sáu là [UIT-ViCTSD](../docs/uit-victsd.md), dùng riêng nhãn độc tính của 10.000 bình luận (7.000 train, 2.000 dev, 1.000 test).
 
 ## Tổng quan 5 bộ dữ liệu gốc (5/5 sẵn sàng)
 
@@ -25,14 +25,27 @@ Thư mục `raw/` và `processed/` chỉ lưu cục bộ (đã chặn bởi `.gi
 
 ## Tái tạo dữ liệu chuẩn hóa và manifest
 
-Chạy từ thư mục gốc repo (tự động tải 4 bộ công khai nếu chưa có, đọc `uit-vihsd` từ `data/raw/uit-vihsd/`):
+Từ thư mục gốc trên nhánh `main`, dùng môi trường ở [README mục 7.1–7.2](../README.md#gpu). Chuẩn bị ba CSV của UIT-ViHSD như trên. Chương trình có thể tải năm bộ công khai còn lại khi thiếu tệp.
 
-```bash
+**Dựng đủ sáu bộ** trên Windows PowerShell hoặc Linux Bash.
+
+```text
 python -m src.data.build_datasets
 ```
 
-Chạy kiểm thử tính toàn vẹn và khả năng tái lập:
+Khi đã có đủ tệp nguồn, thêm `--no-download`. Kiểm tra thông báo `Processed 6/6 ready datasets` và `data/processed/_manifests/all_six.json`. Nếu có bộ chưa sẵn sàng, xem [hướng dẫn xử lý](../README.md#build) trước khi tiếp tục.
 
-```bash
-pytest -v tests/
+**Dựng một phần** nếu chỉ cần đối chiếu dữ liệu. Chọn một dòng thay cho lệnh trên trong bản sao có thư mục đầu ra trống.
+
+| Phạm vi | Lệnh | Tệp tổng hợp trong `data/processed/_manifests/` |
+|---|---|---|
+| Năm bộ gốc | `python -m src.data.build_datasets --paper-only` | `paper.json` |
+| Chỉ UIT-ViCTSD | `python -m src.data.build_datasets --datasets uit-victsd` | `subset.json` |
+
+Giữ nguyên các tệp tham chiếu trong `data/manifests/`. Tệp `all_datasets.json` ở đó chỉ mô tả năm bộ gốc. Mỗi lần dựng mới cần đường dẫn đầu ra chưa tồn tại.
+
+Sau khi dựng **đủ sáu bộ**, chạy [bộ kiểm thử](../README.md#tests) từ thư mục gốc.
+
+```text
+python -m pytest -q
 ```
