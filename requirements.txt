@@ -9,3 +9,4 @@ tokenizers==0.22.2
 accelerate==1.16.0
 sentencepiece==0.2.3
 protobuf==7.37.0
+matplotlib==3.11.2

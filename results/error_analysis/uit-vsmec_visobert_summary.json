@@ -1,0 +1,153 @@
+{
+  "dataset": "uit-vsmec",
+  "split": "test",
+  "models": [
+    "visobert"
+  ],
+  "num_samples": 693,
+  "verified_against_saved_metrics": {
+    "visobert": true
+  },
+  "overall_metrics": {
+    "visobert": {
+      "accuracy": 0.672439,
+      "weighted_f1": 0.670131,
+      "macro_f1": 0.626111
+    }
+  },
+  "per_class": [
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Anger",
+      "precision": 0.514286,
+      "recall": 0.45,
+      "f1": 0.48,
+      "support": 40
+    },
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Disgust",
+      "precision": 0.648649,
+      "recall": 0.727273,
+      "f1": 0.685714,
+      "support": 132
+    },
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Enjoyment",
+      "precision": 0.77095,
+      "recall": 0.715026,
+      "f1": 0.741935,
+      "support": 193
+    },
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Fear",
+      "precision": 0.73913,
+      "recall": 0.73913,
+      "f1": 0.73913,
+      "support": 46
+    },
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Other",
+      "precision": 0.545455,
+      "recall": 0.651163,
+      "f1": 0.59364,
+      "support": 129
+    },
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Sadness",
+      "precision": 0.752212,
+      "recall": 0.732759,
+      "f1": 0.742358,
+      "support": 116
+    },
+    {
+      "dataset": "uit-vsmec",
+      "model": "visobert",
+      "label": "Surprise",
+      "precision": 0.611111,
+      "recall": 0.297297,
+      "f1": 0.4,
+      "support": 37
+    }
+  ],
+  "top_confusion_pairs": {
+    "visobert": [
+      {
+        "gold_label": "Enjoyment",
+        "predicted_label": "Other",
+        "count": 31,
+        "share_of_errors": 0.136564
+      },
+      {
+        "gold_label": "Anger",
+        "predicted_label": "Disgust",
+        "count": 16,
+        "share_of_errors": 0.070485
+      },
+      {
+        "gold_label": "Other",
+        "predicted_label": "Enjoyment",
+        "count": 14,
+        "share_of_errors": 0.061674
+      },
+      {
+        "gold_label": "Sadness",
+        "predicted_label": "Other",
+        "count": 13,
+        "share_of_errors": 0.057269
+      },
+      {
+        "gold_label": "Enjoyment",
+        "predicted_label": "Sadness",
+        "count": 12,
+        "share_of_errors": 0.052863
+      },
+      {
+        "gold_label": "Disgust",
+        "predicted_label": "Other",
+        "count": 12,
+        "share_of_errors": 0.052863
+      },
+      {
+        "gold_label": "Other",
+        "predicted_label": "Disgust",
+        "count": 12,
+        "share_of_errors": 0.052863
+      },
+      {
+        "gold_label": "Surprise",
+        "predicted_label": "Enjoyment",
+        "count": 12,
+        "share_of_errors": 0.052863
+      },
+      {
+        "gold_label": "Disgust",
+        "predicted_label": "Anger",
+        "count": 9,
+        "share_of_errors": 0.039648
+      },
+      {
+        "gold_label": "Enjoyment",
+        "predicted_label": "Disgust",
+        "count": 9,
+        "share_of_errors": 0.039648
+      }
+    ]
+  },
+  "figures": {
+    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-vsmec_visobert_confusion_matrix.png",
+    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-vsmec_visobert_per_class_f1.png"
+  },
+  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\uit-vsmec_visobert_per_class.csv",
+  "num_error_cases": 227
+}

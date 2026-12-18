@@ -1,0 +1,5 @@
+dataset,model,label,precision,recall,f1,support,delta_f1_vs_second
+uit-victsd,visobert,NON_TOXIC,0.946309,0.950562,0.94843,890,0.006661
+uit-victsd,visobert,TOXIC,0.584906,0.563636,0.574074,110,0.060055
+uit-victsd,bamibert,NON_TOXIC,0.938616,0.944944,0.941769,890,0.0
+uit-victsd,bamibert,TOXIC,0.528846,0.5,0.514019,110,0.0

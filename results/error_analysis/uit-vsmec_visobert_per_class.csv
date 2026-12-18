@@ -1,0 +1,8 @@
+dataset,model,label,precision,recall,f1,support
+uit-vsmec,visobert,Anger,0.514286,0.45,0.48,40
+uit-vsmec,visobert,Disgust,0.648649,0.727273,0.685714,132
+uit-vsmec,visobert,Enjoyment,0.77095,0.715026,0.741935,193
+uit-vsmec,visobert,Fear,0.73913,0.73913,0.73913,46
+uit-vsmec,visobert,Other,0.545455,0.651163,0.59364,129
+uit-vsmec,visobert,Sadness,0.752212,0.732759,0.742358,116
+uit-vsmec,visobert,Surprise,0.611111,0.297297,0.4,37

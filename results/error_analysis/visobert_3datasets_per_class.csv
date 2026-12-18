@@ -1,0 +1,15 @@
+dataset,model,label,precision,recall,f1,support
+uit-vsmec,visobert,Anger,0.514286,0.45,0.48,40
+uit-vsmec,visobert,Disgust,0.648649,0.727273,0.685714,132
+uit-vsmec,visobert,Enjoyment,0.77095,0.715026,0.741935,193
+uit-vsmec,visobert,Fear,0.73913,0.73913,0.73913,46
+uit-vsmec,visobert,Other,0.545455,0.651163,0.59364,129
+uit-vsmec,visobert,Sadness,0.752212,0.732759,0.742358,116
+uit-vsmec,visobert,Surprise,0.611111,0.297297,0.4,37
+vispamreviews,visobert,NO-SPAM,0.930953,0.964074,0.947224,2867
+vispamreviews,visobert,SPAM-1,0.782609,0.590164,0.672897,61
+vispamreviews,visobert,SPAM-2,0.765625,0.61442,0.681739,319
+vispamreviews,visobert,SPAM-3,0.908962,0.878955,0.893706,727
+sa-vlsp2016,visobert,NEG,0.742466,0.774286,0.758042,350
+sa-vlsp2016,visobert,NEU,0.711246,0.668571,0.689249,350
+sa-vlsp2016,visobert,POS,0.794944,0.808571,0.8017,350

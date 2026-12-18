@@ -1,0 +1,9 @@
+dataset,model,label,precision,recall,f1,support,delta_f1_vs_second
+vispamreviews,visobert,NO-SPAM,0.930953,0.964074,0.947224,2867,0.002925
+vispamreviews,visobert,SPAM-1,0.782609,0.590164,0.672897,61,-0.022018
+vispamreviews,visobert,SPAM-2,0.765625,0.61442,0.681739,319,0.004224
+vispamreviews,visobert,SPAM-3,0.908962,0.878955,0.893706,727,-0.013091
+vispamreviews,bamibert,NO-SPAM,0.945455,0.943146,0.944299,2867,0.0
+vispamreviews,bamibert,SPAM-1,0.719298,0.672131,0.694915,61,0.0
+vispamreviews,bamibert,SPAM-2,0.641457,0.717868,0.677515,319,0.0
+vispamreviews,bamibert,SPAM-3,0.924286,0.889959,0.906797,727,0.0

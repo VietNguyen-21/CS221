@@ -1,0 +1,4 @@
+dataset,model,label,precision,recall,f1,support
+sa-vlsp2016,visobert,NEG,0.742466,0.774286,0.758042,350
+sa-vlsp2016,visobert,NEU,0.711246,0.668571,0.689249,350
+sa-vlsp2016,visobert,POS,0.794944,0.808571,0.8017,350

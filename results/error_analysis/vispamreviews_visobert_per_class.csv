@@ -1,0 +1,5 @@
+dataset,model,label,precision,recall,f1,support
+vispamreviews,visobert,NO-SPAM,0.930953,0.964074,0.947224,2867
+vispamreviews,visobert,SPAM-1,0.782609,0.590164,0.672897,61
+vispamreviews,visobert,SPAM-2,0.765625,0.61442,0.681739,319
+vispamreviews,visobert,SPAM-3,0.908962,0.878955,0.893706,727
