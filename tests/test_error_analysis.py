@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +51,14 @@ def test_load_aligned_predictions_rejects_mismatched_ids(tmp_path: Path) -> None
         load_aligned_predictions(gold_path, {"visobert": bad_label_pred}, label2id)
 
 
+def _reference(dataset: str, model: str) -> dict[str, float]:
+    # A clean checkout has the frozen benchmark, not local training outputs.
+    with (REPO_ROOT / "results" / "summary.csv").open(encoding="utf-8-sig", newline="") as f:
+        row, = (r for r in csv.DictReader(f) if r["dataset"] == dataset and r["model"] == model
+                and r["seed"] == "42" and r["split"] == "test")
+    return {k: float(row[k]) for k in ("accuracy", "macro_f1", "weighted_f1")}
+
+
 def test_single_model_analysis_matches_saved_visobert_runs() -> None:
     """Verify generated summaries and PNG figures match saved ViSoBERT metrics across all three datasets."""
     assert (SUMMARY_DIR / "visobert_3datasets_per_class.csv").is_file()
@@ -64,7 +73,7 @@ def test_single_model_analysis_matches_saved_visobert_runs() -> None:
         assert f1_png.is_file() and f1_png.read_bytes().startswith(b"\x89PNG")
         summary = read_json(summary_json)
         assert summary["verified_against_saved_metrics"]["visobert"] is True
-        saved_metrics = read_json(REPO_ROOT / "outputs" / dataset_name / "visobert" / "seed_42" / "metrics.json")
+        saved_metrics = _reference(dataset_name, "visobert")
         overall = summary["overall_metrics"]["visobert"]
         assert overall["accuracy"] == pytest.approx(saved_metrics["accuracy"], abs=1e-5)
         assert overall["macro_f1"] == pytest.approx(saved_metrics["macro_f1"], abs=1e-5)
@@ -153,6 +162,21 @@ def test_dual_model_comparison_mode_end_to_end(tmp_path: Path) -> None:
     assert Path(result["cases_csv"]).is_file()
     assert Path(result["cases_jsonl"]).is_file()
 
+    published = read_json(Path(result["summary_json"]))
+    assert published["figures"]["confusion_matrix"] == cm_path.relative_to(tmp_path).as_posix()
+    assert published["per_class_csv"].startswith("results/error_analysis/")
+    write_jsonl(proc_dir / "dev.jsonl", gold_rows)
+    for run in (run_a, run_b):
+        (run / "predictions_dev.jsonl").write_bytes((run / "predictions.jsonl").read_bytes())
+    dev = analyze_runs(
+        "uit-vihsd", ds_cfg_path, "dev", {"visobert": run_a, "bamibert": run_b},
+        fig_dir, sum_dir, cases_dir, dpi=60,
+    )
+    for k in ("summary_json", "per_class_csv", "cases_csv", "cases_jsonl"):
+        assert dev[k] != result[k] and Path(dev[k]).is_file()
+    assert set(dev["figures"].values()).isdisjoint(result["figures"].values())
+    assert read_json(Path(result["summary_json"])) == published
+
 
 def test_dual_model_all_five_datasets_verified_and_figures_valid() -> None:
     """Verify dual-model summaries and figures exist and match saved metrics across 5 sets."""
@@ -168,3 +192,9 @@ def test_dual_model_all_five_datasets_verified_and_figures_valid() -> None:
         assert f1_png.is_file() and f1_png.read_bytes().startswith(b"\x89PNG")
         summary = read_json(summary_json)
         assert summary["verified_against_saved_metrics"] == {"visobert": True, "bamibert": True}
+        for model in ("visobert", "bamibert"):
+            assert summary["overall_metrics"][model] == pytest.approx(
+                _reference(dataset_name, model), abs=5.1e-7, rel=0
+            )
+        for path in [*summary["figures"].values(), summary["per_class_csv"]]:
+            assert path.startswith("results/") and (REPO_ROOT / path).is_file()

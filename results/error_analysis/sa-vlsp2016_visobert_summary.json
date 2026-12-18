@@ -85,9 +85,9 @@
     ]
   },
   "figures": {
-    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\sa-vlsp2016_visobert_confusion_matrix.png",
-    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\sa-vlsp2016_visobert_per_class_f1.png"
+    "confusion_matrix": "results/figures/sa-vlsp2016_visobert_confusion_matrix.png",
+    "per_class_f1": "results/figures/sa-vlsp2016_visobert_per_class_f1.png"
   },
-  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\sa-vlsp2016_visobert_per_class.csv",
+  "per_class_csv": "results/error_analysis/sa-vlsp2016_visobert_per_class.csv",
   "num_error_cases": 262
 }

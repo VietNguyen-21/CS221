@@ -238,6 +238,7 @@ def plot_confusion_matrices(
     dataset_name: str,
     output_path: Path,
     dpi: int = 300,
+    split: str = "test",
 ) -> Path:
     """Plot row-normalized and raw confusion matrices at high DPI for one or two models."""
     num_models = len(model_order)
@@ -288,7 +289,7 @@ def plot_confusion_matrices(
                     color=text_color,
                     fontsize=cell_font,
                 )
-    fig.suptitle(f"{dataset_name} — Confusion Matrix (Test Split)", fontsize=12, fontweight="bold")
+    fig.suptitle(f"{dataset_name} — Confusion Matrix ({split.title()} Split)", fontsize=12, fontweight="bold")
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=dpi, bbox_inches="tight")
@@ -302,6 +303,7 @@ def plot_per_class_f1(
     dataset_name: str,
     output_path: Path,
     dpi: int = 300,
+    split: str = "test",
 ) -> Path:
     """Plot per-class F1 percentage bars with class support labels for one or two models."""
     first_model = metrics_by_model[model_order[0]]
@@ -344,7 +346,7 @@ def plot_per_class_f1(
     )
     ax.set_ylim(0.0, 108.0)
     ax.set_ylabel("F1-score (%)", fontsize=10)
-    ax.set_title(f"{dataset_name} — Per-Class F1 & Support (Test Split)", fontsize=11.5, fontweight="bold")
+    ax.set_title(f"{dataset_name} — Per-Class F1 & Support ({split.title()} Split)", fontsize=11.5, fontweight="bold")
     ax.grid(axis="y", linestyle="--", alpha=0.35)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -424,13 +426,14 @@ def analyze_runs(
         verified_against_saved[model_name] = verify_against_saved_metrics(computed, metrics_path)
         metrics_by_model[model_name] = computed
         confusion_pairs_by_model[model_name] = summarize_confusion_pairs(aligned, f"{model_name}_pred")
-    tag = "_vs_".join(model_order)
+    tag = "_vs_".join(model_order) + ("_dev" if split == "dev" else "")
     cm_fig = plot_confusion_matrices(
         metrics_by_model=metrics_by_model,
         model_order=model_order,
         dataset_name=dataset_name,
         output_path=figures_dir / f"{dataset_name}_{tag}_confusion_matrix.png",
         dpi=dpi,
+        split=split,
     )
     f1_fig = plot_per_class_f1(
         metrics_by_model=metrics_by_model,
@@ -438,6 +441,7 @@ def analyze_runs(
         dataset_name=dataset_name,
         output_path=figures_dir / f"{dataset_name}_{tag}_per_class_f1.png",
         dpi=dpi,
+        split=split,
     )
     per_class_rows = build_per_class_rows(dataset_name, metrics_by_model, model_order)
     per_class_csv = summary_dir / f"{dataset_name}_{tag}_per_class.csv"
@@ -492,7 +496,17 @@ def analyze_runs(
         summary_payload["comparison_breakdown"] = bucket_counts
         summary_payload["num_error_or_disagreement_cases"] = len(all_cases)
     summary_json_path = summary_dir / f"{dataset_name}_{tag}_summary.json"
-    write_json(summary_json_path, summary_payload)
+    # Preserve usable runtime paths for callers, but publish portable paths only.
+    def portable(path: Path) -> str:
+        resolved = path.resolve()
+        if resolved.is_relative_to(repo_root):
+            return resolved.relative_to(repo_root).as_posix()
+        return path.name
+
+    published = dict(summary_payload)
+    published["figures"] = {k: portable(Path(v)) for k, v in summary_payload["figures"].items()}
+    published["per_class_csv"] = portable(per_class_csv)
+    write_json(summary_json_path, published)
     summary_payload["summary_json"] = str(summary_json_path)
     summary_payload["cases_csv"] = str(cases_csv_path)
     summary_payload["cases_jsonl"] = str(cases_jsonl_path)
@@ -510,8 +524,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-a", default=None)
     parser.add_argument("--run-b", type=Path, default=None)
     parser.add_argument("--model-b", default=None)
-    parser.add_argument("--figures-dir", type=Path, default=Path("results/figures"))
-    parser.add_argument("--summary-dir", type=Path, default=Path("results/error_analysis"))
+    parser.add_argument("--figures-dir", type=Path, default=Path("outputs/error_analysis/figures"))
+    parser.add_argument("--summary-dir", type=Path, default=Path("outputs/error_analysis/tables"))
     parser.add_argument("--cases-dir", type=Path, default=None)
     parser.add_argument("--dpi", type=int, default=300)
     return parser.parse_args()

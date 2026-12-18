@@ -801,6 +801,23 @@ python -m scripts.summarize_results --runs outputs --new-runs --out scratch/new-
 
 Khi thấy `Wrote 12 dev and 12 test rows`, mở `scratch/new-results/dev.csv` và `scratch/new-results/summary.csv`. Đối chiếu theo bộ dữ liệu, mô hình, seed và chỉ số chính với [bảng 3.1](#scores). Giữ riêng các bảng mới.
 
+### 7.14. Phân tích lỗi từ dự đoán đã lưu (tùy chọn)
+
+Để xem kết quả đã công bố, mở [bảng F1 từng lớp](results/error_analysis/all_5_classification_visobert_vs_bamibert_per_class.csv) và [các biểu đồ](results/figures/). Bảng gồm năm tác vụ phân loại. ViHOS được chấm theo vùng ký tự và có giao thức riêng ở mục 8.1.
+
+Để tự phân tích, dùng môi trường mục 7.2, dữ liệu đã xử lý ở mục 7.4 và kết quả của cả hai mô hình ở mục 7.12. Ví dụ với UIT-ViHSD, cần `data/processed/uit-vihsd/test.jsonl` cùng `predictions.jsonl` và `metrics.json` trong mỗi thư mục lượt chạy. Bảng tổng hợp trong Git không đủ để dựng lại dự đoán từng câu.
+
+Từ thư mục gốc, chạy cùng lệnh trên PowerShell và Bash. Lệnh chỉ đọc dự đoán đã lưu, không tải mô hình.
+
+```bash
+python -m src.analysis.error_analysis --dataset uit-vihsd --split test --run-a outputs/uit-vihsd/visobert/seed_42 --model-a visobert --run-b outputs/uit-vihsd/bamibert/seed_42 --model-b bamibert
+```
+
+- Để xem riêng ViSoBERT, bỏ từ `--run-b` đến hết lệnh. Với `--split dev`, cần `dev.jsonl`, `predictions_dev.jsonl` và `metrics_dev.json`. Tên đầu ra dev có thêm `_dev`.
+- Xem ma trận nhầm lẫn (hàng thật, cột dự đoán) và F1 từng lớp trong `outputs/error_analysis/figures/`. CSV và JSON nằm trong `outputs/error_analysis/tables/`. Trong CSV, `delta_f1_vs_second` là F1 trừ F1 mô hình thứ hai, theo thang 0–1. Nhân 100 để đổi sang điểm phần trăm.
+- Trong JSON, kiểm tra `verified_against_saved_metrics` cho từng mô hình. Giá trị `false` cho biết thiếu tệp đối chiếu. Giá trị `true` chỉ xác nhận khớp với lượt lưu tại máy. Muốn xác nhận đúng bản công bố, kiểm tra thêm nguồn và hash trong [sources.csv](results/sources.csv).
+- Các ca lỗi trong `outputs/uit-vihsd/error_analysis/` có thể chứa ID và nội dung bình luận. Giữ riêng trên máy. Chạy lại cùng cấu hình sẽ thay thế đầu ra phân tích tương ứng. Không trỏ thư mục xuất vào `results/`.
+
 <a id="compare"></a>
 ## 8. Phương pháp đánh giá và giới hạn tái lập
 

@@ -17,9 +17,9 @@
       "macro_f1": 0.761252
     },
     "bamibert": {
-      "accuracy": 0.896,
-      "weighted_f1": 0.894717,
-      "macro_f1": 0.727894
+      "accuracy": 0.903,
+      "weighted_f1": 0.897454,
+      "macro_f1": 0.724412
     }
   },
   "per_class": [
@@ -31,7 +31,7 @@
       "recall": 0.950562,
       "f1": 0.94843,
       "support": 890,
-      "delta_f1_vs_second": 0.006661
+      "delta_f1_vs_second": 0.00217
     },
     {
       "dataset": "uit-victsd",
@@ -41,15 +41,15 @@
       "recall": 0.563636,
       "f1": 0.574074,
       "support": 110,
-      "delta_f1_vs_second": 0.060055
+      "delta_f1_vs_second": 0.07151
     },
     {
       "dataset": "uit-victsd",
       "model": "bamibert",
       "label": "NON_TOXIC",
-      "precision": 0.938616,
-      "recall": 0.944944,
-      "f1": 0.941769,
+      "precision": 0.933333,
+      "recall": 0.959551,
+      "f1": 0.94626,
       "support": 890,
       "delta_f1_vs_second": 0.0
     },
@@ -57,9 +57,9 @@
       "dataset": "uit-victsd",
       "model": "bamibert",
       "label": "TOXIC",
-      "precision": 0.528846,
-      "recall": 0.5,
-      "f1": 0.514019,
+      "precision": 0.576471,
+      "recall": 0.445455,
+      "f1": 0.502564,
       "support": 110,
       "delta_f1_vs_second": 0.0
     }
@@ -83,28 +83,28 @@
       {
         "gold_label": "TOXIC",
         "predicted_label": "NON_TOXIC",
-        "count": 55,
-        "share_of_errors": 0.528846
+        "count": 61,
+        "share_of_errors": 0.628866
       },
       {
         "gold_label": "NON_TOXIC",
         "predicted_label": "TOXIC",
-        "count": 49,
-        "share_of_errors": 0.471154
+        "count": 36,
+        "share_of_errors": 0.371134
       }
     ]
   },
   "figures": {
-    "confusion_matrix": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-victsd_visobert_vs_bamibert_confusion_matrix.png",
-    "per_class_f1": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\figures\\uit-victsd_visobert_vs_bamibert_per_class_f1.png"
+    "confusion_matrix": "results/figures/uit-victsd_visobert_vs_bamibert_confusion_matrix.png",
+    "per_class_f1": "results/figures/uit-victsd_visobert_vs_bamibert_per_class_f1.png"
   },
-  "per_class_csv": "C:\\Users\\DuyThanh\\Desktop\\Learn4ever\\Python\\Organized project\\NLP\\CS221\\results\\error_analysis\\uit-victsd_visobert_vs_bamibert_per_class.csv",
+  "per_class_csv": "results/error_analysis/uit-victsd_visobert_vs_bamibert_per_class.csv",
   "comparison_breakdown": {
-    "both_correct": 867,
-    "only_visobert_correct": 41,
-    "only_bamibert_correct": 29,
-    "both_wrong_same_pred": 63,
+    "both_correct": 870,
+    "only_visobert_correct": 38,
+    "only_bamibert_correct": 33,
+    "both_wrong_same_pred": 59,
     "both_wrong_diff_pred": 0
   },
-  "num_error_or_disagreement_cases": 133
+  "num_error_or_disagreement_cases": 130
 }
